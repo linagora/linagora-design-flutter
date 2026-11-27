@@ -9,6 +9,10 @@
 * `LinagoraSettingItem.selectable(control: checkbox)` draws the Figma "Checkboxes" mark: filled primary when checked, instead of a grey outlined icon in both states.
 * `LinagoraSettingItem.minHeight` is 88 (was 92), the Figma `Style=Title+Desc` height. Rows with a one-line subtitle get 4 dp shorter.
 
+### Fixed
+
+* `TwakeWelcomeScreen`: on a small screen or with a large text scale, the buttons no longer cover the logo and the description. The content now scrolls with the buttons below it; phones where everything fits look the same.
+
 ## 0.4.4
 
 ### Added
