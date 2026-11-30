@@ -132,61 +132,49 @@ class _LinagoraSearchBarState extends State<LinagoraSearchBar> {
   }
 
   Widget _fieldBody() {
-    return ListenableBuilder(
-      listenable: Listenable.merge([_controller, _focusNode]),
-      builder: (context, _) {
-        final focused = _focusNode.hasFocus;
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          height: _style.height,
-          decoration: BoxDecoration(
-            color: focused ? _style.focusedColor : _style.color,
-            borderRadius: _radius,
-            border: Border.all(
-              width: _style.borderWidth,
-              color: focused ? _style.focusedBorderColor : Colors.transparent,
+    return Container(
+      height: _style.height,
+      decoration: BoxDecoration(color: _style.color, borderRadius: _radius),
+      child: Row(
+        children: [
+          _magnifier,
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              focusNode: _focusNode,
+              autofocus: widget.autofocus,
+              onChanged: widget.onChanged,
+              onSubmitted: widget.onSubmitted,
+              onTapOutside: widget.onTapOutside,
+              textInputAction: TextInputAction.search,
+              contextMenuBuilder: widget.contextMenuBuilder,
+              style: _style.textStyle.copyWith(color: _style.textColor),
+              cursorColor: _style.cursorColor,
+              decoration: InputDecoration(
+                isCollapsed: true,
+                border: InputBorder.none,
+                hintText: widget.hintText,
+                hintMaxLines: 1,
+                hintStyle: _hintStyle,
+              ),
             ),
           ),
-          child: Row(
-            children: [
-              _magnifier,
-              Expanded(
-                child: TextField(
-                  controller: _controller,
-                  focusNode: _focusNode,
-                  autofocus: widget.autofocus,
-                  onChanged: widget.onChanged,
-                  onSubmitted: widget.onSubmitted,
-                  onTapOutside: widget.onTapOutside,
-                  textInputAction: TextInputAction.search,
-                  contextMenuBuilder: widget.contextMenuBuilder,
-                  style: _style.textStyle.copyWith(color: _style.textColor),
-                  cursorColor: _style.cursorColor,
-                  decoration: InputDecoration(
-                    isCollapsed: true,
-                    border: InputBorder.none,
-                    hintText: widget.hintText,
-                    hintMaxLines: 1,
-                    hintStyle: _hintStyle,
+          ListenableBuilder(
+            listenable: _controller,
+            builder: (context, _) => _controller.text.isEmpty
+                ? widget.trailing ?? _endGap
+                : IconButton(
+                    tooltip: widget.clearTooltip,
+                    onPressed: _clear,
+                    icon: Icon(
+                      Icons.close,
+                      size: _style.clearIconSize,
+                      color: _style.clearIconColor,
+                    ),
                   ),
-                ),
-              ),
-              if (_controller.text.isNotEmpty)
-                IconButton(
-                  tooltip: widget.clearTooltip,
-                  onPressed: _clear,
-                  icon: Icon(
-                    Icons.close,
-                    size: _style.clearIconSize,
-                    color: _style.clearIconColor,
-                  ),
-                )
-              else
-                widget.trailing ?? _endGap,
-            ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

@@ -12,7 +12,12 @@ Widget _host(Widget child) {
 
 BoxDecoration _decoration(WidgetTester tester) {
   return tester
-          .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+          .widget<DecoratedBox>(
+            find.descendant(
+              of: find.byType(LinagoraSearchBar),
+              matching: find.byType(DecoratedBox),
+            ),
+          )
           .decoration
       as BoxDecoration;
 }
@@ -27,7 +32,7 @@ void main() {
     testWidgets('replaces the trailing action by clear once typed', _typed);
     testWidgets('clear empties the field and notifies', _clear);
     testWidgets('clear is not a tap outside the field', _clearKeepsFocus);
-    testWidgets('turns white with a primary line when focused', _focused);
+    testWidgets('keeps its look when focused', _focused);
     testWidgets('autofocus opens the keyboard on the field', _autofocus);
     testWidgets('tap-only calls onTap and has no text field', _tapOnly);
     testWidgets('tap-only keeps the trailing action tappable', _tapTrailing);
@@ -140,16 +145,15 @@ Future<void> _focused(WidgetTester tester) async {
   await tester.pumpWidget(
     _host(const LinagoraSearchBar(hintText: 'Search', clearTooltip: 'Clear')),
   );
+  final atRest = _decoration(tester);
 
   await tester.tap(find.byType(TextField));
   await tester.pumpAndSettle();
 
-  final decoration = _decoration(tester);
-  expect(decoration.color, Colors.white);
-  expect(
-    (decoration.border! as Border).top,
-    const BorderSide(color: Color(0xFF0A84FF)),
-  );
+  expect(tester.testTextInput.isVisible, isTrue);
+  expect(_decoration(tester), atRest);
+  expect(atRest.color, const Color(0xFFF4F4F4));
+  expect(atRest.border, isNull);
 }
 
 Future<void> _autofocus(WidgetTester tester) async {
