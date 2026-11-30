@@ -26,6 +26,7 @@ void main() {
     testWidgets('shows the trailing action while empty', _trailingWhileEmpty);
     testWidgets('replaces the trailing action by clear once typed', _typed);
     testWidgets('clear empties the field and notifies', _clear);
+    testWidgets('clear is not a tap outside the field', _clearKeepsFocus);
     testWidgets('turns white with a primary line when focused', _focused);
     testWidgets('autofocus opens the keyboard on the field', _autofocus);
     testWidgets('tap-only calls onTap and has no text field', _tapOnly);
@@ -105,6 +106,34 @@ Future<void> _clear(WidgetTester tester) async {
   expect(changes, ['']);
   expect(cleared, 1);
   expect(find.byTooltip('Clear'), findsNothing);
+}
+
+Future<void> _clearKeepsFocus(WidgetTester tester) async {
+  final focusNode = FocusNode();
+  addTearDown(focusNode.dispose);
+  var tapsOutside = 0;
+  await tester.pumpWidget(
+    _host(
+      LinagoraSearchBar(
+        hintText: 'Search',
+        clearTooltip: 'Clear',
+        focusNode: focusNode,
+        onTapOutside: (_) {
+          tapsOutside++;
+          focusNode.unfocus();
+        },
+      ),
+    ),
+  );
+
+  await tester.enterText(find.byType(TextField), 'Alice');
+  await tester.pump();
+  await tester.tap(find.byTooltip('Clear'));
+  await tester.pump();
+
+  expect(tapsOutside, 0);
+  expect(focusNode.hasFocus, isTrue);
+  expect(tester.testTextInput.isVisible, isTrue);
 }
 
 Future<void> _focused(WidgetTester tester) async {

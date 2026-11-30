@@ -127,6 +127,11 @@ class _LinagoraSearchBarState extends State<LinagoraSearchBar> {
   }
 
   Widget _field() {
+    // The clear button is part of the field: tapping it is not a tap outside.
+    return TextFieldTapRegion(child: _fieldBody());
+  }
+
+  Widget _fieldBody() {
     return ListenableBuilder(
       listenable: Listenable.merge([_controller, _focusNode]),
       builder: (context, _) {
