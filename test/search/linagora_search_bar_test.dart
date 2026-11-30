@@ -30,6 +30,7 @@ void main() {
     testWidgets('autofocus opens the keyboard on the field', _autofocus);
     testWidgets('tap-only calls onTap and has no text field', _tapOnly);
     testWidgets('tap-only keeps the trailing action tappable', _tapTrailing);
+    testWidgets('tap-only is a button of its own for a screen reader', _a11y);
     testWidgets('ellipsizes a long hint without overflow', _longHint);
   });
 }
@@ -179,6 +180,30 @@ Future<void> _tapTrailing(WidgetTester tester) async {
 
   expect(trailingTaps, 1);
   expect(barTaps, 0);
+}
+
+Future<void> _a11y(WidgetTester tester) async {
+  final semantics = tester.ensureSemantics();
+  var taps = 0;
+  await tester.pumpWidget(
+    _host(
+      Semantics(
+        container: true,
+        label: 'Header',
+        child: LinagoraSearchBar(
+          hintText: 'Search',
+          clearTooltip: 'Clear',
+          onTap: () => taps++,
+        ),
+      ),
+    ),
+  );
+
+  final bar = find.semantics.byLabel('Search');
+  expect(bar, containsSemantics(isButton: true, hasTapAction: true));
+  tester.semantics.tap(bar);
+  expect(taps, 1);
+  semantics.dispose();
 }
 
 Future<void> _longHint(WidgetTester tester) async {

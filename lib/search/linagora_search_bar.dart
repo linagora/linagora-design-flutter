@@ -95,14 +95,15 @@ class _LinagoraSearchBarState extends State<LinagoraSearchBar> {
   }
 
   Widget _button() {
-    return Material(
-      color: _style.color,
-      shape: RoundedRectangleBorder(borderRadius: _radius),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: widget.onTap,
-        child: Semantics(
-          button: true,
+    return Semantics(
+      container: true,
+      button: true,
+      child: Material(
+        color: _style.color,
+        shape: RoundedRectangleBorder(borderRadius: _radius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: widget.onTap,
           child: SizedBox(
             height: _style.height,
             child: Row(
