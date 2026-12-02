@@ -9,6 +9,10 @@ void main() {
   testWidgets('the selected account updates the chip', _selectedUpdatesChip);
   testWidgets('the avatar knob removes the leading slot', _avatarKnob);
   testWidgets('the compact knob drops the label', _compactKnob);
+  testWidgets(
+    'the avatar trigger knob paints an avatar with the profile menu',
+    _avatarTriggerKnob,
+  );
   testWidgets('the dark theme picks the dark style', _darkTheme);
   testWidgets('default menu knobs show the header and footer', _defaultMenu);
   testWidgets('menu knobs add the header and footer', _menuKnobs);
@@ -26,6 +30,27 @@ Future<void> _defaultKnobsReachTheChip(WidgetTester tester) async {
   expect(switcher.avatar, isNotNull);
   expect(switcher.selectedId, 'me');
   expect(switcher.style, LinagoraAccountSwitcherStyle.material());
+}
+
+Future<void> _avatarTriggerKnob(WidgetTester tester) async {
+  final switcher = await _useCaseWidget<LinagoraAccountSwitcher<String>>(
+    tester,
+    const {'Avatar trigger': 'true'},
+    linagoraAccountSwitcherUseCase,
+  );
+  expect(switcher.triggerBuilder, isNotNull);
+  expect(switcher.label, isNull);
+  expect(switcher.style?.menuWidth, 326);
+
+  await tester.tap(find.byKey(LinagoraAccountSwitcher.chipKey));
+  await tester.pumpAndSettle();
+  expect(find.byType(LinagoraAccountMenuHeader), findsOneWidget);
+
+  await tester.ensureVisible(find.text('Sign out'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Sign out'));
+  await tester.pumpAndSettle();
+  expect(find.byKey(LinagoraAccountSwitcher.menuKey), findsNothing);
 }
 
 Future<void> _selectedUpdatesChip(WidgetTester tester) async {
