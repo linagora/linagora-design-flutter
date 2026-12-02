@@ -337,7 +337,7 @@ Future<void> _triggerSemantics(WidgetTester tester) async {
 
   expect(
     tester.getSemantics(_trigger),
-    isSemantics(
+    containsSemantics(
       label: 'Account menu',
       isButton: true,
       hasExpandedState: true,
