@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -123,6 +124,7 @@ class _LinagoraAccountSwitcherState<T>
   bool? _wasRouteCurrent;
   bool _showsTriggerFocusHighlight = false;
   FocusNode? _focusBeforeOpen;
+  FocusNode? _focusAtPointerDown;
 
   LinagoraAccountSwitcherStyle get _tokens =>
       widget.style ?? LinagoraAccountSwitcherStyle.material();
@@ -151,7 +153,18 @@ class _LinagoraAccountSwitcherState<T>
         controller: _overlayController,
         overlayLocation: OverlayChildLocation.rootOverlay,
         overlayChildBuilder: _buildOverlay,
-        child: CompositedTransformTarget(link: _layerLink, child: _trigger()),
+        child: CompositedTransformTarget(
+          link: _layerLink,
+          // Runs before a mouse tap outside a text field unfocuses it.
+          child: Listener(
+            onPointerDown: (_) =>
+                _focusAtPointerDown = FocusManager.instance.primaryFocus,
+            // After this event's tap, so a drag does not leak into a key open.
+            onPointerUp: (_) => scheduleMicrotask(_forgetPointerFocus),
+            onPointerCancel: (_) => _forgetPointerFocus(),
+            child: _trigger(),
+          ),
+        ),
       ),
     );
   }
@@ -369,11 +382,14 @@ class _LinagoraAccountSwitcherState<T>
     );
   }
 
+  void _forgetPointerFocus() => _focusAtPointerDown = null;
+
   void _toggle() => _isOpen ? _close() : _open();
 
   void _open() {
     if (_isOpen) return;
-    _focusBeforeOpen = FocusManager.instance.primaryFocus;
+    _focusBeforeOpen =
+        _focusAtPointerDown ?? FocusManager.instance.primaryFocus;
     setState(() => _isOpen = true);
     _overlayController.show();
     WidgetsBinding.instance.addPostFrameCallback((_) {

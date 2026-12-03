@@ -114,6 +114,14 @@ void main() {
       _mouseTapOutsideRestoresShortcutFocus,
     );
     testWidgets(
+      'gives the focus back to the field after mouse taps',
+      _mouseTapOutsideRestoresFieldFocus,
+    );
+    testWidgets(
+      'forgets a field focused before a drag off the trigger',
+      _dragOffTriggerForgetsField,
+    );
+    testWidgets(
       'falls back to the trigger when the field left the tree',
       _tapOutsideFallsBack,
     );
@@ -204,6 +212,21 @@ Future<void> _tapOutsideRestoresFocus(WidgetTester tester) async {
   expect(_fieldHasFocus(tester), isTrue);
 }
 
+Future<void> _mouseTapOutsideRestoresFieldFocus(WidgetTester tester) async {
+  await tester.pumpWidget(_page(_avatarSwitcher(), pageKeys: []));
+  await tester.tap(find.byKey(_fieldKey), kind: PointerDeviceKind.mouse);
+  await tester.pump();
+
+  await tester.tap(_trigger, kind: PointerDeviceKind.mouse);
+  await tester.pumpAndSettle();
+  expect(_fieldHasFocus(tester), isFalse);
+  await tester.tapAt(const Offset(10, 500), kind: PointerDeviceKind.mouse);
+  await tester.pumpAndSettle();
+
+  expect(_menu, findsNothing);
+  expect(_fieldHasFocus(tester), isTrue);
+}
+
 Future<void> _mouseTapOutsideRestoresShortcutFocus(WidgetTester tester) async {
   final shortcutFocus = FocusNode();
   addTearDown(shortcutFocus.dispose);
@@ -267,6 +290,25 @@ Future<void> _tapOutsideFallsBack(WidgetTester tester) async {
 
   showField.value = false;
   await tester.pump();
+  await tester.tapAt(const Offset(10, 500));
+  await tester.pumpAndSettle();
+
+  expect(_menu, findsNothing);
+  expect(_focusOf(tester, _trigger).hasPrimaryFocus, isTrue);
+}
+
+Future<void> _dragOffTriggerForgetsField(WidgetTester tester) async {
+  await tester.pumpWidget(_page(_avatarSwitcher(), pageKeys: []));
+  await tester.tap(find.byKey(_fieldKey));
+  await tester.pump();
+  await tester.dragFrom(tester.getCenter(_trigger), const Offset(0, 300));
+  await tester.pumpAndSettle();
+  expect(_menu, findsNothing);
+
+  _focusOf(tester, _trigger).requestFocus();
+  await tester.pump();
+  await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+  await tester.pumpAndSettle();
   await tester.tapAt(const Offset(10, 500));
   await tester.pumpAndSettle();
 
