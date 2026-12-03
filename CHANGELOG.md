@@ -1,3 +1,9 @@
+## Unreleased
+
+### Changed
+
+* `ConfirmationDialogBuilder`: with `isArrangeActionButtonsVertical`, the confirm button is now above the cancel button with a 4 px gap, the content has 24 px of padding at the start and end and 16 px at the bottom, the message is centred, and a title next to the close button keeps clear of it. In every arrangement, the gap is 8 px from the title to the message and 20 px to the buttons, instead of 32 px and 44 px.
+
 ## 0.4.4
 
 ### Added
