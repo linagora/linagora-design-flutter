@@ -4,6 +4,11 @@
 
 * `LinagoraSearchBar` and `LinagoraSearchBarStyle`: a 40 high grey pill with a magnifier, a hint and a clear button shown once text is typed, with the same look while focused. An optional `trailing` widget shows while the field is empty; with `onTap` the bar is a button that opens a search elsewhere, with no keyboard. Styled by `LinagoraSearchBarStyle.material()` or `.dark()`.
 * `LinagoraSegmentedTabs`: a pill at least 32 high that switches between two or more views, with fixed, content-hugging or expanded segments, disabled segments, count badges and icon-only segments, with arrow, Home and End keys, styled by `LinagoraSegmentedTabsStyle.material()` or `.dark()`.
+* `LinagoraAccountSwitcher` takes a `triggerBuilder` that paints any trigger, such as an avatar, in place of the chip, while the switcher keeps the tap, Enter, Space, focus and semantics (the painted trigger takes no pointer, focus or semantics of its own, and shows a click cursor) and passes `LinagoraAccountTriggerState` (open, focus highlight). It also takes a menu `header`, a `footerBuilder` whose close callback leaves the focus where the action puts it, and an `overlayWrapper` around the barrier and the menu, such as a pointer interceptor over a web platform view.
+
+### Changed
+
+* `LinagoraAccountSwitcher`: a tap outside the menu gives the focus back to the node that held it when the menu opened, such as a page's shortcut handler, not to the chip.
 
 ## 0.4.3
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,31 @@ import 'package:linagora_design_flutter/account_switcher/linagora_account_menu.d
 import 'package:linagora_design_flutter/account_switcher/linagora_account_menu_shell.dart';
 import 'package:linagora_design_flutter/account_switcher/linagora_account_switcher_style.dart';
 
+/// Paints a custom [LinagoraAccountSwitcher] trigger.
+typedef LinagoraAccountTriggerBuilder =
+    Widget Function(BuildContext context, LinagoraAccountTriggerState state);
+
+/// Builds the menu footer. [closeMenu] closes it without moving the focus.
+typedef LinagoraAccountMenuFooterBuilder =
+    Widget Function(BuildContext context, VoidCallback closeMenu);
+
+/// Wraps the menu overlay, barrier included.
+typedef LinagoraAccountOverlayWrapper = Widget Function(Widget overlay);
+
+/// What a [LinagoraAccountTriggerBuilder] paints from.
+@immutable
+class LinagoraAccountTriggerState {
+  final bool isOpen;
+
+  /// True while the trigger holds the keyboard focus: paint a focus ring.
+  final bool showsFocusHighlight;
+
+  const LinagoraAccountTriggerState({
+    required this.isOpen,
+    required this.showsFocusHighlight,
+  });
+}
+
 /// A chip naming the account on screen that opens a [LinagoraAccountMenu]
 /// below it, end-aligned.
 ///
@@ -13,7 +39,12 @@ import 'package:linagora_design_flutter/account_switcher/linagora_account_switch
 /// avatar-only compact chip. [sections] is the same open-ended list the menu
 /// renders (own mailbox, delegated, team, …). The menu closes on selection,
 /// Escape, a tap outside, or when the route is covered. Focus returns to the
-/// chip, except when a route covered it.
+/// chip, except when a route covered it. A tap outside gives the focus back
+/// to the node that held it when the menu opened, such as a page's shortcut
+/// handler.
+///
+/// [triggerBuilder] replaces the chip with any widget, such as an avatar,
+/// while the switcher keeps the tap, Enter, Space, focus and semantics.
 class LinagoraAccountSwitcher<T> extends StatefulWidget {
   static const Key chipKey = ValueKey('linagora_account_switcher_chip');
   static const Key menuKey = ValueKey('linagora_account_switcher_menu');
@@ -32,6 +63,22 @@ class LinagoraAccountSwitcher<T> extends StatefulWidget {
   final String menuSemanticLabel;
   final LinagoraAccountSwitcherStyle? style;
 
+  /// Paints the trigger in place of the chip. Needs [semanticLabel] and no
+  /// [label]. Its pointer, focus and semantics are ignored.
+  final LinagoraAccountTriggerBuilder? triggerBuilder;
+
+  /// Shown above the sections, such as a [LinagoraAccountMenuHeader].
+  final Widget? header;
+
+  /// Shown below the sections, such as [LinagoraAccountMenuActions]. Call the
+  /// given close callback before an action: it leaves the focus where the
+  /// action puts it.
+  final LinagoraAccountMenuFooterBuilder? footerBuilder;
+
+  /// Wraps the barrier and the menu, such as in a pointer interceptor so a
+  /// web platform view below does not take their clicks.
+  final LinagoraAccountOverlayWrapper? overlayWrapper;
+
   const LinagoraAccountSwitcher({
     super.key,
     this.label,
@@ -42,10 +89,18 @@ class LinagoraAccountSwitcher<T> extends StatefulWidget {
     required this.menuSemanticLabel,
     this.avatar,
     this.style,
+    this.triggerBuilder,
+    this.header,
+    this.footerBuilder,
+    this.overlayWrapper,
   }) : assert(
-          label != null || semanticLabel != null,
-          'label or semanticLabel is required',
-        );
+         label != null || semanticLabel != null,
+         'label or semanticLabel is required',
+       ),
+       assert(
+         triggerBuilder == null || (label == null && semanticLabel != null),
+         'a custom trigger takes semanticLabel and no label',
+       );
   @override
   State<LinagoraAccountSwitcher<T>> createState() =>
       _LinagoraAccountSwitcherState<T>();
@@ -67,6 +122,9 @@ class _LinagoraAccountSwitcherState<T>
   );
   bool _isOpen = false;
   bool? _wasRouteCurrent;
+  bool _showsTriggerFocusHighlight = false;
+  FocusNode? _focusBeforeOpen;
+  FocusNode? _focusAtPointerDown;
 
   LinagoraAccountSwitcherStyle get _tokens =>
       widget.style ?? LinagoraAccountSwitcherStyle.material();
@@ -95,7 +153,58 @@ class _LinagoraAccountSwitcherState<T>
         controller: _overlayController,
         overlayLocation: OverlayChildLocation.rootOverlay,
         overlayChildBuilder: _buildOverlay,
-        child: CompositedTransformTarget(link: _layerLink, child: _chip()),
+        child: CompositedTransformTarget(
+          link: _layerLink,
+          // Runs before a mouse tap outside a text field unfocuses it.
+          child: Listener(
+            onPointerDown: (_) =>
+                _focusAtPointerDown = FocusManager.instance.primaryFocus,
+            // After this event's tap, so a drag does not leak into a key open.
+            onPointerUp: (_) => scheduleMicrotask(_forgetPointerFocus),
+            onPointerCancel: (_) => _forgetPointerFocus(),
+            child: _trigger(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _trigger() {
+    final builder = widget.triggerBuilder;
+    if (builder == null) return _chip();
+    final state = LinagoraAccountTriggerState(
+      isOpen: _isOpen,
+      showsFocusHighlight: _showsTriggerFocusHighlight,
+    );
+    return Semantics(
+      button: true,
+      expanded: _isOpen,
+      label: widget.semanticLabel,
+      child: FocusableActionDetector(
+        focusNode: _chipFocusNode,
+        mouseCursor: SystemMouseCursors.click,
+        onShowFocusHighlight: (shows) =>
+            setState(() => _showsTriggerFocusHighlight = shows),
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) => _toggle(),
+          ),
+          // Web maps Enter to this intent, not to ActivateIntent.
+          ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+            onInvoke: (_) => _toggle(),
+          ),
+        },
+        child: GestureDetector(
+          key: LinagoraAccountSwitcher.chipKey,
+          behavior: HitTestBehavior.opaque,
+          onTap: _toggle,
+          // The builder only paints: its own tap handlers would win the gesture arena.
+          child: IgnorePointer(
+            child: ExcludeFocus(
+              child: ExcludeSemantics(child: builder(context, state)),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -121,7 +230,7 @@ class _LinagoraAccountSwitcherState<T>
           focusNode: _chipFocusNode,
           customBorder: shape,
           hoverColor: tokens.chipHoverColor,
-          onTap: _isOpen ? _close : _open,
+          onTap: _toggle,
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: tokens.chipHeight),
             child: Padding(
@@ -193,6 +302,11 @@ class _LinagoraAccountSwitcherState<T>
                 _close();
                 widget.onSelected(id);
               },
+              header: widget.header,
+              footer: widget.footerBuilder?.call(
+                overlayContext,
+                () => _close(returnFocus: false),
+              ),
             ),
           ),
         ),
@@ -209,14 +323,14 @@ class _LinagoraAccountSwitcherState<T>
         ? AlignmentDirectional.bottomEnd
         : AlignmentDirectional.topEnd;
     final dy = placement.openAbove ? -tokens.menuOffset : tokens.menuOffset;
-    return Stack(
+    final overlay = Stack(
       fit: StackFit.expand,
       children: [
         Positioned.fill(
           child: ExcludeSemantics(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: _close,
+              onTap: _closeOnTapOutside,
             ),
           ),
         ),
@@ -234,6 +348,7 @@ class _LinagoraAccountSwitcherState<T>
         ),
       ],
     );
+    return widget.overlayWrapper?.call(overlay) ?? overlay;
   }
 
   /// Shifts the menu sideways and caps its height so it stays on screen.
@@ -267,8 +382,14 @@ class _LinagoraAccountSwitcherState<T>
     );
   }
 
+  void _forgetPointerFocus() => _focusAtPointerDown = null;
+
+  void _toggle() => _isOpen ? _close() : _open();
+
   void _open() {
     if (_isOpen) return;
+    _focusBeforeOpen =
+        _focusAtPointerDown ?? FocusManager.instance.primaryFocus;
     setState(() => _isOpen = true);
     _overlayController.show();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -276,14 +397,25 @@ class _LinagoraAccountSwitcherState<T>
     });
   }
 
-  void _close({bool returnFocus = true}) {
+  void _close({bool returnFocus = true}) =>
+      _closeAndFocus(returnFocus ? _chipFocusNode : null);
+
+  void _closeOnTapOutside() =>
+      _closeAndFocus(_focusBeforeOpen ?? _chipFocusNode);
+
+  void _closeAndFocus(FocusNode? target) {
     if (!_isOpen) return;
+    _focusBeforeOpen = null;
     if (_overlayController.isShowing) _overlayController.hide();
     if (mounted) setState(() => _isOpen = false);
-    if (!returnFocus) return;
+    if (target == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || ModalRoute.isCurrentOf(context) == false) return;
-      _chipFocusNode.requestFocus();
+      // The node that held the focus may have left the tree meanwhile.
+      final focusTarget = target.context?.mounted == true
+          ? target
+          : _chipFocusNode;
+      focusTarget.requestFocus();
     });
   }
 

@@ -8,12 +8,17 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 Widget linagoraAccountSwitcherUseCase(BuildContext context) {
   final showAvatar = context.knobs.boolean(label: 'Avatar', initialValue: true);
   final compact = context.knobs.boolean(label: 'Compact', initialValue: false);
+  final avatarTrigger = context.knobs.boolean(
+    label: 'Avatar trigger',
+    initialValue: false,
+  );
   final catalog = _catalogKnobs(context);
   final isDark = Theme.of(context).brightness == Brightness.dark;
   var style = isDark
       ? LinagoraAccountSwitcherStyle.dark()
       : LinagoraAccountSwitcherStyle.material();
   if (compact) style = style.compact();
+  if (avatarTrigger) style = style.avatarMenu();
 
   return ColoredBox(
     color: _surface(isDark),
@@ -24,6 +29,8 @@ Widget linagoraAccountSwitcherUseCase(BuildContext context) {
         child: _SwitcherPreview(
           compact: compact,
           showAvatar: showAvatar,
+          avatarTrigger: avatarTrigger,
+          isDark: isDark,
           style: style,
           sections: catalog.sections,
           initialSelected: catalog.selected,
@@ -36,6 +43,8 @@ Widget linagoraAccountSwitcherUseCase(BuildContext context) {
 class _SwitcherPreview extends StatefulWidget {
   final bool compact;
   final bool showAvatar;
+  final bool avatarTrigger;
+  final bool isDark;
   final LinagoraAccountSwitcherStyle style;
   final List<LinagoraAccountSection<String>> sections;
   final String initialSelected;
@@ -43,6 +52,8 @@ class _SwitcherPreview extends StatefulWidget {
   const _SwitcherPreview({
     required this.compact,
     required this.showAvatar,
+    required this.avatarTrigger,
+    required this.isDark,
     required this.style,
     required this.sections,
     required this.initialSelected,
@@ -67,6 +78,7 @@ class _SwitcherPreviewState extends State<_SwitcherPreview> {
   Widget build(BuildContext context) {
     final account = _accountById(_selected);
     final avatarSize = widget.style.chipAvatarSize;
+    if (widget.avatarTrigger) return _avatarTriggerSwitcher(account);
     return LinagoraAccountSwitcher<String>(
       label: widget.compact ? null : 'Viewing ${account.name}',
       semanticLabel: widget.compact ? 'Switch mailbox' : null,
@@ -76,6 +88,31 @@ class _SwitcherPreviewState extends State<_SwitcherPreview> {
       style: widget.style,
       avatar: widget.showAvatar ? _avatar(account.initials, avatarSize) : null,
       sections: widget.sections,
+    );
+  }
+
+  Widget _avatarTriggerSwitcher(_DemoAccount account) {
+    final tokens = widget.style;
+    return LinagoraAccountSwitcher<String>(
+      semanticLabel: 'Account menu',
+      menuSemanticLabel: 'Switch mailbox',
+      selectedId: _selected,
+      onSelected: (id) => setState(() => _selected = id),
+      style: tokens,
+      sections: widget.sections,
+      triggerBuilder: (context, state) => DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: state.showsFocusHighlight
+              ? Border.all(color: Theme.of(context).colorScheme.primary, width: 2)
+              : null,
+        ),
+        child: _avatar(account.initials, 40),
+      ),
+      header: _menuHeader(account, tokens, widget.isDark, false),
+      footerBuilder: (context, closeMenu) =>
+          _menuFooter(tokens, onAction: closeMenu),
     );
   }
 }
@@ -231,12 +268,15 @@ Widget _menuHeader(
   );
 }
 
-Widget _menuFooter(LinagoraAccountSwitcherStyle tokens) {
+Widget _menuFooter(
+  LinagoraAccountSwitcherStyle tokens, {
+  VoidCallback? onAction,
+}) {
   return LinagoraAccountMenuActions(
     manageLabel: 'Manage account',
     signOutLabel: 'Sign out',
-    onManageAccount: () {},
-    onSignOut: () {},
+    onManageAccount: onAction ?? () {},
+    onSignOut: onAction ?? () {},
     style: tokens,
   );
 }

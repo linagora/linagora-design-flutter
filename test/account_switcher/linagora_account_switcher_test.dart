@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -136,7 +137,10 @@ void _switcherTests() {
       'does not reclaim focus after a pick that pushes a route',
       _pickThatPushesLeavesFocus,
     );
-    testWidgets('closes on a tap outside without picking', _tapOutside);
+    testWidgets(
+      'closes on a tap outside without picking and refocuses the field',
+      _tapOutside,
+    );
     testWidgets(
       'closes on Escape and gives the focus back to the chip',
       _escape,
@@ -641,14 +645,31 @@ Future<void> _pickThatPushesLeavesFocus(WidgetTester tester) async {
 
 Future<void> _tapOutside(WidgetTester tester) async {
   final picked = <String>[];
-  await tester.pumpWidget(_host(_switcher(onSelected: picked.add)));
-  await _open(tester);
+  final fieldFocus = FocusNode();
+  addTearDown(fieldFocus.dispose);
+  await tester.pumpWidget(
+    _host(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _switcher(onSelected: picked.add),
+          SizedBox(width: 200, child: TextField(focusNode: fieldFocus)),
+        ],
+      ),
+    ),
+  );
+  await tester.tap(find.byType(TextField), kind: PointerDeviceKind.mouse);
+  await tester.pump();
+  await tester.tap(_chip, kind: PointerDeviceKind.mouse);
+  await tester.pumpAndSettle();
+  expect(fieldFocus.hasPrimaryFocus, isFalse);
 
-  await tester.tapAt(const Offset(10, 500));
+  await tester.tapAt(const Offset(10, 500), kind: PointerDeviceKind.mouse);
   await tester.pumpAndSettle();
 
   expect(_menu, findsNothing);
   expect(picked, isEmpty);
+  expect(fieldFocus.hasPrimaryFocus, isTrue);
 }
 
 Future<void> _escape(WidgetTester tester) async {
