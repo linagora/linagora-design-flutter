@@ -13,6 +13,24 @@ const _segments = [
 ];
 
 void main() {
+  group('LinagoraSegmentedTabsStyle', () {
+    // WCAG relative luminance contrast between two opaque colours.
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+    }
+
+    test('SHOULD keep the dark badge count readable on its fill', () {
+      final style = LinagoraSegmentedTabsStyle.dark();
+
+      expect(contrast(style.badgeTextStyle.color!, style.badgeColor), greaterThanOrEqualTo(4.5));
+    });
+
+    test('SHOULD keep the white badge count in the material style', () {
+      expect(LinagoraSegmentedTabsStyle.material().badgeTextStyle.color, Colors.white);
+    });
+  });
+
   group('LinagoraSegmentedTabs layout', () {
     testWidgets(
       'is a 32 high track with 160 wide segments by default',
@@ -174,7 +192,7 @@ Future<void> _darkTokens(WidgetTester tester) async {
   expect(_trackColor(tester), const Color(0x14FFFFFF));
   expect(
     _segmentDecoration(tester, _Tab.shared).color,
-    const Color(0xFF3E424A),
+    const Color(0x29000000),
   );
   expect(_labelColor(tester, 'Delegated to me'), const Color(0xFF91BFFF));
   expect(_labelColor(tester, 'My delegates'), const Color(0xA3FFFFFF));

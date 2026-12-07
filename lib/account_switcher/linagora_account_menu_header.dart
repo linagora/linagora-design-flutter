@@ -37,7 +37,7 @@ class LinagoraAccountMenuHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraAccountSwitcherStyle.material();
+    final tokens = style ?? LinagoraAccountSwitcherStyle.of(context);
     final email = this.email?.trim();
     final badge = this.badge;
     final hasEmail = email != null && email.isNotEmpty;

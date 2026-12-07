@@ -49,7 +49,7 @@ class LinagoraEmptyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraEmptyCardStyle.material();
+    final tokens = style ?? LinagoraEmptyCardStyle.of(context);
     final illustration = this.illustration;
     final message = this.message?.trim();
     final action = this.action;
