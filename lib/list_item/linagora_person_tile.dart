@@ -69,7 +69,7 @@ class LinagoraPersonTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraPersonTileStyle.material();
+    final tokens = style ?? LinagoraPersonTileStyle.of(context);
     final action = this.action;
 
     return Material(

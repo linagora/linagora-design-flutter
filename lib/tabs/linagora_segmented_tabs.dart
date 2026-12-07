@@ -194,7 +194,7 @@ class _LinagoraSegmentedTabsState<T> extends State<LinagoraSegmentedTabs<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = widget.style ?? LinagoraSegmentedTabsStyle.material();
+    final tokens = widget.style ?? LinagoraSegmentedTabsStyle.of(context);
     final radius = BorderRadius.circular(tokens.height / 2);
     final showFocus = _showsKeyboardFocus;
 

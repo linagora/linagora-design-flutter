@@ -46,6 +46,12 @@ class LinagoraSearchBarStyle {
 
   factory LinagoraSearchBarStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraSearchBarStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraSearchBarStyle.dark()
+          : LinagoraSearchBarStyle.material();
+
   static LinagoraSearchBarStyle _build({
     required Color color,
     required Color textColor,

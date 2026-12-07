@@ -838,7 +838,7 @@ Future<void> _darkTokens(WidgetTester tester) async {
   );
 
   expect(style.chipColor, const Color(0x14FFFFFF));
-  expect(style.menuColor, const Color(0xFF3F4249));
+  expect(style.menuColor, const Color(0xFF4E5052));
   expect(style.checkIconColor, const Color(0xFF9BBEFA));
   expect(style.chipTextStyle.color, Colors.white);
   expect(tester.widget<Material>(_chipMaterial).color, style.chipColor);

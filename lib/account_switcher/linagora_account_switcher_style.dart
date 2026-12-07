@@ -128,15 +128,36 @@ class LinagoraAccountSwitcherStyle {
     secondaryColor: const Color(0xA3FFFFFF),
     chipColor: const Color(0x14FFFFFF),
     chipHoverColor: const Color(0x14FFFFFF),
-    surfaceColor: const Color(0xFF3F4249),
+    surfaceColor: const Color(0xFF4E5052),
     accentColor: const Color(0xFF9BBEFA),
     dividerColor: const Color(0x1FFFFFFF),
     tileStyle: LinagoraPersonTileStyle.dark(),
-  ));
+  )).copyWith(
+    // The light shadow vanishes on a dark page, so the panel needs a deeper one.
+    menuShadow: const [
+      BoxShadow(
+        color: Color(0x66000000),
+        offset: Offset(0, 8),
+        blurRadius: 24,
+        spreadRadius: 2,
+      ),
+      BoxShadow(
+        color: Color(0x4D000000),
+        offset: Offset(0, 1),
+        blurRadius: 3,
+      ),
+    ],
+  );
 
   factory LinagoraAccountSwitcherStyle.material() => _material;
 
   factory LinagoraAccountSwitcherStyle.dark() => _dark;
+
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraAccountSwitcherStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraAccountSwitcherStyle.dark()
+          : LinagoraAccountSwitcherStyle.material();
 
   static LinagoraAccountSwitcherStyle _build(
     ({

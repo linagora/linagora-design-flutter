@@ -40,6 +40,12 @@ class LinagoraPresenceBadgeStyle {
 
   factory LinagoraPresenceBadgeStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraPresenceBadgeStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraPresenceBadgeStyle.dark()
+          : LinagoraPresenceBadgeStyle.material();
+
   static LinagoraPresenceBadgeStyle _build({required Color ringColor}) {
     final colors = LinagoraSysColors.material();
     return LinagoraPresenceBadgeStyle(

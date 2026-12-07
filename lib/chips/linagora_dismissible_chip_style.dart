@@ -55,6 +55,12 @@ class LinagoraDismissibleChipStyle {
 
   factory LinagoraDismissibleChipStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraDismissibleChipStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraDismissibleChipStyle.dark()
+          : LinagoraDismissibleChipStyle.material();
+
   static LinagoraDismissibleChipStyle _build({
     required Color color,
     required Color borderColor,

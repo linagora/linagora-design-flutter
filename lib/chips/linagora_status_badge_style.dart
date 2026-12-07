@@ -28,6 +28,12 @@ class LinagoraStatusBadgeStyle {
 
   factory LinagoraStatusBadgeStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraStatusBadgeStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraStatusBadgeStyle.dark()
+          : LinagoraStatusBadgeStyle.material();
+
   static LinagoraStatusBadgeStyle _build({
     required Color color,
     required Color textColor,
