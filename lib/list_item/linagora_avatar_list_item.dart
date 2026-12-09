@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_divider_style.dart';
 import 'package:linagora_design_flutter/style/linagora_hover_style.dart';
@@ -71,12 +69,12 @@ class _LinagoraAvatarListItemState extends State<LinagoraAvatarListItem> {
 
   @override
   Widget build(BuildContext context) {
-    final hoverStyle = LinagoraHoverStyle.material();
-    final dividerStyle = LinagoraDividerStyle.material();
+    final hoverStyle = LinagoraHoverStyle.of(context);
+    final dividerStyle = LinagoraDividerStyle.of(context);
     final textTheme = LinagoraTextTheme.material();
     final textThemeExtension = LinagoraTextThemeExtension.material();
-    final onSurface = LinagoraSysColors.material().onSurface;
-    final secondaryColor = LinagoraRefColors.material().tertiary[30];
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final secondaryColor = Theme.of(context).colorScheme.onSurfaceVariant;
     final subtitleHeading = widget.subtitleHeading;
     final subtitle = widget.subtitle;
     final trailingLabel = widget.trailingLabel;
@@ -183,8 +181,9 @@ class _LinagoraAvatarListItemState extends State<LinagoraAvatarListItem> {
                                     color: secondaryColor,
                                   )
                                 : textThemeExtension.bodyMedium3.copyWith(
-                                    color: LinagoraRefColors.material()
-                                        .tertiary[20],
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
                                   ),
                             maxLines: widget.subtitleMaxLines,
                             overflow: TextOverflow.ellipsis,
