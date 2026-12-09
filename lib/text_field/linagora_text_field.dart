@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/buttons/linagora_icon_button.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 import 'package:linagora_design_flutter/text_field/linagora_text_field_variant.dart';
@@ -8,8 +7,8 @@ import 'package:linagora_design_flutter/text_field/linagora_text_field_variant.d
 /// A Material 3 floating-label text field with the design system's
 /// filled/outline configurations and error/supporting-text states.
 ///
-/// Defaults come from the DS M3 tokens: [LinagoraSysColors.outline] border
-/// (1px) and [LinagoraSysColors.error] border (2px) with a 4px radius, plus
+/// Defaults come from the DS M3 tokens: the `colorScheme.outline` border
+/// (1px) and the `colorScheme.error` border (2px) with a 4px radius, plus
 /// [LinagoraTextTheme] typography for the label, input and hint. Every color,
 /// style, width and radius is overridable for other contexts.
 class LinagoraTextField extends StatelessWidget {
@@ -50,25 +49,25 @@ class LinagoraTextField extends StatelessWidget {
   final String? hintText;
 
   /// Style for [hintText]. Defaults to [LinagoraTextTheme] `bodyMedium`
-  /// (matching the typed-input font) colored with [LinagoraSysColors.tertiary].
+  /// (matching the typed-input font) colored with the `colorScheme.tertiary`.
   final TextStyle? hintStyle;
 
   /// Style for the floating label in the default (non-error) state.
   /// Defaults to [LinagoraTextTheme] `bodyMedium` (matching the hint/input
-  /// font) colored with [LinagoraSysColors.onSurface].
+  /// font) colored with the `colorScheme.onSurface`.
   final TextStyle? labelStyle;
 
   /// Style for the typed input text. Defaults to [LinagoraTextTheme]
-  /// `bodyMedium` colored with [LinagoraSysColors.onSurface].
+  /// `bodyMedium` colored with the `colorScheme.onSurface`.
   final TextStyle? inputStyle;
 
   /// Border color for the default (non-error) state.
-  /// Defaults to [LinagoraSysColors.outline].
+  /// Defaults to the `colorScheme.outline`.
   final Color? borderColor;
 
   /// Border, label and helper color applied when [errorText] is non-null.
   /// The error label/helper use [LinagoraTextTheme] `labelSmall`.
-  /// Defaults to [LinagoraSysColors.error].
+  /// Defaults to the `colorScheme.error`.
   final Color? errorBorderColor;
 
   /// Border width for the default (non-error) state.
@@ -125,7 +124,7 @@ class LinagoraTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = LinagoraSysColors.material();
+    final colors = Theme.of(context).colorScheme;
 
     // DS M3 color defaults; each is overridable.
     final effectiveBorderColor = borderColor ?? colors.outline;
@@ -145,7 +144,7 @@ class LinagoraTextField extends StatelessWidget {
       // Hint: matches the typed-input font (M3 bodyMedium) colored with the
       // DS tertiary, so placeholder and typed text don't visibly change size.
       hintStyle:
-          hintStyle ?? textTheme.bodyMedium?.copyWith(color: colors.tertiary),
+          hintStyle ?? textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
       // Label: matches the hint/input font (M3 bodyMedium); error state
       // recolors it below.
       labelStyle:
@@ -219,7 +218,7 @@ class LinagoraTextField extends StatelessWidget {
   Widget _maybeWrapWithHeader(
     BuildContext context,
     Widget field,
-    LinagoraSysColors colors,
+    ColorScheme colors,
   ) {
     if (title == null && description == null) return field;
 

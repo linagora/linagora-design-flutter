@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
@@ -38,13 +36,14 @@ class LinagoraEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = LinagoraTextTheme.material();
+    final colors = Theme.of(context).colorScheme;
     final description = this.description;
 
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: compact ? _compactWidth : _width),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: LinagoraRefColors.material().primary[100]?.withValues(
+          color: colors.surfaceContainerLowest.withValues(
             alpha: _backgroundOpacity,
           ),
           borderRadius: const BorderRadius.all(Radius.circular(_radius)),
@@ -69,9 +68,7 @@ class LinagoraEmptyState extends StatelessWidget {
                   description,
                   textAlign: TextAlign.center,
                   style: (compact ? textTheme.labelLarge : textTheme.bodyLarge)
-                      ?.copyWith(
-                        color: LinagoraRefColors.material().tertiary[20],
-                      ),
+                      ?.copyWith(color: colors.onSurfaceVariant),
                 ),
               ],
               const SizedBox(height: _gap),
@@ -82,9 +79,7 @@ class LinagoraEmptyState extends StatelessWidget {
                     (compact
                             ? textTheme.headlineSmall
                             : textTheme.headlineLarge)
-                        ?.copyWith(
-                          color: LinagoraSysColors.material().onSurface,
-                        ),
+                        ?.copyWith(color: colors.onSurface),
               ),
             ],
           ),

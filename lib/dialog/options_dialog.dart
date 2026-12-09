@@ -1,7 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_key_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
 
 class LinagoraDialogOption<T> extends Equatable {
   const LinagoraDialogOption({
@@ -47,7 +45,7 @@ class OptionsDialog<T> extends StatelessWidget {
         onPressed: Navigator.of(context).pop,
         icon: Icon(
           Icons.close,
-          color: LinagoraRefColors.material().neutral[10],
+          color: theme.colorScheme.onSurface,
         ),
       ),
     );
@@ -60,13 +58,13 @@ class OptionsDialog<T> extends StatelessWidget {
               fontSize: 17,
               height: 24 / 17,
               fontWeight: FontWeight.w600,
-              color: LinagoraRefColors.material().neutral[10],
+              color: theme.colorScheme.onSurface,
             )
           : textTheme.headlineSmall?.copyWith(
               fontSize: 24,
               height: 32 / 24,
               letterSpacing: 0,
-              color: LinagoraRefColors.material().neutral[10],
+              color: theme.colorScheme.onSurface,
             ),
     );
 
@@ -84,8 +82,7 @@ class OptionsDialog<T> extends StatelessWidget {
                       border: Border(
                         top: BorderSide(
                           width: 1,
-                          color: LinagoraKeyColors.material()
-                              .primary
+                          color: theme.colorScheme.primary
                               .withValues(alpha: 0.16),
                         ),
                       ),
@@ -112,7 +109,7 @@ class OptionsDialog<T> extends StatelessWidget {
                                   height: 20 / 14,
                                   letterSpacing: 0.25,
                                   color:
-                                      LinagoraRefColors.material().neutral[10],
+                                      theme.colorScheme.onSurface,
                                 ),
                               ),
                             ),
@@ -142,12 +139,12 @@ class OptionsDialog<T> extends StatelessWidget {
           ? textTheme.bodyLarge?.copyWith(
               fontSize: 17,
               height: 24 / 17,
-              color: LinagoraRefColors.material().neutral[10],
+              color: theme.colorScheme.onSurface,
             )
           : textTheme.titleSmall?.copyWith(
               fontSize: 14,
               height: 20 / 14,
-              color: LinagoraRefColors.material().neutral[10],
+              color: theme.colorScheme.onSurface,
             );
 
       descriptionWidget = Padding(
@@ -161,7 +158,7 @@ class OptionsDialog<T> extends StatelessWidget {
 
     if (isBottomSheet) {
       return Dialog(
-        backgroundColor: LinagoraRefColors.material().neutral[99],
+        backgroundColor: theme.colorScheme.surfaceContainerLowest,
         insetPadding: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -209,7 +206,7 @@ class OptionsDialog<T> extends StatelessWidget {
       child: Container(
         padding: const EdgeInsetsDirectional.all(16),
         decoration: BoxDecoration(
-          color: LinagoraRefColors.material().neutral[100],
+          color: theme.colorScheme.surfaceContainerLowest,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
         constraints: const BoxConstraints(maxWidth: 448),

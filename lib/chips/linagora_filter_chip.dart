@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/colors/linagora_state_layer.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
@@ -36,7 +35,7 @@ class LinagoraFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sysColors = LinagoraSysColors.material();
+    final sysColors = Theme.of(context).colorScheme;
     final disabledLayer = LinagoraStateLayer(sysColors.onSurface).opacityLayer2;
 
     // The chip sits on a canvas-coloured Material, which would fill an

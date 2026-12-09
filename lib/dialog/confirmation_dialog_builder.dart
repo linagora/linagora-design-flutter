@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/images/linagora_design_images.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
@@ -89,7 +88,7 @@ class ConfirmationDialogBuilder extends StatelessWidget {
             ),
             insetPadding: outsideDialogPadding,
             alignment: alignment ?? Alignment.center,
-            backgroundColor: Colors.white,
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
             child: _BodyContent(
               title: title,
               textContent: textContent,
@@ -163,9 +162,9 @@ class _BodyContent extends StatelessWidget {
     final child = Container(
       width: 421,
       constraints: BoxConstraints(maxWidth: maxWidth),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.all(Radius.circular(16)),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLowest,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
       ),
       margin: margin,
       child: Stack(
@@ -181,7 +180,7 @@ class _BodyContent extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildTitle(textTheme),
+                _buildTitle(textTheme, theme.colorScheme.onSurface),
                 _buildContent(textTheme),
                 _buildAdditionalContent(),
                 _buildActionButtons(context),
@@ -219,14 +218,14 @@ class _BodyContent extends StatelessWidget {
     }
   }
 
-  Widget _buildTitle(TextTheme textTheme) {
+  Widget _buildTitle(TextTheme textTheme, Color color) {
     return title.trim().isNotEmpty
         ? Center(
             child: Text(
               title,
               textAlign: TextAlign.center,
               style: textTheme.headlineSmall?.copyWith(
-                color: const Color(0xFF424244),
+                color: color,
               ),
             ),
           )
@@ -294,8 +293,9 @@ class _BodyContent extends StatelessWidget {
                 child: _ConfirmDialogButton(
                   label: confirmText,
                   backgroundColor: confirmBackgroundButtonColor ??
-                      LinagoraSysColors.material().primary,
-                  textColor: confirmLabelButtonColor ?? Colors.white,
+                      Theme.of(context).colorScheme.primary,
+                  textColor: confirmLabelButtonColor ??
+                      Theme.of(context).colorScheme.onPrimary,
                   onTapAction: onConfirmButtonAction,
                 ),
               ),
@@ -332,8 +332,9 @@ class _BodyContent extends StatelessWidget {
                 child: _ConfirmDialogButton(
                   label: confirmText,
                   backgroundColor: confirmBackgroundButtonColor ??
-                      LinagoraSysColors.material().primary,
-                  textColor: confirmLabelButtonColor ?? Colors.white,
+                      Theme.of(context).colorScheme.primary,
+                  textColor: confirmLabelButtonColor ??
+                      Theme.of(context).colorScheme.onPrimary,
                   onTapAction: onConfirmButtonAction,
                 ),
               ),
