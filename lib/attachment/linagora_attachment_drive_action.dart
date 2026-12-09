@@ -67,7 +67,7 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
       ),
       LinagoraAttachmentDriveState.checking => (
         checkingLabel,
-        null,
+        onSave,
         _spinningIcon(style, m),
       ),
       LinagoraAttachmentDriveState.saving => (
