@@ -79,20 +79,23 @@ class LinagoraAttachmentChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Flexible(child: _buildFile(style)),
-          LinagoraAttachmentDriveAction(
-            state: data.driveState,
-            saveLabel: saveLabel,
-            checkingLabel: checkingLabel,
-            savingLabel: savingLabel,
-            savedLabel: savedLabel,
-            openLabel: openInDriveLabel,
-            onSave: onSave,
-            onOpen: onOpenInDrive,
-            driveIcon: driveIcon,
-            checkIcon: checkIcon,
-            progressIcon: progressIcon,
-            style: style,
-          ),
+          // Without a save action an idle chip offers no Drive control.
+          if (data.driveState != LinagoraAttachmentDriveState.idle ||
+              onSave != null)
+            LinagoraAttachmentDriveAction(
+              state: data.driveState,
+              saveLabel: saveLabel,
+              checkingLabel: checkingLabel,
+              savingLabel: savingLabel,
+              savedLabel: savedLabel,
+              openLabel: openInDriveLabel,
+              onSave: onSave,
+              onOpen: onOpenInDrive,
+              driveIcon: driveIcon,
+              checkIcon: checkIcon,
+              progressIcon: progressIcon,
+              style: style,
+            ),
           AttachmentActionTarget(
             label: downloadLabel,
             onTap: onDownload,

@@ -47,6 +47,27 @@ void main() {
     });
   }
 
+  testWidgets('idle chip without a save action hides the Drive control', (
+    tester,
+  ) async {
+    await pumpAttachment(
+      tester,
+      const LinagoraAttachmentChip(
+        data: LinagoraAttachmentChipData(
+          name: 'a.pdf',
+          fileIcon: Icon(Icons.insert_drive_file, size: 16),
+        ),
+        saveLabel: 'Save to Drive',
+        checkingLabel: 'Checking Drive',
+        savingLabel: 'Saving to Drive',
+        savedLabel: 'Saved to Drive',
+        downloadLabel: 'Download attachment',
+      ),
+    );
+
+    expect(find.byType(LinagoraAttachmentDriveAction), findsNothing);
+  });
+
   testWidgets('chip, save and download handle independent taps', (tester) async {
     final semantics = tester.ensureSemantics();
     final actions = <String>[];
@@ -129,7 +150,7 @@ LinagoraAttachmentChip buildChip({
     savedLabel: 'Saved to Drive',
     downloadLabel: 'Download attachment',
     onTap: onTap,
-    onSave: onSave,
+    onSave: onSave ?? () {},
     onDownload: onDownload,
   );
 }
