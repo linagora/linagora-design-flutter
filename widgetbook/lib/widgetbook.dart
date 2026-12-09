@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:widgetbook/widgetbook.dart' hide AlignmentAddon;
 import 'package:widgetbook_workspace/components/account_switcher/linagora_account_switcher_use_case.dart';
+import 'package:widgetbook_workspace/components/attachment/linagora_attachment_chip_use_case.dart';
 import 'package:widgetbook_workspace/components/avatar/linagora_presence_badge_use_case.dart';
 import 'package:widgetbook_workspace/components/avatar/linagora_stacked_avatars_use_case.dart';
 import 'package:widgetbook_workspace/components/banners/linagora_alert_use_case.dart';
@@ -397,6 +398,15 @@ class WidgetbookApp extends StatelessWidget {
         WidgetbookFolder(
           name: 'Chips',
           children: [
+            WidgetbookComponent(
+              name: 'Linagora attachment chip',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Save to Drive',
+                  builder: (context) => linagoraAttachmentChipUseCase(context),
+                ),
+              ],
+            ),
             WidgetbookComponent(
               name: 'Linagora dismissible chip',
               useCases: [
