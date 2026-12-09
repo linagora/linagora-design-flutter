@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_hover_style.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
@@ -56,8 +55,8 @@ class LinagoraReactionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onSurface = LinagoraSysColors.material().onSurface;
-    final hoverStyle = LinagoraHoverStyle.material();
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final hoverStyle = LinagoraHoverStyle.of(context);
     final avatarSize = size.avatarSize;
     final textTheme = LinagoraTextTheme.material();
     final emojiStyle = switch (size) {
