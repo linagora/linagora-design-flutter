@@ -4,6 +4,7 @@ import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
 import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 import 'package:linagora_design_flutter/style/linagora_typography.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 
 abstract class TwakeThemes {
   static const double iconSize = 24.0;
@@ -74,6 +75,34 @@ abstract class TwakeThemes {
       ),
       bottomSheetTheme: _bottomSheetTheme(brightness),
       bottomNavigationBarTheme: _bottomNavigationBarTheme(textTheme),
+    );
+  }
+
+  /// [base] with its colours replaced by the Twake UI tokens: the
+  /// [TwakeUiColors] extension and a [ColorScheme] filled from it, the way an
+  /// app consuming the themed widgets wires them (mirrors
+  /// `test/twake_ui/twake_theme.dart`, which the widgetbook cannot import).
+  static ThemeData withTwakeUiColors(ThemeData base, TwakeUiColors c) {
+    return base.copyWith(
+      scaffoldBackgroundColor: c.background.paper,
+      colorScheme: ColorScheme(
+        brightness: base.brightness,
+        primary: c.primary.main,
+        onPrimary: c.primary.contrastText,
+        secondary: c.secondary.main,
+        onSecondary: c.secondary.contrastText,
+        secondaryContainer: c.primary.light,
+        error: c.error.main,
+        onError: c.error.contrastText,
+        surface: c.background.paper,
+        surfaceContainerLowest: c.background.paper,
+        surfaceContainerHighest: c.background.defaultColor,
+        onSurface: c.text.primary,
+        onSurfaceVariant: c.text.secondary,
+        outline: c.border.main,
+        outlineVariant: c.divider,
+      ),
+      extensions: [...base.extensions.values, c],
     );
   }
 

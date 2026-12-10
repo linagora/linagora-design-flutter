@@ -59,7 +59,7 @@ class ReactionsPicker extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     color: backgroundColor ??
-                        LinagoraSysColors.material().onPrimary,
+                        Theme.of(context).colorScheme.surfaceContainerLowest,
                     borderRadius: BorderRadius.all(
                       Radius.circular(borderRadius),
                     ),
@@ -97,7 +97,8 @@ class ReactionsPicker extends StatelessWidget {
                           decoration:
                               myEmojiReacted != null && myEmojiReacted == emoji
                                   ? BoxDecoration(
-                                      color: LinagoraSysColors.material()
+                                      color: Theme.of(context)
+                                          .colorScheme
                                           .onSurface
                                           .withOpacity(0.1),
                                       shape: BoxShape.circle,
@@ -134,8 +135,9 @@ class ReactionsPicker extends StatelessWidget {
                                     child: Icon(
                                       Icons.expand_circle_down,
                                       size: 32,
-                                      color: LinagoraRefColors.material()
-                                          .neutral[80],
+                                      color: TwakeUiColors.of(context)
+                                          .text
+                                          .disabled,
                                     ),
                                   ),
                               onTap: () {

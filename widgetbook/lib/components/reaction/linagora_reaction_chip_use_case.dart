@@ -18,6 +18,7 @@ Widget linagoraReactionChipUseCase(BuildContext context) {
     label: 'Show count',
     initialValue: true,
   );
+  final selected = context.knobs.boolean(label: 'Selected');
   final count = context.knobs.int.slider(
     label: 'Count',
     initialValue: 12,
@@ -27,7 +28,7 @@ Widget linagoraReactionChipUseCase(BuildContext context) {
   final reactionCount = showCount ? count : null;
 
   return ColoredBox(
-    color: const Color(0xFFF5F7FA),
+    color: Theme.of(context).colorScheme.surface,
     child: Padding(
       padding: const EdgeInsets.all(LinagoraSpacing.base * 3),
       child: Align(
@@ -36,11 +37,13 @@ Widget linagoraReactionChipUseCase(BuildContext context) {
           _ChipVariant.emoji => LinagoraReactionChip(
               emoji: emoji,
               count: reactionCount,
+              selected: selected,
               onTap: () {},
             ),
           _ChipVariant.image => LinagoraReactionChip.image(
               image: const FlutterLogo(),
               count: reactionCount,
+              selected: selected,
               onTap: () {},
             ),
           _ChipVariant.remaining => LinagoraReactionChip.remaining(

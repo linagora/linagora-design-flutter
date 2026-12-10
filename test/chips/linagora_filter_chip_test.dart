@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
+import '../twake_ui/twake_theme.dart';
+
 void main() {
-  Widget build({required bool selected, ValueChanged<bool>? onSelected}) {
+  Widget build({
+    required bool selected,
+    ValueChanged<bool>? onSelected,
+    ThemeData? theme,
+  }) {
     return MaterialApp(
+      theme: theme,
       home: Scaffold(
         body: Center(
           child: LinagoraFilterChip(
@@ -20,18 +27,48 @@ void main() {
   RawChip rawChip(WidgetTester tester) =>
       tester.widget<RawChip>(find.byType(RawChip));
 
-  testWidgets('selected chip is filled and has no outline', (tester) async {
-    await tester.pumpWidget(build(selected: true, onSelected: (_) {}));
-    final chip = rawChip(tester);
-    const states = {WidgetState.selected};
+  for (final MapEntry(key: mode, value: (theme, tokens))
+      in twakeThemes.entries) {
+    testWidgets('selected chip is filled and has no outline ($mode)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        build(selected: true, onSelected: (_) {}, theme: theme),
+      );
+      final chip = rawChip(tester);
+      const states = {WidgetState.selected};
 
+      expect(chip.color?.resolve(states), tokens.primary.light);
+      expect(
+        (chip.side as WidgetStateBorderSide).resolve(states)?.color,
+        Colors.transparent,
+      );
+    });
+
+    testWidgets('unselected chip is outlined and not filled ($mode)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        build(selected: false, onSelected: (_) {}, theme: theme),
+      );
+      final chip = rawChip(tester);
+
+      expect(chip.color?.resolve({}), Colors.transparent);
+      expect(
+        (chip.side as WidgetStateBorderSide).resolve({})?.color,
+        tokens.border.main,
+      );
+    });
+  }
+
+  test('the dark chip colours differ from the light ones', () {
     expect(
-      chip.color?.resolve(states),
-      LinagoraSysColors.material().secondaryContainer,
+      TwakeUiColors.dark.primary.light,
+      isNot(TwakeUiColors.light.primary.light),
     );
     expect(
-      (chip.side as WidgetStateBorderSide).resolve(states)?.color,
-      Colors.transparent,
+      TwakeUiColors.dark.border.main,
+      isNot(TwakeUiColors.light.border.main),
     );
   });
 
@@ -45,17 +82,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byType(RawChip)).height, unselectedHeight);
     expect(labelLeft - chipLeft, 16);
-  });
-
-  testWidgets('unselected chip is outlined and not filled', (tester) async {
-    await tester.pumpWidget(build(selected: false, onSelected: (_) {}));
-    final chip = rawChip(tester);
-
-    expect(chip.color?.resolve({}), Colors.transparent);
-    expect(
-      (chip.side as WidgetStateBorderSide).resolve({})?.color,
-      LinagoraSysColors.material().outline,
-    );
   });
 
   testWidgets('unselected chip lets its background show through', (

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
+import 'twake_ui/twake_theme.dart';
+
 void main() {
   testWidgets('does not overflow with long title/subtitle on narrow width', (
     tester,
@@ -404,35 +406,49 @@ void main() {
     expect(chevron.color, isNot(defaultIconColor));
   });
 
-  testWidgets('without color overrides, defaults are unchanged', (
-    tester,
-  ) async {
-    final defaultTitleColor = LinagoraSysColors.material().onSurface;
-    final defaultSubtitleColor = LinagoraRefColors.material().tertiary[30];
-    final defaultIconColor = defaultSubtitleColor;
-
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: LinagoraSettingItem(
-            title: 'Name',
-            subtitle: 'Description',
-            leadingIcon: Icons.chat_bubble_outline,
+  for (final MapEntry(key: mode, value: (theme, tokens))
+      in twakeThemes.entries) {
+    testWidgets(
+      'without color overrides, texts and icons follow the $mode theme',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: theme,
+            home: const Scaffold(
+              body: LinagoraSettingItem(
+                title: 'Name',
+                subtitle: 'Description',
+                leadingIcon: Icons.chat_bubble_outline,
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+        await tester.pump();
+
+        final titleText = tester.widget<Text>(find.text('Name'));
+        final subtitleText = tester.widget<Text>(find.text('Description'));
+        final icon = tester.widget<Icon>(
+          find.byIcon(Icons.chat_bubble_outline),
+        );
+        final chevron = tester.widget<Icon>(find.byIcon(Icons.chevron_right));
+
+        expect(titleText.style?.color, tokens.text.primary);
+        expect(subtitleText.style?.color, tokens.text.secondary);
+        expect(icon.color, tokens.text.secondary);
+        expect(chevron.color, tokens.text.secondary);
+      },
     );
-    await tester.pump();
+  }
 
-    final titleText = tester.widget<Text>(find.text('Name'));
-    final subtitleText = tester.widget<Text>(find.text('Description'));
-    final icon = tester.widget<Icon>(find.byIcon(Icons.chat_bubble_outline));
-    final chevron = tester.widget<Icon>(find.byIcon(Icons.chevron_right));
-
-    expect(titleText.style?.color, defaultTitleColor);
-    expect(subtitleText.style?.color, defaultSubtitleColor);
-    expect(icon.color, defaultIconColor);
-    expect(chevron.color, defaultIconColor);
+  test('the setting item text tokens differ between light and dark', () {
+    expect(
+      TwakeUiColors.dark.text.primary,
+      isNot(TwakeUiColors.light.text.primary),
+    );
+    expect(
+      TwakeUiColors.dark.text.secondary,
+      isNot(TwakeUiColors.light.text.secondary),
+    );
   });
 
   testWidgets('crossAxisAlignment positions the content, not the trailing', (

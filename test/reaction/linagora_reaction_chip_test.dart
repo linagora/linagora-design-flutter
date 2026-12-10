@@ -3,11 +3,62 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
+import '../twake_ui/twake_theme.dart';
+
 void main() {
-  Widget build(Widget chip) {
+  Widget build(Widget chip, {ThemeData? theme}) {
     return MaterialApp(
+      theme: theme,
       home: Scaffold(body: Row(children: [chip])),
     );
+  }
+
+  Material chipMaterial(WidgetTester tester) => tester.widget<Material>(
+    find
+        .descendant(
+          of: find.byType(LinagoraReactionChip),
+          matching: find.byType(Material),
+        )
+        .first,
+  );
+
+  Color? borderColor(Material m) =>
+      (m.shape as RoundedRectangleBorder).side.color;
+
+  for (final MapEntry(key: mode, value: (theme, tokens))
+      in twakeThemes.entries) {
+    testWidgets('own reaction has a primary tint and border ($mode)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        build(
+          const LinagoraReactionChip(emoji: '👍', count: 2, selected: true),
+          theme: theme,
+        ),
+      );
+
+      final material = chipMaterial(tester);
+      expect(borderColor(material), tokens.primary.main);
+      expect(
+        material.color,
+        Color.alphaBlend(
+          tokens.primary.main.withValues(alpha: 0.16),
+          tokens.background.paper,
+        ),
+      );
+    });
+
+    testWidgets('a reaction that is not mine has no primary tint ($mode)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        build(const LinagoraReactionChip(emoji: '👍', count: 2), theme: theme),
+      );
+
+      final material = chipMaterial(tester);
+      expect(material.color, tokens.background.paper);
+      expect(borderColor(material), isNot(tokens.primary.main));
+    });
   }
 
   Size chipSize(WidgetTester tester) =>
