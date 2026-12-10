@@ -72,18 +72,24 @@ class WidgetbookApp extends StatelessWidget {
           themes: [
             WidgetbookTheme(
               name: 'Light',
-              data: TwakeThemes.buildTheme(
-                context,
-                Brightness.light,
-                LinagoraSysColors.material().onPrimary,
+              data: TwakeThemes.withTwakeUiColors(
+                TwakeThemes.buildTheme(
+                  context,
+                  Brightness.light,
+                  LinagoraSysColors.material().onPrimary,
+                ),
+                TwakeUiColors.light,
               ),
             ),
             WidgetbookTheme(
               name: 'Dark',
-              data: TwakeThemes.buildTheme(
-                context,
-                Brightness.dark,
-                LinagoraSysColors.material().onPrimaryDark,
+              data: TwakeThemes.withTwakeUiColors(
+                TwakeThemes.buildTheme(
+                  context,
+                  Brightness.dark,
+                  LinagoraSysColors.material().onPrimaryDark,
+                ),
+                TwakeUiColors.dark,
               ),
             ),
           ],

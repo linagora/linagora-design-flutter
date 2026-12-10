@@ -49,7 +49,7 @@ class LinagoraTextField extends StatelessWidget {
   final String? hintText;
 
   /// Style for [hintText]. Defaults to [LinagoraTextTheme] `bodyMedium`
-  /// (matching the typed-input font) colored with the `colorScheme.tertiary`.
+  /// (matching the typed-input font) colored with the `colorScheme.onSurfaceVariant`.
   final TextStyle? hintStyle;
 
   /// Style for the floating label in the default (non-error) state.
@@ -142,7 +142,7 @@ class LinagoraTextField extends StatelessWidget {
     // errorText, suffixIcon) can't live on a theme, so they're layered below.
     final dsTheme = InputDecorationTheme(
       // Hint: matches the typed-input font (M3 bodyMedium) colored with the
-      // DS tertiary, so placeholder and typed text don't visibly change size.
+      // `onSurfaceVariant`, so placeholder and typed text don't visibly change size.
       hintStyle:
           hintStyle ?? textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
       // Label: matches the hint/input font (M3 bodyMedium); error state
