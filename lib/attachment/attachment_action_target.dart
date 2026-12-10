@@ -17,7 +17,7 @@ class AttachmentActionTarget extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
 
-  static const double size = 24;
+  static const double size = 48;
   static const double iconSize = 16;
 
   @override

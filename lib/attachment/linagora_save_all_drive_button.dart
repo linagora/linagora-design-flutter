@@ -33,6 +33,7 @@ class LinagoraSaveAllDriveButton extends StatelessWidget {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
     final progress = this.progress;
     const size = AttachmentActionTarget.size;
+    const iconSize = 24.0;
 
     return AttachmentActionTarget(
       label: progress == null ? label : stopLabel,
@@ -43,19 +44,21 @@ class LinagoraSaveAllDriveButton extends StatelessWidget {
         children: [
           SizedBox.square(
             dimension: size,
-            child: progress == null
-                ? saveIcon ??
-                    attachmentAsset(
-                      LinagoraDesignImages.attachmentAddToDriveIcon,
-                      size,
-                      color: style.saveAllIconColor,
-                    )
-                : stopIcon ??
-                    Icon(
-                      Icons.stop_circle_outlined,
-                      size: size,
-                      color: style.saveAllIconColor,
-                    ),
+            child: Center(
+              child: progress == null
+                  ? saveIcon ??
+                      attachmentAsset(
+                        LinagoraDesignImages.attachmentAddToDriveIcon,
+                        iconSize,
+                        color: style.saveAllIconColor,
+                      )
+                  : stopIcon ??
+                      Icon(
+                        Icons.stop_circle_outlined,
+                        size: iconSize,
+                        color: style.saveAllIconColor,
+                      ),
+            ),
           ),
           if (progress != null) ...[
             const SizedBox(width: 4),

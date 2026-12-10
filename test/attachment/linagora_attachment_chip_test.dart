@@ -6,7 +6,7 @@ import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 const _name = 'a-very-long-attachment-name-that-must-be-truncated.pdf';
 
 void main() {
-  testWidgets('chip hugs content up to 159 px and ellipsizes the name', (
+  testWidgets('chip hugs its content and ellipsizes the name at 79 px', (
     tester,
   ) async {
     await pumpAttachment(tester, buildChip());
@@ -14,7 +14,8 @@ void main() {
     final name = find.text(_name);
     final text = tester.widget<Text>(name);
 
-    expect(tester.getSize(chip), const Size(159, 32));
+    // 12 inset + 16 icon + 4 gap + 79 name + the 48 Drive target.
+    expect(tester.getSize(chip), const Size(159, 48));
     expect(tester.getSize(name).width, 79);
     expect(text.maxLines, 1);
     expect(text.overflow, TextOverflow.ellipsis);
@@ -79,8 +80,8 @@ void main() {
 
     final drive = find.byTooltip('Save to Drive');
     final download = find.byTooltip('Download attachment');
-    expect(tester.getSize(drive), const Size(24, 24));
-    expect(tester.getSize(download), const Size(24, 24));
+    expect(tester.getSize(drive), const Size(48, 48));
+    expect(tester.getSize(download), const Size(48, 48));
     expect(tester.getRect(drive).overlaps(tester.getRect(download)), isFalse);
     expect(find.bySemanticsLabel('Save to Drive'), findsOneWidget);
     expect(find.bySemanticsLabel('Download attachment'), findsOneWidget);
@@ -105,7 +106,7 @@ void main() {
       find.descendant(of: chip, matching: find.byType(Material)),
     );
     expect(material.color, const Color(0xFFF3F6F9));
-    expect(tester.getSize(chip).height, 32);
+    expect(tester.getSize(chip).height, 48);
     expect(tester.getSize(chip).width, greaterThanOrEqualTo(71));
     expect(find.byType(Icon), findsNothing);
     expect(find.bySemanticsLabel('+5 more'), findsOneWidget);

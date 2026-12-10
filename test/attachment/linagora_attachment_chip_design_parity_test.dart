@@ -67,16 +67,39 @@ void main() {
       },
     );
 
-    testWidgets('chip keeps the Figma fixed 159 width for a short filename', (
+    testWidgets('chip is flexible: width follows the filename up to 79 px', (
       tester,
     ) async {
       await pumpAttachment(
         tester,
         _chip(name: 'a', onSave: () {}, onDownload: () {}),
       );
+      final short = tester.getSize(find.byType(LinagoraAttachmentChip)).width;
 
-      // Figma Attachment List main component is w-[159px], justify-between.
-      expect(tester.getSize(find.byType(LinagoraAttachmentChip)).width, 159);
+      await pumpAttachment(
+        tester,
+        _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
+      );
+      final long = tester.getSize(find.byType(LinagoraAttachmentChip)).width;
+
+      expect(short, lessThan(long));
+      expect(tester.getSize(find.text('a' * 80)).width, 79);
+    });
+
+    testWidgets('inner spacing matches Figma: 12 inset, 16 icon, 4 gap', (
+      tester,
+    ) async {
+      await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () {}));
+
+      final chip = tester.getRect(find.byType(LinagoraAttachmentChip));
+      final icon = tester.getRect(find.byIcon(Icons.insert_drive_file));
+      final name = tester.getRect(find.text(_name));
+
+      expect(icon.left - chip.left, 12);
+      expect(icon.size, const Size(16, 16));
+      expect(name.left - icon.right, 4);
+      expect(chip.height, 48);
+      expect(icon.center.dy, closeTo(chip.center.dy, 0.5));
     });
   });
 
@@ -272,8 +295,8 @@ void main() {
 
         expect(download.right, lessThanOrEqualTo(drive.left));
         expect(drive.right, lessThanOrEqualTo(name.left));
-        // The 8 px trailing inset sits on the outer (left) edge in RTL.
-        expect(glyph.left - chip.left, closeTo(8, 1));
+        // The 10.67 glyph is centred in its 48 target, mirrored in RTL.
+        expect(glyph.left - chip.left, closeTo((48 - 32 / 3) / 2, 1));
       },
     );
 
@@ -292,7 +315,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(
         tester.getSize(find.byType(LinagoraAttachmentChip)).height,
-        greaterThan(32),
+        greaterThanOrEqualTo(48),
       );
     });
 

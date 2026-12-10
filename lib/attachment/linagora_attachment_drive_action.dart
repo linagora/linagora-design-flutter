@@ -54,18 +54,22 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
       LinagoraAttachmentDriveState.checking => (
         checkingLabel,
         null,
-        _spinningIcon(),
+        _spinningIcon(style),
       ),
       LinagoraAttachmentDriveState.saving => (
         savingLabel,
         null,
-        _spinningIcon(),
+        _spinningIcon(style),
       ),
       LinagoraAttachmentDriveState.saved => (
         onOpen == null ? savedLabel : openLabel ?? savedLabel,
         onOpen,
         checkIcon ??
-            attachmentAsset(LinagoraDesignImages.attachmentSavedCheckIcon, 13.33),
+            attachmentAsset(
+              LinagoraDesignImages.attachmentSavedCheckIcon,
+              13.33,
+              color: style.savedIconColor,
+            ),
       ),
     };
 
@@ -87,9 +91,13 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
     );
   }
 
-  Widget _spinningIcon() => _SpinningDriveIcon(
+  Widget _spinningIcon(LinagoraAttachmentChipStyle style) => _SpinningDriveIcon(
     child: progressIcon ??
-        attachmentAsset(LinagoraDesignImages.attachmentSavingProgressIcon, 13.33),
+        attachmentAsset(
+          LinagoraDesignImages.attachmentSavingProgressIcon,
+          13.33,
+          color: style.progressIconColor,
+        ),
   );
 }
 
@@ -107,7 +115,17 @@ class _SpinningDriveIconState extends State<_SpinningDriveIcon>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1000),
-  )..repeat();
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
 
   @override
   void dispose() {

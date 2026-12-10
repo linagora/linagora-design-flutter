@@ -48,7 +48,7 @@ void main() {
       expect((picture.bytesLoader as SvgAssetLoader).assetName, asset);
       expect(find.bySemanticsLabel(label), findsOneWidget);
       final target = find.byTooltip(label);
-      expect(tester.getSize(target), const Size(24, 24));
+      expect(tester.getSize(target), const Size(48, 48));
 
       final rotation = find.descendant(
         of: find.byType(LinagoraAttachmentDriveAction),

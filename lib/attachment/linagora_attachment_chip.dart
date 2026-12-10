@@ -62,10 +62,16 @@ class LinagoraAttachmentChip extends StatelessWidget {
 
   static const double _nameMaxWidth = 79;
   static const double _iconSize = AttachmentActionTarget.iconSize;
+  // Figma draws the download glyph 10.67 px inside its 16 px frame.
+  static const double _downloadGlyphSize = 32 / 3;
 
   @override
   Widget build(BuildContext context) {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
+    // Without a save action an idle chip offers no Drive control.
+    final showDrive =
+        data.driveState != LinagoraAttachmentDriveState.idle || onSave != null;
+    final showDownload = onDownload != null;
     return Material(
       color: data.driveState == LinagoraAttachmentDriveState.saved
           ? style.savedBackground
@@ -78,10 +84,8 @@ class LinagoraAttachmentChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Flexible(child: _buildFile(style)),
-          // Without a save action an idle chip offers no Drive control.
-          if (data.driveState != LinagoraAttachmentDriveState.idle ||
-              onSave != null)
+          Flexible(child: _buildFile(style, hasActions: showDrive || showDownload)),
+          if (showDrive)
             LinagoraAttachmentDriveAction(
               state: data.driveState,
               saveLabel: saveLabel,
@@ -96,64 +100,85 @@ class LinagoraAttachmentChip extends StatelessWidget {
               progressIcon: progressIcon,
               style: style,
             ),
-          AttachmentActionTarget(
-            label: downloadLabel,
-            onTap: onDownload,
-            // The download target includes the chip's trailing 8 px inset.
-            child: SizedBox.square(
-              dimension: AttachmentActionTarget.size,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: SizedBox.square(
-                  dimension: _iconSize,
-                  child: downloadIcon ??
-                      attachmentAsset(
-                        LinagoraDesignImages.attachmentDownloadIcon,
-                        _iconSize,
-                        color: style.textStyle.color?.withValues(alpha: 1),
-                      ),
+          if (showDownload)
+            AttachmentActionTarget(
+              label: downloadLabel,
+              onTap: onDownload,
+              child: SizedBox.square(
+                dimension: AttachmentActionTarget.size,
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: _iconSize,
+                    child: downloadIcon ??
+                        Center(
+                          child: attachmentAsset(
+                            LinagoraDesignImages.attachmentDownloadIcon,
+                            _downloadGlyphSize,
+                            color: style.textStyle.color?.withValues(alpha: 1),
+                          ),
+                        ),
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildFile(LinagoraAttachmentChipStyle style) {
-    return InkWell(
+  Widget _buildFile(
+    LinagoraAttachmentChipStyle style, {
+    required bool hasActions,
+  }) {
+    final content = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AttachmentActionTarget.size),
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(12, 8, hasActions ? 0 : 8, 8),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ExcludeSemantics(
+                child: SizedBox.square(
+                  dimension: _iconSize,
+                  child: IconTheme.merge(
+                    data: const IconThemeData(size: _iconSize),
+                    child: data.fileIcon,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _nameMaxWidth),
+                  child: Text(
+                    data.name,
+                    style: style.textStyle,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (onTap == null && onLongPress == null) return content;
+    return Semantics(
+      button: true,
+      label: data.name,
       onTap: onTap,
       onLongPress: onLongPress,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 0, 8),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: SizedBox.square(
-                dimension: _iconSize,
-                child: IconTheme.merge(
-                  data: const IconThemeData(size: _iconSize),
-                  child: data.fileIcon,
-                ),
-              ),
-            ),
-            const SizedBox(width: 4),
-            Flexible(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _nameMaxWidth),
-                child: Text(
-                  data.name,
-                  style: style.textStyle,
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-          ],
-        ),
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        excludeFromSemantics: true,
+        child: ExcludeSemantics(child: content),
       ),
     );
   }

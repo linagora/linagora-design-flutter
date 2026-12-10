@@ -11,6 +11,8 @@ class LinagoraAttachmentChipStyle {
     required this.textStyle,
     required this.driveIconColor,
     required this.saveAllIconColor,
+    required this.savedIconColor,
+    required this.progressIconColor,
     this.radius = 8,
   });
 
@@ -19,6 +21,8 @@ class LinagoraAttachmentChipStyle {
   final TextStyle textStyle;
   final Color driveIconColor;
   final Color saveAllIconColor;
+  final Color savedIconColor;
+  final Color progressIconColor;
   final double radius;
 
   static final _light = LinagoraAttachmentChipStyle(
@@ -30,15 +34,20 @@ class LinagoraAttachmentChipStyle {
     ),
     driveIconColor: const Color(0xFF424244).withValues(alpha: 0.9),
     saveAllIconColor: const Color(0xFF55687D),
+    savedIconColor: const Color(0xFF00C853),
+    progressIconColor: const Color(0xFF0A84FF),
   );
 
   static final _dark = _light.copyWith(
     background: LinagoraSysColors.material().surfaceVariantDark,
+    // Figma has no dark variant: the light 8% green tint, raised for contrast.
+    savedBackground: const Color(0x2900C853),
     textStyle: _light.textStyle.copyWith(
       color: LinagoraSysColors.material().onSurfaceDark,
     ),
     driveIconColor: LinagoraSysColors.material().onSurfaceDark,
     saveAllIconColor: LinagoraSysColors.material().onSurfaceVariantDark,
+    progressIconColor: LinagoraSysColors.material().primaryDark,
   );
 
   factory LinagoraAttachmentChipStyle.light() => _light;
@@ -54,6 +63,8 @@ class LinagoraAttachmentChipStyle {
     TextStyle? textStyle,
     Color? driveIconColor,
     Color? saveAllIconColor,
+    Color? savedIconColor,
+    Color? progressIconColor,
     double? radius,
   }) {
     return LinagoraAttachmentChipStyle(
@@ -62,6 +73,8 @@ class LinagoraAttachmentChipStyle {
       textStyle: textStyle ?? this.textStyle,
       driveIconColor: driveIconColor ?? this.driveIconColor,
       saveAllIconColor: saveAllIconColor ?? this.saveAllIconColor,
+      savedIconColor: savedIconColor ?? this.savedIconColor,
+      progressIconColor: progressIconColor ?? this.progressIconColor,
       radius: radius ?? this.radius,
     );
   }
@@ -80,6 +93,8 @@ class LinagoraAttachmentChipStyle {
     textStyle,
     driveIconColor,
     saveAllIconColor,
+    savedIconColor,
+    progressIconColor,
     radius,
   );
 }

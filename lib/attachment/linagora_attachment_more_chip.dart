@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:linagora_design_flutter/attachment/attachment_action_target.dart';
 import 'package:linagora_design_flutter/attachment/linagora_attachment_chip_style.dart';
 
 /// A localized overflow label such as "+5 more", with an optional action.
@@ -18,7 +19,10 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
     final content = ConstrainedBox(
-      constraints: const BoxConstraints(minWidth: 71, minHeight: 32),
+      constraints: const BoxConstraints(
+        minWidth: 71,
+        minHeight: AttachmentActionTarget.size,
+      ),
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
         child: Align(
