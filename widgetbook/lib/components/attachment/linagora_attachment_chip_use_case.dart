@@ -106,18 +106,20 @@ Widget linagoraAttachmentChipUseCase(BuildContext context) {
               ],
             ),
             const SizedBox(height: 24),
-            Wrap(
-              spacing: 12,
-              runSpacing: 10,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final state in LinagoraAttachmentDriveState.values)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(state.name),
-                      const SizedBox(height: 4),
-                      chip(state),
-                    ],
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(state.name),
+                        const SizedBox(height: 4),
+                        chip(state),
+                      ],
+                    ),
                   ),
               ],
             ),
