@@ -200,8 +200,7 @@ class LinagoraAttachmentChip extends StatelessWidget {
                               child: attachmentAsset(
                                 LinagoraDesignImages.attachmentDownloadIcon,
                                 _downloadGlyphSize,
-                                color: style.textStyle.color
-                                    ?.withValues(alpha: 1),
+                                color: style.textStyle.color,
                               ),
                             ),
                       ),

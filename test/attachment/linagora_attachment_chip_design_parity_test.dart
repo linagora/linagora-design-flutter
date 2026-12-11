@@ -119,6 +119,19 @@ void main() {
       expect(pill.right - glyph.right, closeTo(10.67, 0.5));
     });
 
+    testWidgets('download icon keeps the 0.9 text opacity from Figma', (
+      tester,
+    ) async {
+      await pumpAttachment(tester, _chip(onDownload: () {}));
+      final svg = tester.widget<SvgPicture>(
+        _svg(LinagoraDesignImages.attachmentDownloadIcon),
+      );
+      final text = tester.widget<Text>(find.text(_name));
+
+      expect(svg.colorFilter, ColorFilter.mode(text.style!.color!, BlendMode.srcIn));
+      expect(text.style!.color!.a, closeTo(0.9, 0.01));
+    });
+
     testWidgets('action hit boxes are 48dp, 20 apart and overhang the pill', (
       tester,
     ) async {
