@@ -204,6 +204,28 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('reduced motion mid-save rests the spinner upright', (
+      tester,
+    ) async {
+      Widget chip({required bool reduce}) => Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: reduce),
+          child: _chip(state: LinagoraAttachmentDriveState.saving),
+        ),
+      );
+      await pumpAttachment(tester, chip(reduce: false));
+      await tester.pump(const Duration(milliseconds: 250));
+      await pumpAttachment(tester, chip(reduce: true));
+
+      final spinner = tester.widget<RotationTransition>(
+        find.descendant(
+          of: find.byType(LinagoraAttachmentChip),
+          matching: find.byType(RotationTransition),
+        ),
+      );
+      expect(spinner.turns.value, 0);
+    });
+
     testWidgets('more chip without onTap is as tall as a tappable one', (
       tester,
     ) async {

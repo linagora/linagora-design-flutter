@@ -121,7 +121,7 @@ class _SpinningDriveIconState extends State<_SpinningDriveIcon>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (MediaQuery.disableAnimationsOf(context)) {
-      _controller.stop();
+      _controller.reset();
     } else if (!_controller.isAnimating) {
       _controller.repeat();
     }
