@@ -204,6 +204,26 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('a saving Drive box opens the file wherever it is tapped', (
+      tester,
+    ) async {
+      var taps = 0;
+      await pumpAttachment(
+        tester,
+        _chip(state: LinagoraAttachmentDriveState.saving, onTap: () => taps++),
+      );
+      final spinner = tester.getCenter(
+        find.descendant(
+          of: find.byType(LinagoraAttachmentChip),
+          matching: find.byType(RotationTransition),
+        ),
+      );
+
+      await tester.tapAt(spinner);
+      await tester.tapAt(spinner - const Offset(0, 12));
+      expect(taps, 2);
+    });
+
     testWidgets('reduced motion mid-save rests the spinner upright', (
       tester,
     ) async {

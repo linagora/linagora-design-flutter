@@ -124,10 +124,15 @@ class LinagoraAttachmentChip extends StatelessWidget {
                 onLongPress: onLongPress,
               ),
             ),
-            if (showDrive) const SizedBox(width: _iconSize),
-            if (showDrive && showDownload) const SizedBox(width: _gap),
-            if (showDownload) const SizedBox(width: _iconSize),
-            if (hasActions) const SizedBox(width: _endInset),
+            // Material absorbs taps, so this strip routes them to the file.
+            if (hasActions)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onTap,
+                onLongPress: onLongPress,
+                excludeFromSemantics: true,
+                child: SizedBox(width: driveCenter + _iconSize / 2),
+              ),
           ],
         ),
       ),
