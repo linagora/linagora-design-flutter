@@ -1,17 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 enum _FileType {
-  document('Report.pdf', Icons.description_outlined),
-  folder('Project', Icons.folder_outlined),
-  photo('Photo.jpg', Icons.image_outlined);
+  document('Report.pdf'),
+  folder('Project'),
+  photo('Photo.jpg');
 
-  const _FileType(this.filename, this.icon);
+  const _FileType(this.filename);
 
   final String filename;
-  final IconData icon;
+
+  Widget buildIcon() => switch (this) {
+    document => _buildSvgIcon('assets/attachment/file_pdf.svg'),
+    folder => _buildSvgIcon('assets/attachment/file_generic.svg'),
+    photo => ClipRRect(
+      borderRadius: BorderRadius.circular(1.6),
+      child: Image.asset(
+        'assets/attachment/photo_thumbnail.jpg',
+        width: 16,
+        height: 16,
+        fit: BoxFit.cover,
+      ),
+    ),
+  };
+
+  static Widget _buildSvgIcon(String asset) {
+    return Center(
+      child: SvgPicture.asset(asset, width: 14.4, height: 16),
+    );
+  }
 }
 
 @widgetbook.UseCase(name: 'Save to Drive', type: LinagoraAttachmentChip)
@@ -42,7 +62,7 @@ Widget linagoraAttachmentChipUseCase(BuildContext context) {
     return LinagoraAttachmentChip(
       data: LinagoraAttachmentChipData(
         name: filename,
-        fileIcon: Icon(fileType.icon, size: 16),
+        fileIcon: fileType.buildIcon(),
         driveState: state,
       ),
       saveLabel: 'Save to Drive',
