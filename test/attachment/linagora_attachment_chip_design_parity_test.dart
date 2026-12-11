@@ -370,7 +370,7 @@ void main() {
       await pumpAttachment(tester, _chip(onTap: () {}, onSave: () {}));
 
       final node = tester.getSemantics(find.bySemanticsLabel(_name));
-      expect(node, isSemantics(isButton: true, hasTapAction: true));
+      expect(node, containsSemantics(isButton: true, hasTapAction: true));
       expect(node.rect.height, 32);
       semantics.dispose();
     });
@@ -473,7 +473,7 @@ void main() {
         expect(find.byTooltip('Open in Drive'), findsNothing);
         expect(
           tester.getSemantics(find.byTooltip('Saved to Drive')),
-          isSemantics(
+          containsSemantics(
             label: 'Saved to Drive',
             isButton: true,
             isEnabled: false,
@@ -495,7 +495,7 @@ void main() {
       expect(find.byType(InkWell), findsNothing);
       expect(
         tester.getSemantics(find.text('+5 more')),
-        isSemantics(label: '+5 more', isButton: false),
+        containsSemantics(label: '+5 more', isButton: false),
       );
       semantics.dispose();
     });
