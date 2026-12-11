@@ -4,6 +4,7 @@
 
 * Save-to-Drive attachment chips with idle, checking, saving, and saved states, a separate download action, an overflow chip, and a save-all button with optional progress and stop controls.
 * `LinagoraCheckboxItem`: an option of a multiple-choice list, the checkbox counterpart of `LinagoraRadioItem` (Figma "Radio Card / Item", 57 high with a divider), with an optional subtitle and leading widget.
+* `LinagoraReactionChip` and `LinagoraReactionChip.image` take `selected`: a reaction the current user gave gets a `primaryContainer` background and a `primary` border, and is selected for screen readers.
 
 ### Changed
 
