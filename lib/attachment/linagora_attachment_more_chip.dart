@@ -15,13 +15,15 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
   final VoidCallback? onTap;
   final LinagoraAttachmentChipStyle? style;
 
+  static const double _pillHeight = 32;
+
   @override
   Widget build(BuildContext context) {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
     final content = ConstrainedBox(
       constraints: const BoxConstraints(
         minWidth: 71,
-        minHeight: AttachmentActionTarget.size,
+        minHeight: _pillHeight,
       ),
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
@@ -39,7 +41,7 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
       ),
     );
 
-    return Material(
+    final pill = Material(
       color: style.background,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -48,16 +50,30 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: onTap == null
           ? content
-          : Semantics(
-              button: true,
-              label: label,
-              onTap: onTap,
-              child: InkWell(
-                onTap: onTap,
-                excludeFromSemantics: true,
-                child: ExcludeSemantics(child: content),
-              ),
-            ),
+          : InkWell(onTap: onTap, excludeFromSemantics: true, child: content),
+    );
+    if (onTap == null) return pill;
+
+    return Semantics(
+      button: true,
+      label: label,
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        excludeFromSemantics: true,
+        // The painted pill stays 32 high; the tappable band reaches 48.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AttachmentActionTarget.size,
+          ),
+          child: Align(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: ExcludeSemantics(child: pill),
+          ),
+        ),
+      ),
     );
   }
 }

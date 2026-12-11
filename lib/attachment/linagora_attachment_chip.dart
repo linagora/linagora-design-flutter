@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/attachment/attachment_action_target.dart';
+import 'package:linagora_design_flutter/attachment/attachment_chip_file_area.dart';
 import 'package:linagora_design_flutter/attachment/linagora_attachment_chip_style.dart';
 import 'package:linagora_design_flutter/attachment/linagora_attachment_drive_action.dart';
 import 'package:linagora_design_flutter/attachment/linagora_attachment_drive_state.dart';
@@ -60,8 +63,12 @@ class LinagoraAttachmentChip extends StatelessWidget {
   final Widget? downloadIcon;
   final LinagoraAttachmentChipStyle? style;
 
-  static const double _nameMaxWidth = 79;
   static const double _iconSize = AttachmentActionTarget.iconSize;
+  static const double _target = AttachmentActionTarget.size;
+  // Figma: 32 high pill, 4 between icon slots, 8 trailing inset.
+  static const double _pillHeight = 32;
+  static const double _gap = 4;
+  static const double _endInset = 8;
   // Figma draws the download glyph 10.67 px inside its 16 px frame.
   static const double _downloadGlyphSize = 32 / 3;
 
@@ -72,7 +79,18 @@ class LinagoraAttachmentChip extends StatelessWidget {
     final showDrive =
         data.driveState != LinagoraAttachmentDriveState.idle || onSave != null;
     final showDownload = onDownload != null;
-    return Material(
+    final hasActions = showDrive || showDownload;
+    final pillHeight = MediaQuery.textScalerOf(context).scale(_pillHeight);
+    final layoutHeight = math.max(pillHeight, _target);
+    final top = (layoutHeight - _target) / 2;
+    // Each 48dp hit box is centred on its 16 slot and may overhang the pill.
+    const half = _target / 2;
+    const lastCenter = _endInset + _iconSize / 2;
+    final overhang = hasActions ? half - lastCenter : 0.0;
+    final driveCenter =
+        showDownload ? lastCenter + _iconSize + _gap : lastCenter;
+
+    final pill = Material(
       color: data.driveState == LinagoraAttachmentDriveState.saved
           ? style.savedBackground
           : style.background,
@@ -81,104 +99,118 @@ class LinagoraAttachmentChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(style.radius),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(child: _buildFile(style, hasActions: showDrive || showDownload)),
-          if (showDrive)
-            LinagoraAttachmentDriveAction(
-              state: data.driveState,
-              saveLabel: saveLabel,
-              checkingLabel: checkingLabel,
-              savingLabel: savingLabel,
-              savedLabel: savedLabel,
-              openLabel: openInDriveLabel,
-              onSave: onSave,
-              onOpen: onOpenInDrive,
-              driveIcon: driveIcon,
-              checkIcon: checkIcon,
-              progressIcon: progressIcon,
-              style: style,
-            ),
-          if (showDownload)
-            AttachmentActionTarget(
-              label: downloadLabel,
-              onTap: onDownload,
-              child: SizedBox.square(
-                dimension: AttachmentActionTarget.size,
-                child: Center(
-                  child: SizedBox.square(
-                    dimension: _iconSize,
-                    child: downloadIcon ??
-                        Center(
-                          child: attachmentAsset(
-                            LinagoraDesignImages.attachmentDownloadIcon,
-                            _downloadGlyphSize,
-                            color: style.textStyle.color?.withValues(alpha: 1),
-                          ),
-                        ),
-                  ),
-                ),
+      child: SizedBox(
+        height: pillHeight,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: AttachmentChipFileArea(
+                name: data.name,
+                fileIcon: data.fileIcon,
+                style: style,
+                hasActions: hasActions,
+                onTap: onTap,
+                onLongPress: onLongPress,
               ),
             ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFile(
-    LinagoraAttachmentChipStyle style, {
-    required bool hasActions,
-  }) {
-    final content = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: AttachmentActionTarget.size),
-      child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(12, 8, hasActions ? 0 : 8, 8),
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          widthFactor: 1,
-          heightFactor: 1,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ExcludeSemantics(
-                child: SizedBox.square(
-                  dimension: _iconSize,
-                  child: IconTheme.merge(
-                    data: const IconThemeData(size: _iconSize),
-                    child: data.fileIcon,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 4),
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: _nameMaxWidth),
-                  child: Text(
-                    data.name,
-                    style: style.textStyle,
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
-            ],
-          ),
+            if (showDrive) const SizedBox(width: _iconSize),
+            if (showDrive && showDownload) const SizedBox(width: _gap),
+            if (showDownload) const SizedBox(width: _iconSize),
+            if (hasActions) const SizedBox(width: _endInset),
+          ],
         ),
       ),
     );
-    if (onTap == null && onLongPress == null) return content;
-    return Semantics(
-      button: true,
-      label: data.name,
-      onTap: onTap,
-      onLongPress: onLongPress,
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: onLongPress,
-        excludeFromSemantics: true,
-        child: ExcludeSemantics(child: content),
+
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      widthFactor: 1,
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
+        child: SizedBox(
+          height: layoutHeight,
+          child: Stack(
+            alignment: AlignmentDirectional.centerStart,
+            clipBehavior: Clip.none,
+            children: [
+              // Behind the pill: catches taps in the band above and below it.
+              if (onTap != null || onLongPress != null)
+                PositionedDirectional(
+                  start: 0,
+                  end: overhang,
+                  top: 0,
+                  bottom: 0,
+                  child: Semantics(
+                    button: true,
+                    label: data.name,
+                    onTap: onTap,
+                    onLongPress: onLongPress,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onTap,
+                      onLongPress: onLongPress,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                ),
+              Padding(
+                padding: EdgeInsetsDirectional.only(end: overhang),
+                child: pill,
+              ),
+              if (showDrive)
+                PositionedDirectional(
+                  end: overhang + driveCenter - half,
+                  top: top,
+                  width: _target,
+                  height: _target,
+                  child: LinagoraAttachmentDriveAction(
+                    state: data.driveState,
+                    saveLabel: saveLabel,
+                    checkingLabel: checkingLabel,
+                    savingLabel: savingLabel,
+                    savedLabel: savedLabel,
+                    openLabel: openInDriveLabel,
+                    onSave: onSave,
+                    onOpen: onOpenInDrive,
+                    driveIcon: driveIcon,
+                    checkIcon: checkIcon,
+                    progressIcon: progressIcon,
+                    style: style,
+                  ),
+                ),
+              if (showDownload)
+                PositionedDirectional(
+                  end: overhang + lastCenter - half,
+                  top: top,
+                  width: _target,
+                  height: _target,
+                  child: AttachmentActionTarget(
+                    label: downloadLabel,
+                    onTap: onDownload,
+                    // Split the overlap with the Drive box at the midpoint.
+                    hitStartInset: showDrive ? half - (_iconSize + _gap) / 2 : 0,
+                    child: Center(
+                      child: SizedBox.square(
+                        dimension: _iconSize,
+                        child: downloadIcon ??
+                            Center(
+                              child: attachmentAsset(
+                                LinagoraDesignImages.attachmentDownloadIcon,
+                                _downloadGlyphSize,
+                                color: style.textStyle.color
+                                    ?.withValues(alpha: 1),
+                              ),
+                            ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

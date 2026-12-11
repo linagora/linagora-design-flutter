@@ -14,8 +14,13 @@ void main() {
     final name = find.text(_name);
     final text = tester.widget<Text>(name);
 
-    // 12 inset + 16 icon + 4 gap + 79 name + the 48 Drive target.
-    expect(tester.getSize(chip), const Size(159, 48));
+    // Pill: 12 inset + 16 icon + 4 gap + 79 name + 4 + 16 Drive + 8 inset.
+    // The layout adds the 8 px the Drive hit box overhangs the pill.
+    expect(tester.getSize(chip), const Size(147, 48));
+    expect(
+      tester.getSize(find.descendant(of: chip, matching: find.byType(Material)).first),
+      const Size(139, 32),
+    );
     expect(tester.getSize(name).width, 79);
     expect(text.maxLines, 1);
     expect(text.overflow, TextOverflow.ellipsis);
@@ -24,7 +29,7 @@ void main() {
     expect(text.style?.letterSpacing, 0.5);
 
     await pumpAttachment(tester, buildChip(name: 'a'));
-    expect(tester.getSize(chip).width, lessThan(159));
+    expect(tester.getSize(chip).width, lessThan(147));
   });
 
   for (final (state, fill) in [
@@ -82,7 +87,7 @@ void main() {
     final download = find.byTooltip('Download attachment');
     expect(tester.getSize(drive), const Size(48, 48));
     expect(tester.getSize(download), const Size(48, 48));
-    expect(tester.getRect(drive).overlaps(tester.getRect(download)), isFalse);
+    expect(tester.getCenter(download).dx - tester.getCenter(drive).dx, closeTo(20, 0.5));
     expect(find.bySemanticsLabel('Save to Drive'), findsOneWidget);
     expect(find.bySemanticsLabel('Download attachment'), findsOneWidget);
     await tester.tap(find.text(_name));
@@ -107,7 +112,11 @@ void main() {
     );
     expect(material.color, const Color(0xFFF3F6F9));
     expect(tester.getSize(chip).height, 48);
+    expect(tester.getSize(find.descendant(of: chip, matching: find.byType(Material))).height, 32);
     expect(tester.getSize(chip).width, greaterThanOrEqualTo(71));
+    await tester.tapAt(tester.getTopLeft(chip) + const Offset(10, 2));
+    expect(taps, 1);
+    taps = 0;
     expect(find.byType(Icon), findsNothing);
     expect(find.bySemanticsLabel('+5 more'), findsOneWidget);
     await tester.tap(find.text('+5 more'));

@@ -51,6 +51,15 @@ Color? _chipFill(WidgetTester tester) => tester
     )
     .color;
 
+Rect _pillRect(WidgetTester tester) => tester.getRect(
+  find
+      .descendant(
+        of: find.byType(LinagoraAttachmentChip),
+        matching: find.byType(Material),
+      )
+      .first,
+);
+
 void main() {
   group('Figma geometry', () {
     testWidgets(
@@ -91,15 +100,89 @@ void main() {
     ) async {
       await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () {}));
 
-      final chip = tester.getRect(find.byType(LinagoraAttachmentChip));
+      final pill = _pillRect(tester);
+      final layout = tester.getRect(find.byType(LinagoraAttachmentChip));
       final icon = tester.getRect(find.byIcon(Icons.insert_drive_file));
       final name = tester.getRect(find.text(_name));
+      final drive = tester.getRect(_svg(LinagoraDesignImages.attachmentAddToDriveIcon));
+      final glyph = tester.getRect(_svg(LinagoraDesignImages.attachmentDownloadIcon));
 
-      expect(icon.left - chip.left, 12);
+      expect(pill.height, 32);
+      expect(layout.height, 48);
+      expect(icon.left - pill.left, 12);
       expect(icon.size, const Size(16, 16));
       expect(name.left - icon.right, 4);
-      expect(chip.height, 48);
-      expect(icon.center.dy, closeTo(chip.center.dy, 0.5));
+      expect(icon.center.dy, closeTo(pill.center.dy, 0.5));
+      // Figma: name -> Drive glyph ~5, Drive -> download glyph ~7.7, glyph -> edge 10.67.
+      expect(drive.left - name.right, closeTo(5, 0.5));
+      expect(glyph.left - drive.right, closeTo(7.67, 0.5));
+      expect(pill.right - glyph.right, closeTo(10.67, 0.5));
+    });
+
+    testWidgets('action hit boxes are 48dp, 20 apart and overhang the pill', (
+      tester,
+    ) async {
+      await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () {}));
+
+      final pill = _pillRect(tester);
+      final drive = tester.getRect(find.byTooltip('Save to Drive'));
+      final download = tester.getRect(find.byTooltip('Download attachment'));
+
+      expect(drive.size, const Size(48, 48));
+      expect(download.size, const Size(48, 48));
+      expect(download.center.dx - drive.center.dx, closeTo(20, 0.5));
+      expect(drive.center.dy, closeTo(pill.center.dy, 0.5));
+      expect(download.right, greaterThan(pill.right));
+      expect(download.top, lessThan(pill.top));
+    });
+
+    for (final dir in TextDirection.values) {
+      testWidgets('overlap between actions splits at the midpoint ($dir)', (
+        tester,
+      ) async {
+        final taps = <String>[];
+        await pumpAttachment(
+          tester,
+          Directionality(
+            textDirection: dir,
+            child: _chip(
+              onSave: () => taps.add('save'),
+              onDownload: () => taps.add('download'),
+            ),
+          ),
+        );
+        final drive = tester.getCenter(find.byTooltip('Save to Drive'));
+        final download = tester.getCenter(find.byTooltip('Download attachment'));
+        final toDownload = (download - drive).dx.sign;
+
+        await tester.tapAt(drive + Offset(9 * toDownload, 0));
+        await tester.tapAt(drive + Offset(11 * toDownload, 0));
+        expect(taps, ['save', 'download']);
+      });
+    }
+
+    testWidgets('a tap just below the pill still reaches the download action', (
+      tester,
+    ) async {
+      var taps = 0;
+      await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () => taps++));
+      final pill = _pillRect(tester);
+      final download = tester.getCenter(find.byTooltip('Download attachment'));
+
+      await tester.tapAt(Offset(download.dx, pill.bottom + 4));
+      expect(taps, 1);
+    });
+
+    testWidgets('a tap just below the pill reaches the file area once', (
+      tester,
+    ) async {
+      var taps = 0;
+      await pumpAttachment(tester, _chip(onTap: () => taps++, onSave: () {}));
+      final pill = _pillRect(tester);
+
+      await tester.tapAt(Offset(pill.left + 20, pill.bottom + 4));
+      await tester.tap(find.text(_name));
+      expect(taps, 2);
     });
   });
 
@@ -140,10 +223,9 @@ void main() {
       final semantics = tester.ensureSemantics();
       await pumpAttachment(tester, _chip(onTap: () {}, onSave: () {}));
 
-      expect(
-        tester.getSemantics(find.text(_name)),
-        isSemantics(isButton: true, hasTapAction: true),
-      );
+      final node = tester.getSemantics(find.bySemanticsLabel(_name));
+      expect(node, isSemantics(isButton: true, hasTapAction: true));
+      expect(node.rect.height, 48);
       semantics.dispose();
     });
 
@@ -285,7 +367,7 @@ void main() {
           ),
         );
 
-        final chip = tester.getRect(find.byType(LinagoraAttachmentChip));
+        final chip = _pillRect(tester);
         final name = tester.getRect(find.text(_name));
         final drive = tester.getRect(find.byTooltip('Save to Drive'));
         final download = tester.getRect(find.byTooltip('Download attachment'));
@@ -293,10 +375,10 @@ void main() {
           _svg(LinagoraDesignImages.attachmentDownloadIcon),
         );
 
-        expect(download.right, lessThanOrEqualTo(drive.left));
-        expect(drive.right, lessThanOrEqualTo(name.left));
-        // The 10.67 glyph is centred in its 48 target, mirrored in RTL.
-        expect(glyph.left - chip.left, closeTo((48 - 32 / 3) / 2, 1));
+        expect(download.center.dx, lessThan(drive.center.dx));
+        expect(drive.center.dx, lessThan(name.left));
+        // The 10.67 glyph sits 8 + (16 - 10.67) / 2 from the pill's end, mirrored in RTL.
+        expect(glyph.left - chip.left, closeTo(8 + (16 - 32 / 3) / 2, 0.5));
       },
     );
 

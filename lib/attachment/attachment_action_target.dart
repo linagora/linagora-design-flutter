@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:linagora_design_flutter/images/linagora_design_images.dart';
 
@@ -10,6 +11,7 @@ class AttachmentActionTarget extends StatelessWidget {
     required this.child,
     this.onTap,
     this.value,
+    this.hitStartInset = 0,
   });
 
   final String label;
@@ -17,12 +19,15 @@ class AttachmentActionTarget extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
 
+  /// Start-side strip that ignores hits, so an overlapping neighbour gets them.
+  final double hitStartInset;
+
   static const double size = 48;
   static const double iconSize = 16;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
+    final target = Semantics(
       container: true,
       button: true,
       enabled: onTap != null,
@@ -46,6 +51,44 @@ class AttachmentActionTarget extends StatelessWidget {
         ),
       ),
     );
+    if (hitStartInset <= 0) return target;
+    return _StartInsetHitTest(inset: hitStartInset, child: target);
+  }
+}
+
+class _StartInsetHitTest extends SingleChildRenderObjectWidget {
+  const _StartInsetHitTest({required this.inset, super.child});
+
+  final double inset;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderStartInsetHitTest(inset, Directionality.of(context));
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderStartInsetHitTest renderObject,
+  ) {
+    renderObject
+      ..inset = inset
+      ..textDirection = Directionality.of(context);
+  }
+}
+
+class _RenderStartInsetHitTest extends RenderProxyBox {
+  _RenderStartInsetHitTest(this.inset, this.textDirection);
+
+  double inset;
+  TextDirection textDirection;
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    final fromStart = textDirection == TextDirection.ltr
+        ? position.dx
+        : size.width - position.dx;
+    if (fromStart < inset) return false;
+    return super.hitTest(result, position: position);
   }
 }
 
