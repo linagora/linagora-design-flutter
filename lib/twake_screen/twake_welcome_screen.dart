@@ -85,10 +85,10 @@ class TwakeWelcomeScreen extends StatelessWidget {
                   description,
                   textAlign: TextAlign.center,
                   style: descriptionTextStyle ??
-                      const TextStyle(
+                      TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w500,
-                        color: Colors.black,
+                        color: TwakeWelcomeScreenStyle.descriptionColor(context),
                       ),
                 ),
               ],
@@ -136,16 +136,12 @@ class TwakeWelcomeScreen extends StatelessWidget {
                         splashColor: splashColor,
                         onTap: onSignInOnTap,
                         title: signInTitle!,
-                        backgroundColor: LinagoraSysColors
-                            .material()
-                            .surface,
+                        backgroundColor: TwakeWelcomeScreenStyle.signInBackgroundColor(context),
                         textStyle: createTwakeIdTextStyle ??
                             TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w500,
-                              color: LinagoraSysColors
-                                  .material()
-                                  .primary,
+                              color: TwakeWelcomeScreenStyle.signInTextColor(context),
                             ),
                       ),
                     const SizedBox(
@@ -191,9 +187,7 @@ class TwakeWelcomeScreen extends StatelessWidget {
                                 TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
-                                  color: LinagoraSysColors
-                                      .material()
-                                      .outlineVariantDark,
+                                  color: TwakeWelcomeScreenStyle.privacyPolicyDescriptionColor(context),
                                 ),
                           ),
                           InkWell(

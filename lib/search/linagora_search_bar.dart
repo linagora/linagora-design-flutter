@@ -61,7 +61,7 @@ class _LinagoraSearchBarState extends State<LinagoraSearchBar> {
       widget.focusNode ?? (_ownFocusNode ??= FocusNode());
 
   LinagoraSearchBarStyle get _style =>
-      widget.style ?? LinagoraSearchBarStyle.material();
+      widget.style ?? LinagoraSearchBarStyle.of(context);
 
   BorderRadius get _radius => BorderRadius.circular(_style.height / 2);
 

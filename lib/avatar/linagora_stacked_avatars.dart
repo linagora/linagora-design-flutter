@@ -24,7 +24,7 @@ class LinagoraStackedAvatars extends StatelessWidget {
   Widget build(BuildContext context) {
     if (avatars.isEmpty) return const SizedBox.shrink();
 
-    final tokens = style ?? LinagoraStackedAvatarsStyle.material();
+    final tokens = style ?? LinagoraStackedAvatarsStyle.of(context);
     final size = tokens.size;
 
     final visible = avatars.take(maxVisible).toList();

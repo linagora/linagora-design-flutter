@@ -27,7 +27,7 @@ class LinagoraPresenceBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraPresenceBadgeStyle.material();
+    final tokens = style ?? LinagoraPresenceBadgeStyle.of(context);
     final color = switch (presence) {
       LinagoraPresence.online => tokens.onlineColor,
       LinagoraPresence.away => tokens.awayColor,

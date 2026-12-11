@@ -71,7 +71,7 @@ class LinagoraAccountMenu<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraAccountSwitcherStyle.material();
+    final tokens = style ?? LinagoraAccountSwitcherStyle.of(context);
     final header = this.header;
     final footer = this.footer;
     final visibleSections = sections

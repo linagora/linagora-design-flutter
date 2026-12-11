@@ -40,6 +40,12 @@ class LinagoraStackedAvatarsStyle {
 
   factory LinagoraStackedAvatarsStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraStackedAvatarsStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraStackedAvatarsStyle.dark()
+          : LinagoraStackedAvatarsStyle.material();
+
   static LinagoraStackedAvatarsStyle _build({
     required Color ringColor,
     required Color overflowColor,
