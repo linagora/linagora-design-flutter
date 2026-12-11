@@ -1,5 +1,11 @@
 library linagora_design_flutter;
 
+export 'package:linagora_design_flutter/attachment/linagora_attachment_chip.dart';
+export 'package:linagora_design_flutter/attachment/linagora_attachment_chip_style.dart';
+export 'package:linagora_design_flutter/attachment/linagora_attachment_drive_action.dart';
+export 'package:linagora_design_flutter/attachment/linagora_attachment_drive_state.dart';
+export 'package:linagora_design_flutter/attachment/linagora_attachment_more_chip.dart';
+export 'package:linagora_design_flutter/attachment/linagora_save_all_drive_button.dart';
 export 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
 export 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 export 'package:linagora_design_flutter/colors/linagora_key_colors.dart';

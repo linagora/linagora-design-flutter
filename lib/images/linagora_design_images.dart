@@ -32,4 +32,13 @@ class LinagoraDesignImages {
   /// symbol size.
   static const String sidebarSearchIcon = 'assets/images/sidebar_search.svg';
   static const String sidebarAddIcon = 'assets/images/sidebar_add.svg';
+
+  static const String attachmentAddToDriveIcon =
+      'assets/images/attachment_add_to_drive.svg';
+  static const String attachmentSavedCheckIcon =
+      'assets/images/attachment_saved_check.svg';
+  static const String attachmentSavingProgressIcon =
+      'assets/images/attachment_saving_progress.svg';
+  static const String attachmentDownloadIcon =
+      'assets/images/attachment_download.svg';
 }
