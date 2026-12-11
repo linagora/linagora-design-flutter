@@ -46,14 +46,19 @@ class AttachmentChipFileArea extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             Flexible(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _nameMaxWidth),
-                child: Text(
-                  name,
-                  style: style.textStyle,
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
+              // Figma: with actions the name slot is a fixed 79, so every chip
+              // has the same width and the actions stay pinned to the end.
+              child: SizedBox(
+                width: hasActions ? _nameMaxWidth : null,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _nameMaxWidth),
+                  child: Text(
+                    name,
+                    style: style.textStyle,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ),
             ),

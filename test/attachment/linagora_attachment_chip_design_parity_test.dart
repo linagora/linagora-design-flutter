@@ -63,7 +63,7 @@ Rect _pillRect(WidgetTester tester) => tester.getRect(
 void main() {
   group('Figma geometry', () {
     testWidgets(
-      'download glyph paints at the Figma 10.67 size inside its 16 slot',
+      'download icon is the Figma 16 frame (glyph 2.67..13.33 inside it)',
       (tester) async {
         await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () {}));
 
@@ -71,28 +71,66 @@ void main() {
         final glyph = tester.getSize(
           _svg(LinagoraDesignImages.attachmentDownloadIcon),
         );
-        expect(glyph.width, closeTo(10.67, 1));
-        expect(glyph.height, closeTo(10.67, 1));
+        expect(glyph, const Size(16, 16));
       },
     );
 
-    testWidgets('chip is flexible: width follows the filename up to 79 px', (
+    testWidgets('chip with actions is the Figma 159 wide whatever the name', (
+      tester,
+    ) async {
+      for (final name in ['a.pdf', 'a' * 80]) {
+        await pumpAttachment(
+          tester,
+          _chip(name: name, onSave: () {}, onDownload: () {}),
+        );
+        // Figma 159 pill + the 8 px the Drive hit box overhangs it.
+        expect(_pillRect(tester).width, 159);
+        expect(tester.getSize(find.text(name)).width, lessThanOrEqualTo(79));
+      }
+      expect(tester.getSize(find.text('a' * 80)).width, 79);
+    });
+
+    testWidgets('name slot ends 4 before the Drive slot', (tester) async {
+      await pumpAttachment(
+        tester,
+        _chip(name: 'a.pdf', onSave: () {}, onDownload: () {}),
+      );
+      final pill = _pillRect(tester);
+      final drive = tester.getRect(
+        _svg(LinagoraDesignImages.attachmentAddToDriveIcon),
+      );
+      // Drive glyph is 14 wide centred in its 16 slot: slot starts 1 before.
+      expect(pill.left + 12 + 16 + 4 + 79 + 4, closeTo(drive.left - 1, 0.5));
+    });
+
+    testWidgets('chip shrinks in a narrow parent without overflow', (
       tester,
     ) async {
       await pumpAttachment(
         tester,
-        _chip(name: 'a', onSave: () {}, onDownload: () {}),
+        SizedBox(
+          width: 120,
+          child: _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
+        ),
       );
-      final short = tester.getSize(find.byType(LinagoraAttachmentChip)).width;
+      expect(tester.takeException(), isNull);
+      expect(tester.getSize(find.byType(LinagoraAttachmentChip)).width, lessThanOrEqualTo(120));
+    });
 
-      await pumpAttachment(
-        tester,
-        _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
+    testWidgets('built-in cloud sits 0.13 below the middle of its slot', (
+      tester,
+    ) async {
+      await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () {}));
+      final slot = tester.getRect(find.byTooltip('Save to Drive'));
+      final cloud = tester.getRect(
+        _svg(LinagoraDesignImages.attachmentAddToDriveIcon),
       );
-      final long = tester.getSize(find.byType(LinagoraAttachmentChip)).width;
+      expect(cloud.center.dy - slot.center.dy, closeTo(0.13, 0.02));
+    });
 
-      expect(short, lessThan(long));
-      expect(tester.getSize(find.text('a' * 80)).width, 79);
+    testWidgets('chip without actions still hugs the filename', (tester) async {
+      await pumpAttachment(tester, _chip(name: 'a.pdf'));
+      expect(_pillRect(tester).width, lessThan(159));
     });
 
     testWidgets('inner spacing matches Figma: 12 inset, 16 icon, 4 gap', (
@@ -113,10 +151,11 @@ void main() {
       expect(icon.size, const Size(16, 16));
       expect(name.left - icon.right, 4);
       expect(icon.center.dy, closeTo(pill.center.dy, 0.5));
-      // Figma: name -> Drive glyph ~5, Drive -> download glyph ~7.7, glyph -> edge 10.67.
+      // Figma: name -> Drive glyph ~5 (14 glyph in a 16 slot), Drive glyph ->
+      // download slot 5, download slot -> edge 8.
       expect(drive.left - name.right, closeTo(5, 0.5));
-      expect(glyph.left - drive.right, closeTo(7.67, 0.5));
-      expect(pill.right - glyph.right, closeTo(10.67, 0.5));
+      expect(glyph.left - drive.right, closeTo(5, 0.5));
+      expect(pill.right - glyph.right, closeTo(8, 0.5));
     });
 
     testWidgets('download icon keeps the 0.9 text opacity from Figma', (
@@ -457,8 +496,8 @@ void main() {
 
         expect(download.center.dx, lessThan(drive.center.dx));
         expect(drive.center.dx, lessThan(name.left));
-        // The 10.67 glyph sits 8 + (16 - 10.67) / 2 from the pill's end, mirrored in RTL.
-        expect(glyph.left - chip.left, closeTo(8 + (16 - 32 / 3) / 2, 0.5));
+        // The 16 download frame sits 8 from the pill's end, mirrored in RTL.
+        expect(glyph.left - chip.left, closeTo(8, 0.5));
       },
     );
 
