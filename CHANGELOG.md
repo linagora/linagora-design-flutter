@@ -10,6 +10,7 @@
 
 * `LinagoraSettingItem.selectable(control: checkbox)` draws the Figma "Checkboxes" mark: filled primary when checked, instead of a grey outlined icon in both states.
 * `LinagoraSettingItem.minHeight` is 88 (was 92), the Figma `Style=Title+Desc` height. Rows with a one-line subtitle get 4 dp shorter.
+* `ReactionsPicker`: the user's reaction (`myEmojiReacted`) sits on a `primaryContainer` circle instead of `onSurface` at 10 %, matches whatever its variation selector (`👍` and `👍️` are one reaction), and each emoji is a button for screen readers, the user's one `selected`.
 
 ### Fixed
 
