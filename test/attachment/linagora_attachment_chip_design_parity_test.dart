@@ -186,6 +186,31 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('a saving Drive box passes taps to the filename under it', (
+      tester,
+    ) async {
+      var taps = 0;
+      await pumpAttachment(
+        tester,
+        _chip(
+          state: LinagoraAttachmentDriveState.saving,
+          onTap: () => taps++,
+          onDownload: () {},
+        ),
+      );
+      final drive = tester.getCenter(find.byTooltip('Saving to Drive'));
+
+      await tester.tapAt(drive - const Offset(20, 0));
+      expect(taps, 1);
+    });
+
+    testWidgets('more chip without onTap is as tall as a tappable one', (
+      tester,
+    ) async {
+      await pumpAttachment(tester, const LinagoraAttachmentMoreChip(label: '+5'));
+      expect(tester.getSize(find.byType(LinagoraAttachmentMoreChip)).height, 48);
+    });
+
     testWidgets('a tap just below the pill reaches the file area once', (
       tester,
     ) async {

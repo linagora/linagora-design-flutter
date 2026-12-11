@@ -52,7 +52,16 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
           ? content
           : InkWell(onTap: onTap, excludeFromSemantics: true, child: content),
     );
-    if (onTap == null) return pill;
+    // Same 48 high layout as the attachment chip, so rows do not jump.
+    final band = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AttachmentActionTarget.size),
+      child: Align(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: onTap == null ? pill : ExcludeSemantics(child: pill),
+      ),
+    );
+    if (onTap == null) return band;
 
     return Semantics(
       button: true,
@@ -63,16 +72,7 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
         onTap: onTap,
         excludeFromSemantics: true,
         // The painted pill stays 32 high; the tappable band reaches 48.
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AttachmentActionTarget.size,
-          ),
-          child: Align(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: ExcludeSemantics(child: pill),
-          ),
-        ),
+        child: band,
       ),
     );
   }

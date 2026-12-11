@@ -23,6 +23,9 @@ class LinagoraAttachmentChipData {
 }
 
 /// A compact filename with separate Save to Drive and download actions.
+///
+/// The layout is 48 high and, with actions, 8 wider than the 32 high painted
+/// pill: the hit boxes overhang the pill.
 class LinagoraAttachmentChip extends StatelessWidget {
   const LinagoraAttachmentChip({
     super.key,
@@ -71,6 +74,12 @@ class LinagoraAttachmentChip extends StatelessWidget {
   static const double _endInset = 8;
   // Figma draws the download glyph 10.67 px inside its 16 px frame.
   static const double _downloadGlyphSize = 32 / 3;
+
+  bool get _driveDisabled => switch (data.driveState) {
+    LinagoraAttachmentDriveState.idle => onSave == null,
+    LinagoraAttachmentDriveState.saved => onOpenInDrive == null,
+    _ => true,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +175,10 @@ class LinagoraAttachmentChip extends StatelessWidget {
                   top: top,
                   width: _target,
                   height: _target,
-                  child: LinagoraAttachmentDriveAction(
+                  // A disabled Drive box lets taps reach the filename under it.
+                  child: IgnorePointer(
+                    ignoring: _driveDisabled,
+                    child: LinagoraAttachmentDriveAction(
                     state: data.driveState,
                     saveLabel: saveLabel,
                     checkingLabel: checkingLabel,
@@ -179,6 +191,7 @@ class LinagoraAttachmentChip extends StatelessWidget {
                     checkIcon: checkIcon,
                     progressIcon: progressIcon,
                     style: style,
+                  ),
                   ),
                 ),
               if (showDownload)
