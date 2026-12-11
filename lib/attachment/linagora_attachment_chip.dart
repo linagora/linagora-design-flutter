@@ -72,8 +72,6 @@ class LinagoraAttachmentChip extends StatelessWidget {
   static const double _pillHeight = 32;
   static const double _gap = 4;
   static const double _endInset = 8;
-  // Figma draws the download glyph 10.67 px inside its 16 px frame.
-  static const double _downloadGlyphSize = 32 / 3;
 
   bool get _driveDisabled => switch (data.driveState) {
     LinagoraAttachmentDriveState.idle => onSave == null,
@@ -217,7 +215,7 @@ class LinagoraAttachmentChip extends StatelessWidget {
                             Center(
                               child: attachmentAsset(
                                 LinagoraDesignImages.attachmentDownloadIcon,
-                                _downloadGlyphSize,
+                                _iconSize,
                                 color: style.textStyle.color,
                               ),
                             ),

@@ -6,7 +6,7 @@ import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 const _name = 'a-very-long-attachment-name-that-must-be-truncated.pdf';
 
 void main() {
-  testWidgets('chip hugs its content and ellipsizes the name at 79 px', (
+  testWidgets('chip keeps a fixed 79 px name slot and ellipsizes the name', (
     tester,
   ) async {
     await pumpAttachment(tester, buildChip());
@@ -29,7 +29,7 @@ void main() {
     expect(text.style?.letterSpacing, 0.5);
 
     await pumpAttachment(tester, buildChip(name: 'a'));
-    expect(tester.getSize(chip).width, lessThan(147));
+    expect(tester.getSize(chip).width, 147);
   });
 
   for (final (state, fill) in [

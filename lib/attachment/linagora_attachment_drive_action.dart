@@ -37,6 +37,9 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
   final Widget? progressIcon;
   final LinagoraAttachmentChipStyle? style;
 
+  bool get _isFigmaCloud =>
+      state == LinagoraAttachmentDriveState.idle && driveIcon == null;
+
   @override
   Widget build(BuildContext context) {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
@@ -83,7 +86,11 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
             dimension: AttachmentActionTarget.iconSize,
             child: IconTheme.merge(
               data: const IconThemeData(size: AttachmentActionTarget.iconSize),
-              child: Center(child: icon),
+              // Figma centres the cloud 0.13 below the middle of its slot.
+              child: Padding(
+                padding: EdgeInsets.only(top: _isFigmaCloud ? 0.26 : 0),
+                child: Center(child: icon),
+              ),
             ),
           ),
         ),
