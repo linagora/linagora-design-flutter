@@ -41,6 +41,7 @@ Widget linagoraAttachmentChipUseCase(BuildContext context) {
     options: LinagoraAttachmentDriveState.values,
     labelBuilder: (state) => state.name,
   );
+  final mobile = context.knobs.boolean(label: 'Mobile density');
   final longName = context.knobs.boolean(label: 'Long filename');
   final fileType = context.knobs.object.dropdown(
     label: 'File type',
@@ -77,46 +78,53 @@ Widget linagoraAttachmentChipUseCase(BuildContext context) {
     );
   }
 
-  return Align(
-    alignment: AlignmentDirectional.topStart,
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              LinagoraSaveAllDriveButton(
-                label: 'Save all to Drive',
-                stopLabel: 'Stop saving',
-                progress: savingAll ? '2/5' : null,
-                onSave: () {},
-                onStop: () {},
-              ),
-              chip(state),
-              if (overflow > 0) LinagoraAttachmentMoreChip(label: '+$overflow more'),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            children: [
-              for (final state in LinagoraAttachmentDriveState.values)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(state.name),
-                    const SizedBox(height: 4),
-                    chip(state),
-                  ],
+  return Theme(
+    data: Theme.of(context).copyWith(
+      visualDensity: mobile ? VisualDensity.standard : VisualDensity.compact,
+    ),
+    child: Align(
+      alignment: AlignmentDirectional.topStart,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 12,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                LinagoraSaveAllDriveButton(
+                  label: 'Save all to Drive',
+                  stopLabel: 'Stop saving',
+                  progress: savingAll ? '2/5' : null,
+                  onSave: () {},
+                  onStop: () {},
                 ),
-            ],
-          ),
-        ],
+                chip(state),
+                if (overflow > 0) LinagoraAttachmentMoreChip(label: '+$overflow more'),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final state in LinagoraAttachmentDriveState.values)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(state.name),
+                        const SizedBox(height: 4),
+                        chip(state),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     ),
   );

@@ -57,6 +57,14 @@ class LinagoraAttachmentChipStyle {
   static LinagoraAttachmentChipStyle of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? _dark : _light;
 
+  /// The same tokens with the 14 label used by touch-sized chips.
+  LinagoraAttachmentChipStyle touch() => copyWith(
+    textStyle: LinagoraTextTheme.material().labelLarge!.copyWith(
+      color: textStyle.color,
+      height: 20 / 14,
+    ),
+  );
+
   LinagoraAttachmentChipStyle copyWith({
     Color? background,
     Color? savedBackground,

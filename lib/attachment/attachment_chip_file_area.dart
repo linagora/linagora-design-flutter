@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/attachment/attachment_action_target.dart';
+import 'package:linagora_design_flutter/attachment/attachment_chip_metrics.dart';
 import 'package:linagora_design_flutter/attachment/linagora_attachment_chip_style.dart';
 
 /// The icon and filename inside an attachment chip, with an optional ripple.
@@ -9,6 +9,7 @@ class AttachmentChipFileArea extends StatelessWidget {
     required this.name,
     required this.fileIcon,
     required this.style,
+    required this.metrics,
     required this.hasActions,
     this.onTap,
     this.onLongPress,
@@ -17,16 +18,22 @@ class AttachmentChipFileArea extends StatelessWidget {
   final String name;
   final Widget fileIcon;
   final LinagoraAttachmentChipStyle style;
+  final AttachmentChipMetrics metrics;
   final bool hasActions;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
-  static const double _nameMaxWidth = 79;
-
   @override
   Widget build(BuildContext context) {
     final content = Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(12, 0, hasActions ? 4 : 8, 0),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        metrics.startInset,
+        0,
+        hasActions
+            ? metrics.nameActionsGap - metrics.actionGap / 2
+            : metrics.endInset,
+        0,
+      ),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         widthFactor: 1,
@@ -35,19 +42,18 @@ class AttachmentChipFileArea extends StatelessWidget {
           children: [
             ExcludeSemantics(
               child: SizedBox.square(
-                dimension: AttachmentActionTarget.iconSize,
+                dimension: metrics.iconSize,
                 child: IconTheme.merge(
-                  data: const IconThemeData(
-                    size: AttachmentActionTarget.iconSize,
-                  ),
+                  data: IconThemeData(size: metrics.iconSize),
                   child: fileIcon,
                 ),
               ),
             ),
-            const SizedBox(width: 4),
+            SizedBox(width: metrics.iconNameGap),
             Flexible(
+              // Figma: the name hugs up to the fixed slot width, then ellipsizes.
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _nameMaxWidth),
+                constraints: BoxConstraints(maxWidth: metrics.nameSlotWidth),
                 child: Text(
                   name,
                   style: style.textStyle,
@@ -61,13 +67,18 @@ class AttachmentChipFileArea extends StatelessWidget {
         ),
       ),
     );
-    // Semantics and the 48dp hit band live on the chip's overlay.
     if (onTap == null && onLongPress == null) return content;
-    return InkWell(
+    return Semantics(
+      button: true,
+      label: name,
       onTap: onTap,
       onLongPress: onLongPress,
-      excludeFromSemantics: true,
-      child: ExcludeSemantics(child: content),
+      child: InkWell(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        excludeFromSemantics: true,
+        child: ExcludeSemantics(child: content),
+      ),
     );
   }
 }
