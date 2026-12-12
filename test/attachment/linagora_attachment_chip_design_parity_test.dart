@@ -77,25 +77,28 @@ void main() {
       },
     );
 
-    testWidgets('chip with actions is the Figma 159 wide whatever the name', (
+    testWidgets('chip with actions hugs a short name up to the Figma 159 width', (
       tester,
     ) async {
-      for (final name in ['a.pdf', 'a' * 80]) {
-        await pumpAttachment(
-          tester,
-          _chip(name: name, onSave: () {}, onDownload: () {}),
-        );
-        // Figma 159 pill + the 8 px the Drive hit box overhangs it.
-        expect(_pillRect(tester).width, 159);
-        expect(tester.getSize(find.text(name)).width, lessThanOrEqualTo(79));
-      }
+      await pumpAttachment(
+        tester,
+        _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
+      );
+      expect(_pillRect(tester).width, 159);
       expect(tester.getSize(find.text('a' * 80)).width, 79);
+
+      await pumpAttachment(
+        tester,
+        _chip(name: '123', onSave: () {}, onDownload: () {}),
+      );
+      expect(_pillRect(tester).width, lessThan(159));
+      expect(tester.getSize(find.text('123')).width, lessThan(79));
     });
 
     testWidgets('name slot ends 4 before the Drive slot', (tester) async {
       await pumpAttachment(
         tester,
-        _chip(name: 'a.pdf', onSave: () {}, onDownload: () {}),
+        _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
       );
       final pill = _pillRect(tester);
       final drive = tester.getRect(
@@ -571,18 +574,18 @@ void main() {
     Future<void> pumpTouch(WidgetTester tester, Widget child) =>
         pumpAttachment(tester, child, density: VisualDensity.standard);
 
-    testWidgets('chip with actions is 260 wide whatever the name', (
+    testWidgets('chip with actions hugs a short name up to 260 wide', (
       tester,
     ) async {
-      for (final name in [_name, 'a' * 80]) {
-        await pumpTouch(
-          tester,
-          _chip(name: name, onSave: () {}, onDownload: () {}),
-        );
-        expect(_pillRect(tester).width, 260);
-        expect(tester.getSize(find.text(name)).width, lessThanOrEqualTo(164));
-      }
+      await pumpTouch(
+        tester,
+        _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
+      );
+      expect(_pillRect(tester).width, 260);
       expect(tester.getSize(find.text('a' * 80)).width, 164);
+
+      await pumpTouch(tester, _chip(name: '123', onSave: () {}, onDownload: () {}));
+      expect(_pillRect(tester).width, lessThan(260));
     });
 
     testWidgets('inner spacing: 8 inset, 20 icon, 8 gap, 36 high', (

@@ -51,19 +51,15 @@ class AttachmentChipFileArea extends StatelessWidget {
             ),
             SizedBox(width: metrics.iconNameGap),
             Flexible(
-              // Figma: with actions the name slot is a fixed width, so every chip
-              // has the same width and the actions stay pinned to the end.
-              child: SizedBox(
-                width: hasActions ? metrics.nameSlotWidth : null,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: metrics.nameSlotWidth),
-                  child: Text(
-                    name,
-                    style: style.textStyle,
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+              // Figma: the name hugs up to the fixed slot width, then ellipsizes.
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: metrics.nameSlotWidth),
+                child: Text(
+                  name,
+                  style: style.textStyle,
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
