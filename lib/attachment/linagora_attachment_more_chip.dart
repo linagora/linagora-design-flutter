@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/attachment/attachment_action_target.dart';
+import 'package:linagora_design_flutter/attachment/attachment_chip_metrics.dart';
+import 'package:linagora_design_flutter/attachment/attachment_hit_band.dart';
 import 'package:linagora_design_flutter/attachment/linagora_attachment_chip_style.dart';
 
 /// A localized overflow label such as "+5 more", with an optional action.
@@ -15,15 +17,14 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
   final VoidCallback? onTap;
   final LinagoraAttachmentChipStyle? style;
 
-  static const double _pillHeight = 32;
-
   @override
   Widget build(BuildContext context) {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
+    final m = AttachmentChipMetrics.of(context);
     final content = ConstrainedBox(
-      constraints: const BoxConstraints(
+      constraints: BoxConstraints(
         minWidth: 71,
-        minHeight: _pillHeight,
+        minHeight: MediaQuery.textScalerOf(context).scale(m.pillHeight),
       ),
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
@@ -52,14 +53,10 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
           ? content
           : InkWell(onTap: onTap, excludeFromSemantics: true, child: content),
     );
-    // Same 48 high layout as the attachment chip, so rows do not jump.
-    final band = ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: AttachmentActionTarget.size),
-      child: Align(
-        widthFactor: 1,
-        heightFactor: 1,
-        child: onTap == null ? pill : ExcludeSemantics(child: pill),
-      ),
+    // Same layout height as the attachment chip, so rows do not jump.
+    final band = AttachmentHitBand(
+      minHeight: m.isCompact ? 0 : AttachmentActionTarget.size,
+      child: onTap == null ? pill : ExcludeSemantics(child: pill),
     );
     if (onTap == null) return band;
 
@@ -71,7 +68,7 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         excludeFromSemantics: true,
-        // The painted pill stays 32 high; the tappable band reaches 48.
+        // The painted pill keeps its height; on touch density the tappable band reaches 48.
         child: band,
       ),
     );

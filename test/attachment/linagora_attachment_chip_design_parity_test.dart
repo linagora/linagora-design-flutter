@@ -320,7 +320,13 @@ void main() {
       tester,
     ) async {
       await pumpAttachment(tester, const LinagoraAttachmentMoreChip(label: '+5'));
-      expect(tester.getSize(find.byType(LinagoraAttachmentMoreChip)).height, 48);
+      final plain = tester.getSize(find.byType(LinagoraAttachmentMoreChip)).height;
+      await pumpAttachment(
+        tester,
+        LinagoraAttachmentMoreChip(label: '+5', onTap: () {}),
+      );
+      expect(plain, 32);
+      expect(tester.getSize(find.byType(LinagoraAttachmentMoreChip)).height, plain);
     });
 
     testWidgets('the file area fills the row up to the first action', (
@@ -600,7 +606,9 @@ void main() {
       final glyph = tester.getRect(_svg(LinagoraDesignImages.attachmentDownloadIcon));
 
       expect(pill.height, 36);
-      expect(layout.height, 36);
+      // The layout reserves a 48 high touch band around the 36 pill.
+      expect(layout.height, 48);
+      expect(pill.center.dy, closeTo(layout.center.dy, 0.01));
       // The 16 icon passed by the caller fills the 20 slot.
       expect(icon.size, const Size(20, 20));
       expect(icon.left - pill.left, 8);
@@ -664,6 +672,70 @@ void main() {
     testWidgets('compact density keeps the 12 label', (tester) async {
       await pumpAttachment(tester, _chip(onSave: () {}, onDownload: () {}));
       expect(tester.widget<Text>(find.text(_name)).style!.fontSize, 12);
+    });
+
+    testWidgets('a tap in the band above or below the pill reaches the row', (
+      tester,
+    ) async {
+      final taps = <String>[];
+      await pumpTouch(
+        tester,
+        _chip(
+          onTap: () => taps.add('name'),
+          onSave: () => taps.add('save'),
+          onDownload: () => taps.add('download'),
+        ),
+      );
+      final pill = _pillRect(tester);
+      final targets = {
+        'save': tester.getCenter(find.byTooltip('Save to Drive')).dx,
+        'download': tester.getCenter(find.byTooltip('Download attachment')).dx,
+        'name': tester.getCenter(find.text(_name)).dx,
+      };
+      for (final entry in targets.entries) {
+        await tester.tapAt(Offset(entry.value, pill.top - 5));
+        await tester.tapAt(Offset(entry.value, pill.bottom + 5));
+      }
+      expect(taps, ['save', 'save', 'download', 'download', 'name', 'name']);
+    });
+
+    testWidgets('a tap beyond the 48 high band hits nothing', (tester) async {
+      var taps = 0;
+      await pumpTouch(tester, _chip(onSave: () => taps++, onDownload: () => taps++));
+      final layout = tester.getRect(find.byType(LinagoraAttachmentChip));
+      final x = tester.getCenter(find.byTooltip('Save to Drive')).dx;
+      await tester.tapAt(Offset(x, layout.top - 2));
+      await tester.tapAt(Offset(x, layout.bottom + 2));
+      expect(taps, 0);
+    });
+
+    testWidgets('ripple regions stay inside the pill', (tester) async {
+      await pumpTouch(tester, _chip(onSave: () {}, onDownload: () {}));
+      final pill = _pillRect(tester);
+      for (final ink in tester.widgetList<InkWell>(find.byType(InkWell))) {
+        final rect = tester.getRect(find.byWidget(ink));
+        expect(rect.top, greaterThanOrEqualTo(pill.top));
+        expect(rect.bottom, lessThanOrEqualTo(pill.bottom));
+      }
+    });
+
+    testWidgets('more chip and attachment chip share one row height', (
+      tester,
+    ) async {
+      await pumpTouch(
+        tester,
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _chip(onSave: () {}, onDownload: () {}),
+            LinagoraAttachmentMoreChip(label: '+5 more', onTap: () {}),
+          ],
+        ),
+      );
+      final chip = tester.getRect(find.byType(LinagoraAttachmentChip));
+      final more = tester.getRect(find.byType(LinagoraAttachmentMoreChip));
+      expect(more.height, chip.height);
+      expect(more.center.dy, closeTo(chip.center.dy, 0.01));
     });
   });
 }

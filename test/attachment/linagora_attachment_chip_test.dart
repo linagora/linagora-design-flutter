@@ -109,7 +109,7 @@ void main() {
       find.descendant(of: chip, matching: find.byType(Material)),
     );
     expect(material.color, const Color(0xFFF3F6F9));
-    expect(tester.getSize(chip).height, 48);
+    expect(tester.getSize(chip).height, 32);
     expect(tester.getSize(find.descendant(of: chip, matching: find.byType(Material))).height, 32);
     expect(tester.getSize(chip).width, greaterThanOrEqualTo(71));
     await tester.tapAt(tester.getTopLeft(chip) + const Offset(10, 2));
