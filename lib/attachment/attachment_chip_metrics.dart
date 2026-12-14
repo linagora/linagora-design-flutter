@@ -39,7 +39,7 @@ class AttachmentChipMetrics {
     pillHeight: 36,
     startInset: 8,
     iconNameGap: 8,
-    nameActionsGap: 4,
+    nameActionsGap: 8,
     actionGap: 8,
     endInset: 8,
     nameSlotWidth: 164,

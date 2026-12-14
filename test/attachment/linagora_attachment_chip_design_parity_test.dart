@@ -580,18 +580,18 @@ void main() {
     Future<void> pumpTouch(WidgetTester tester, Widget child) =>
         pumpAttachment(tester, child, density: VisualDensity.standard);
 
-    testWidgets('chip with actions hugs a short name up to 260 wide', (
+    testWidgets('chip with actions hugs a short name up to 264 wide', (
       tester,
     ) async {
       await pumpTouch(
         tester,
         _chip(name: 'a' * 80, onSave: () {}, onDownload: () {}),
       );
-      expect(_pillRect(tester).width, 260);
+      expect(_pillRect(tester).width, 264);
       expect(tester.getSize(find.text('a' * 80)).width, 164);
 
       await pumpTouch(tester, _chip(name: '123', onSave: () {}, onDownload: () {}));
-      expect(_pillRect(tester).width, lessThan(260));
+      expect(_pillRect(tester).width, lessThan(264));
     });
 
     testWidgets('inner spacing: 8 inset, 20 icon, 8 gap, 36 high', (
@@ -616,6 +616,11 @@ void main() {
       expect(icon.center.dy, closeTo(pill.center.dy, 0.5));
       expect(glyph.size, const Size(20, 20));
       expect(pill.right - glyph.right, closeTo(8, 0.5));
+      final drive = tester.getRect(find.byTooltip('Save to Drive'));
+      final download = tester.getRect(find.byTooltip('Download attachment'));
+      // Filename, Drive slot and download slot sit 8 apart, like the icon and filename.
+      expect(drive.left + 4 - name.right, closeTo(8, 0.5));
+      expect(download.left + 4 - (drive.right - 4), closeTo(8, 0.5));
     });
 
     testWidgets('action hit boxes stay inside the 36 high pill', (tester) async {
