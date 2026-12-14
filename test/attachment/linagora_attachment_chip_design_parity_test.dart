@@ -704,6 +704,25 @@ void main() {
       expect(taps, ['save', 'save', 'download', 'download', 'name', 'name']);
     });
 
+    testWidgets('a band tap near either end of the pill reaches the row', (
+      tester,
+    ) async {
+      final taps = <String>[];
+      await pumpTouch(
+        tester,
+        _chip(
+          onTap: () => taps.add('name'),
+          onSave: () => taps.add('save'),
+          onDownload: () => taps.add('download'),
+        ),
+      );
+      final pill = _pillRect(tester);
+      // Inside the 8 radius corners, where the pill's clip rejects its edge.
+      await tester.tapAt(Offset(pill.left + 3, pill.top - 5));
+      await tester.tapAt(Offset(pill.right - 3, pill.bottom + 5));
+      expect(taps, ['name', 'download']);
+    });
+
     testWidgets('a tap beyond the 48 high band hits nothing', (tester) async {
       var taps = 0;
       await pumpTouch(tester, _chip(onSave: () => taps++, onDownload: () => taps++));

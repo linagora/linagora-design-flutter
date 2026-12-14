@@ -73,10 +73,11 @@ class _RenderAttachmentHitBand extends RenderShiftedBox {
     final child = this.child;
     if (child == null || !size.contains(position)) return false;
     final offset = (child.parentData! as BoxParentData).offset;
-    final top = offset.dy;
-    // A child under half a pixel high would invert the clamp range.
-    final bottom = math.max(top, offset.dy + child.size.height - 0.5);
-    final inChildRow = Offset(position.dx, position.dy.clamp(top, bottom));
+    final childRect = offset & child.size;
+    // The middle of the row stays inside the child's rounded clip.
+    final inChildRow = childRect.contains(position)
+        ? position
+        : Offset(position.dx, childRect.center.dy);
     return result.addWithPaintOffset(
       offset: offset,
       position: inChildRow,
