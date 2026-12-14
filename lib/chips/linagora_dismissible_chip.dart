@@ -61,18 +61,12 @@ class LinagoraDismissibleChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(tokens.radius),
         border: tokens.borderWidth <= 0
             ? null
-            : Border.all(
-                color: tokens.borderColor,
-                width: tokens.borderWidth,
-              ),
+            : Border.all(color: tokens.borderColor, width: tokens.borderWidth),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (leading != null) ...[
-            leading,
-            SizedBox(width: tokens.gap),
-          ],
+          if (leading != null) ...[leading, SizedBox(width: tokens.gap)],
           Flexible(
             fit: FlexFit.loose,
             child: Text(

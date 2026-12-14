@@ -5,8 +5,14 @@ import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'linagora_sidebar_tree_list_test_utils.dart';
 
 void main() {
-  testWidgets('indents flattened child content without shrinking its row', _indentsChildContent);
-  testWidgets('indents custom depths from the trailing edge in right-to-left locales', _indentsRightToLeft);
+  testWidgets(
+    'indents flattened child content without shrinking its row',
+    _indentsChildContent,
+  );
+  testWidgets(
+    'indents custom depths from the trailing edge in right-to-left locales',
+    _indentsRightToLeft,
+  );
   testWidgets(
     'keeps unbounded indentation while clipping deep row content',
     (tester) => _verifyUnboundedDeepIndent(tester, TextDirection.ltr),
@@ -23,7 +29,10 @@ void main() {
     'keeps deep row controls and badges inside the sidebar',
     _keepsDeepRowAffordancesVisible,
   );
-  testWidgets('lets the application control visible descendants', _usesApplicationExpansion);
+  testWidgets(
+    'lets the application control visible descendants',
+    _usesApplicationExpansion,
+  );
   test('rejects invalid tree list dimensions', _rejectsInvalidDimensions);
 }
 
@@ -33,16 +42,8 @@ Future<void> _indentsChildContent(WidgetTester tester) async {
     LinagoraSidebarTreeList<String>(
       entries: const [
         LinagoraSidebarTreeListEntry(id: 'personal', data: 'Personal folders'),
-        LinagoraSidebarTreeListEntry(
-          id: 'project',
-          data: 'Project',
-          depth: 1,
-        ),
-        LinagoraSidebarTreeListEntry(
-          id: 'archive',
-          data: 'Archive',
-          depth: 3,
-        ),
+        LinagoraSidebarTreeListEntry(id: 'project', data: 'Project', depth: 1),
+        LinagoraSidebarTreeListEntry(id: 'archive', data: 'Archive', depth: 3),
       ],
       itemBuilder: sidebarTreeListFolderItem,
     ),
@@ -77,11 +78,7 @@ Future<void> _indentsRightToLeft(WidgetTester tester) async {
     ),
   );
 
-  _expectNestedFolderIndent(
-    tester,
-    indent,
-    TextDirection.rtl,
-  );
+  _expectNestedFolderIndent(tester, indent, TextDirection.rtl);
 }
 
 Future<void> _verifyUnboundedDeepIndent(
@@ -183,11 +180,7 @@ Future<void> _keepsDeepRowAffordancesVisible(WidgetTester tester) async {
     LinagoraSidebarTreeList<String>(
       maxIndent: double.infinity,
       entries: const [
-        LinagoraSidebarTreeListEntry(
-          id: 'archive',
-          data: label,
-          depth: 20,
-        ),
+        LinagoraSidebarTreeListEntry(id: 'archive', data: label, depth: 20),
       ],
       itemBuilder: (context, entry) => LinagoraSidebarItem(
         label: entry.data,
@@ -229,11 +222,7 @@ Future<void> _usesApplicationExpansion(WidgetTester tester) async {
 
 void _rejectsInvalidDimensions() {
   expect(
-    () => LinagoraSidebarTreeListEntry(
-      id: 'folder',
-      data: 'Folder',
-      depth: -1,
-    ),
+    () => LinagoraSidebarTreeListEntry(id: 'folder', data: 'Folder', depth: -1),
     throwsAssertionError,
   );
   expect(

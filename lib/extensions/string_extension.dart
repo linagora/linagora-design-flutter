@@ -1,4 +1,3 @@
-
 import 'dart:ui';
 
 import 'package:collection/collection.dart';
@@ -15,7 +14,8 @@ extension StringColor on String {
       final codeUnits = this.codeUnits;
       if (codeUnits.isNotEmpty) {
         final sumCodeUnits = codeUnits.sum;
-        final index = sumCodeUnits % RoundAvatarStyle.defaultGradientColors.length;
+        final index =
+            sumCodeUnits % RoundAvatarStyle.defaultGradientColors.length;
         return index;
       }
     }

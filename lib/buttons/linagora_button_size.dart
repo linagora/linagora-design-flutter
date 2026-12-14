@@ -1,4 +1,1 @@
-enum LinagoraButtonSize {
-  xs,
-  m,
-}
+enum LinagoraButtonSize { xs, m }

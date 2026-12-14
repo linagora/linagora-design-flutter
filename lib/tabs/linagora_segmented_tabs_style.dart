@@ -52,19 +52,13 @@ class LinagoraSegmentedTabsStyle {
   });
 
   /// subtitle2: Inter 600 / 14 / 18.4 / 0.25.
-  static TextStyle _text(Color color) =>
-      LinagoraTextThemeExtension.material().bodyMedium2.copyWith(
-            color: color,
-            height: 18.4 / 14,
-          );
+  static TextStyle _text(Color color) => LinagoraTextThemeExtension.material()
+      .bodyMedium2
+      .copyWith(color: color, height: 18.4 / 14);
 
   // M3 Elevation Light/1 (selected thumb).
   static const List<BoxShadow> _selectedShadow = [
-    BoxShadow(
-      color: Color(0x14000000),
-      offset: Offset(0, 1),
-      blurRadius: 80,
-    ),
+    BoxShadow(color: Color(0x14000000), offset: Offset(0, 1), blurRadius: 80),
     BoxShadow(
       color: Color(0x26000000),
       offset: Offset(0, 1),
@@ -112,7 +106,8 @@ class LinagoraSegmentedTabsStyle {
       Color hoveredTextColor,
       Color disabledTextColor,
       Color focusColor,
-    }) colors,
+    })
+    colors,
   ) {
     return LinagoraSegmentedTabsStyle(
       height: 32,
@@ -155,24 +150,23 @@ class LinagoraSegmentedTabsStyle {
     Color? badgeColor,
     TextStyle? badgeTextStyle,
     Duration? animationDuration,
-  }) =>
-      LinagoraSegmentedTabsStyle(
-        height: height ?? this.height,
-        trackColor: trackColor ?? this.trackColor,
-        trackPadding: trackPadding ?? this.trackPadding,
-        segmentWidth: segmentWidth ?? this.segmentWidth,
-        segmentPadding: segmentPadding ?? this.segmentPadding,
-        selectedColor: selectedColor ?? this.selectedColor,
-        selectedShadow: selectedShadow ?? this.selectedShadow,
-        focusColor: focusColor ?? this.focusColor,
-        focusWidth: focusWidth ?? this.focusWidth,
-        selectedTextStyle: selectedTextStyle ?? this.selectedTextStyle,
-        unselectedTextStyle: unselectedTextStyle ?? this.unselectedTextStyle,
-        hoveredTextStyle: hoveredTextStyle ?? this.hoveredTextStyle,
-        disabledTextStyle: disabledTextStyle ?? this.disabledTextStyle,
-        iconSize: iconSize ?? this.iconSize,
-        badgeColor: badgeColor ?? this.badgeColor,
-        badgeTextStyle: badgeTextStyle ?? this.badgeTextStyle,
-        animationDuration: animationDuration ?? this.animationDuration,
-      );
+  }) => LinagoraSegmentedTabsStyle(
+    height: height ?? this.height,
+    trackColor: trackColor ?? this.trackColor,
+    trackPadding: trackPadding ?? this.trackPadding,
+    segmentWidth: segmentWidth ?? this.segmentWidth,
+    segmentPadding: segmentPadding ?? this.segmentPadding,
+    selectedColor: selectedColor ?? this.selectedColor,
+    selectedShadow: selectedShadow ?? this.selectedShadow,
+    focusColor: focusColor ?? this.focusColor,
+    focusWidth: focusWidth ?? this.focusWidth,
+    selectedTextStyle: selectedTextStyle ?? this.selectedTextStyle,
+    unselectedTextStyle: unselectedTextStyle ?? this.unselectedTextStyle,
+    hoveredTextStyle: hoveredTextStyle ?? this.hoveredTextStyle,
+    disabledTextStyle: disabledTextStyle ?? this.disabledTextStyle,
+    iconSize: iconSize ?? this.iconSize,
+    badgeColor: badgeColor ?? this.badgeColor,
+    badgeTextStyle: badgeTextStyle ?? this.badgeTextStyle,
+    animationDuration: animationDuration ?? this.animationDuration,
+  );
 }

@@ -202,10 +202,7 @@ class LinagoraEventCard extends StatelessWidget {
     );
   }
 
-  Widget _buildRegularBody(
-    _CardMetrics metrics, {
-    required bool canExpand,
-  }) {
+  Widget _buildRegularBody(_CardMetrics metrics, {required bool canExpand}) {
     final date = this.date;
     final body = Column(
       mainAxisSize: MainAxisSize.min,
@@ -233,10 +230,7 @@ class LinagoraEventCard extends StatelessWidget {
     );
   }
 
-  Widget? _buildRegularHeader(
-    _CardMetrics metrics, {
-    required bool canExpand,
-  }) {
+  Widget? _buildRegularHeader(_CardMetrics metrics, {required bool canExpand}) {
     final titleBlock = _buildTitleBlock(metrics);
     final conference = _buildConference();
     final moreInformation = _buildMoreInformation();
@@ -272,18 +266,11 @@ class LinagoraEventCard extends StatelessWidget {
     );
   }
 
-  Widget _buildCompactBody(
-    _CardMetrics metrics, {
-    required bool canExpand,
-  }) {
+  Widget _buildCompactBody(_CardMetrics metrics, {required bool canExpand}) {
     final titleBlock = _buildTitleBlock(metrics);
     final conference = _buildConference();
     final moreInformation = _buildMoreInformation();
-    final details = _buildDetails(
-      metrics,
-      compact: true,
-      canExpand: canExpand,
-    );
+    final details = _buildDetails(metrics, compact: true, canExpand: canExpand);
 
     final header = titleBlock == null && conference == null
         ? null
@@ -521,10 +508,7 @@ class LinagoraEventCard extends StatelessWidget {
     bool centerOnBodyLine = false,
   }) {
     if (label != null && label.isNotEmpty) {
-      return LinagoraEventInfoLabel(
-        label,
-        centerOnBodyLine: centerOnBodyLine,
-      );
+      return LinagoraEventInfoLabel(label, centerOnBodyLine: centerOnBodyLine);
     }
     return compact ? null : const SizedBox.shrink();
   }

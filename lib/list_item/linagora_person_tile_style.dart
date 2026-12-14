@@ -88,7 +88,8 @@ class LinagoraPersonTileStyle {
       Color hoverColor,
       Color groupBorderColor,
       Color groupFillColor,
-    }) colors,
+    })
+    colors,
   ) {
     final text = LinagoraTextTheme.material();
     final type = LinagoraTypography.material();
@@ -100,8 +101,9 @@ class LinagoraPersonTileStyle {
       avatarGap: 16,
       trailingGap: 16,
       nameTextStyle: type.body1.copyWith(color: colors.textColor),
-      subtitleTextStyle:
-          text.labelMedium!.copyWith(color: colors.secondaryTextColor),
+      subtitleTextStyle: text.labelMedium!.copyWith(
+        color: colors.secondaryTextColor,
+      ),
       subtitleGap: 1,
       actionButtonSize: 32,
       actionIconSize: 24,

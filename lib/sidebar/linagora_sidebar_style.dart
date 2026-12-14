@@ -149,7 +149,8 @@ class LinagoraSidebarStyle {
     this.sectionHeaderMinHeight = LinagoraSidebarControl.tapTarget,
     this.sectionHeaderActionSize = LinagoraSidebarSectionHeaderAction.size,
     this.sectionHeaderActionIconSize = 10.42,
-    this.sectionHeaderActionSpacing = LinagoraSidebarSectionHeader.actionSpacing,
+    this.sectionHeaderActionSpacing =
+        LinagoraSidebarSectionHeader.actionSpacing,
     this.sectionHeaderActionTargetSize = LinagoraSidebarControl.tapTarget,
     this.sectionHeaderForeground,
     this.progressHeight = 3,

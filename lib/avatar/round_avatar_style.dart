@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class RoundAvatarStyle {
-  
   static const defaultGradientColors = [
     [Color(0xFF21D4FD), Color(0xFFB721FF)],
     [Color(0xFF38F9D7), Color(0xFF43E97B)],

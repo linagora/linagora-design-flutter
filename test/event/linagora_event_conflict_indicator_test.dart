@@ -41,10 +41,7 @@ void main() {
   test('rejects a non-finite or non-positive size', () {
     for (final size in [0.0, -1.0, double.infinity]) {
       expect(
-        () => LinagoraEventConflictIndicator(
-          message: 'Conflict',
-          size: size,
-        ),
+        () => LinagoraEventConflictIndicator(message: 'Conflict', size: size),
         throwsAssertionError,
         reason: 'Invalid size $size must be rejected',
       );

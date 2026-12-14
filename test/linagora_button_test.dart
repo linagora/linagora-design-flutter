@@ -183,10 +183,7 @@ Future<void> _disabledColours(WidgetTester tester) async {
   );
   // Disabled wins over hover rather than the two fighting.
   expect(
-    style.backgroundColor!.resolve({
-      WidgetState.disabled,
-      WidgetState.hovered,
-    }),
+    style.backgroundColor!.resolve({WidgetState.disabled, WidgetState.hovered}),
     LinagoraButton.disabledContainerColor,
   );
 }

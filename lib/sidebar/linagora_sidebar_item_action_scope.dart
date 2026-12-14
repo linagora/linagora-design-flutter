@@ -48,13 +48,9 @@ class LinagoraSidebarItemActionScope
   /// Whether trailing actions in this row may be activated.
   final bool enabled;
 
-  static LinagoraSidebarItemActionScope? maybeScopeOf(
-    BuildContext context,
-  ) =>
+  static LinagoraSidebarItemActionScope? maybeScopeOf(BuildContext context) =>
       context
-          .dependOnInheritedWidgetOfExactType<
-            LinagoraSidebarItemActionScope
-          >();
+          .dependOnInheritedWidgetOfExactType<LinagoraSidebarItemActionScope>();
 
   /// Returns the nearest row activity, if this action belongs to a sidebar
   /// item trailing slot.
@@ -80,10 +76,9 @@ class LinagoraSidebarActionSlotScope extends InheritedWidget {
 
   final Object action;
 
-  static Object? maybeOf(BuildContext context) =>
-      context
-          .dependOnInheritedWidgetOfExactType<LinagoraSidebarActionSlotScope>()
-          ?.action;
+  static Object? maybeOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<LinagoraSidebarActionSlotScope>()
+      ?.action;
 
   @override
   bool updateShouldNotify(LinagoraSidebarActionSlotScope oldWidget) =>

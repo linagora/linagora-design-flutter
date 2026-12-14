@@ -145,10 +145,7 @@ Future<void> _defaultSemanticLabel(WidgetTester tester) async {
 }
 
 Future<void> _minimumSize(WidgetTester tester) async {
-  await _pump(
-    tester,
-    LinagoraEventDateIcon(month: 'Jun', day: '16', size: 32),
-  );
+  await _pump(tester, LinagoraEventDateIcon(month: 'Jun', day: '16', size: 32));
 
   expect(
     tester.getSize(find.byType(LinagoraEventDateIcon)),
@@ -213,8 +210,7 @@ void _invalidInputs() {
     throwsArgumentError,
   );
   expect(
-    () =>
-        LinagoraEventDateIcon(month: 'Jun', day: '16', size: double.infinity),
+    () => LinagoraEventDateIcon(month: 'Jun', day: '16', size: double.infinity),
     throwsArgumentError,
   );
 }

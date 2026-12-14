@@ -12,8 +12,8 @@ void main() {
         tooltip: 'Open event',
       );
 
-      final iconLoader = (action.icon!.widget as SvgPicture).bytesLoader
-          as SvgAssetLoader;
+      final iconLoader =
+          (action.icon!.widget as SvgPicture).bytesLoader as SvgAssetLoader;
       expect(iconLoader.assetName, LinagoraDesignImages.calendarTodayIcon);
       expect(iconLoader.packageName, LinagoraDesignImages.packageName);
       expect(action.id, 'event-42');

@@ -5,8 +5,10 @@ import 'package:linagora_design_flutter/sidebar/linagora_sidebar_item_action_sco
 import 'package:linagora_design_flutter/sidebar/linagora_sidebar_style.dart';
 
 /// Builds the product-owned content of a sidebar popover.
-typedef LinagoraSidebarPopoverBuilder =
-    Widget Function(BuildContext context, VoidCallback close);
+typedef LinagoraSidebarPopoverBuilder = Widget Function(
+  BuildContext context,
+  VoidCallback close,
+);
 
 /// Wraps popover content with a product-specific integration widget.
 ///
@@ -139,9 +141,7 @@ class _LinagoraSidebarPopoverActionState
     final popover = FocusScope.withExternalFocusNode(
       focusScopeNode: _popoverFocusNode,
       autofocus: true,
-      child: FocusTraversalGroup(
-        child: widget.popoverBuilder(context, _close),
-      ),
+      child: FocusTraversalGroup(child: widget.popoverBuilder(context, _close)),
     );
     final wrappedPopover = widget.overlayWrapper?.call(popover) ?? popover;
     final modalSemanticLabel = widget.modalSemanticLabel;

@@ -6,6 +6,7 @@ import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 class LinagoraPresenceBadgeStyle {
   final Color onlineColor;
   final Color awayColor;
+  final Color doNotDisturbColor;
 
   /// Matches the surface behind the avatar so the dot looks cut out.
   final Color ringColor;
@@ -20,6 +21,7 @@ class LinagoraPresenceBadgeStyle {
   const LinagoraPresenceBadgeStyle({
     required this.onlineColor,
     required this.awayColor,
+    required this.doNotDisturbColor,
     required this.ringColor,
     required this.ringWidth,
     required this.dotSize,
@@ -45,6 +47,7 @@ class LinagoraPresenceBadgeStyle {
     return LinagoraPresenceBadgeStyle(
       onlineColor: colors.success,
       awayColor: colors.warning,
+      doNotDisturbColor: colors.error,
       ringColor: ringColor,
       ringWidth: 2,
       dotSize: 10,
@@ -61,6 +64,7 @@ class LinagoraPresenceBadgeStyle {
   LinagoraPresenceBadgeStyle copyWith({
     Color? onlineColor,
     Color? awayColor,
+    Color? doNotDisturbColor,
     Color? ringColor,
     double? ringWidth,
     double? dotSize,
@@ -71,6 +75,7 @@ class LinagoraPresenceBadgeStyle {
     return LinagoraPresenceBadgeStyle(
       onlineColor: onlineColor ?? this.onlineColor,
       awayColor: awayColor ?? this.awayColor,
+      doNotDisturbColor: doNotDisturbColor ?? this.doNotDisturbColor,
       ringColor: ringColor ?? this.ringColor,
       ringWidth: ringWidth ?? this.ringWidth,
       dotSize: dotSize ?? this.dotSize,

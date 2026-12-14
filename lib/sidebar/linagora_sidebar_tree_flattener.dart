@@ -46,10 +46,10 @@ abstract final class LinagoraSidebarTreeFlattener {
   }) {
     assert(initialDepth >= 0, 'A sidebar tree depth cannot be negative');
 
-    return _LinagoraSidebarTreeWalk<T>(adapter, namespaceId).run(
-      roots,
-      initialDepth,
-    );
+    return _LinagoraSidebarTreeWalk<T>(
+      adapter,
+      namespaceId,
+    ).run(roots, initialDepth);
   }
 }
 

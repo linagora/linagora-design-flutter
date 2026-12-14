@@ -12,7 +12,8 @@ void main() {
             body: SizedBox(
               width: 300,
               child: LinagoraBanner(
-                message: 'Encrypted messages may be unavailable because '
+                message:
+                    'Encrypted messages may be unavailable because '
                     'some of your devices are out of sync',
                 actionLabel: 'Verify this device now please',
                 onActionPressed: () {},
@@ -27,8 +28,9 @@ void main() {
     },
   );
 
-  testWidgets('banner accepts a custom icon widget (svg/png stand-in)',
-      (tester) async {
+  testWidgets('banner accepts a custom icon widget (svg/png stand-in)', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(

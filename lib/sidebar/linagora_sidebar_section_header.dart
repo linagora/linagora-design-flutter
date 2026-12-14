@@ -209,7 +209,8 @@ class LinagoraSidebarSectionHeader extends StatelessWidget {
               // Each slot ends halfway to its neighbour, so targets wider than
               // the gap split the space between them instead of overlapping.
               SizedBox(
-                width: (index == 0 ? target : pitch) / 2 +
+                width:
+                    (index == 0 ? target : pitch) / 2 +
                     (index == last ? target : pitch) / 2,
                 height: target,
                 child: OverflowBox(
@@ -331,10 +332,7 @@ class LinagoraSidebarSectionHeaderAction extends StatelessWidget {
     return SizedBox.square(
       dimension: box,
       child: IconTheme.merge(
-        data: IconThemeData(
-          color: foreground,
-          size: box,
-        ),
+        data: IconThemeData(color: foreground, size: box),
         child: visual,
       ),
     );

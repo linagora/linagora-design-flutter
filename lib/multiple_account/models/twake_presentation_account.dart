@@ -1,10 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
-enum AccountActiveStatus {
-  active,
-  inactive,
-}
+enum AccountActiveStatus { active, inactive }
 
 abstract class TwakePresentationAccount extends Equatable {
   final String accountName;
@@ -23,9 +20,9 @@ abstract class TwakePresentationAccount extends Equatable {
 
   @override
   List<Object?> get props => [
-        accountName,
-        accountId,
-        avatar,
-        accountActiveStatus,
-      ];
+    accountName,
+    accountId,
+    avatar,
+    accountActiveStatus,
+  ];
 }

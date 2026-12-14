@@ -44,7 +44,9 @@ class CozyConfigManager {
 
     final HTMLScriptElement script = HTMLScriptElement();
     script.src = src;
-    final onloadListener = script.onLoad.listen((_) => completer.complete(true));
+    final onloadListener = script.onLoad.listen(
+      (_) => completer.complete(true),
+    );
     // Without this the caller awaits forever when the bundle fails to load.
     final onErrorListener = script.onError.listen((_) {
       debugPrint('Failed to load cozy bridge script: ${script.src}');
@@ -94,9 +96,8 @@ class CozyConfigManager {
   }
 
   void sendNotification(String title, String body) {
-    sendNotificationJs(CozyNotificationData.create(
-      title: title.toJS,
-      body: body.toJS,
-    ));
+    sendNotificationJs(
+      CozyNotificationData.create(title: title.toJS, body: body.toJS),
+    );
   }
 }

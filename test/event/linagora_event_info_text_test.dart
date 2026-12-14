@@ -13,16 +13,16 @@ void main() {
     _labelCentresOnScaledBodyLine,
   );
   testWidgets('prefers an explicit colour over the emphasis', _colourOverride);
-  testWidgets(
-    'merges a caller style over the resolved treatment',
-    _styleMerge,
-  );
+  testWidgets('merges a caller style over the resolved treatment', _styleMerge);
   testWidgets('renders a link in the link blue at w500', _linkTreatment);
   testWidgets('reports a link tap', _linkTap);
   testWidgets('disables a link with no callback', _linkDisabled);
   testWidgets('forwards custom link presentation', _customLinkPresentation);
   testWidgets('reports a tap on an actionable value', _valueTap);
-  testWidgets('activates an actionable value from the keyboard', _valueKeyboard);
+  testWidgets(
+    'activates an actionable value from the keyboard',
+    _valueKeyboard,
+  );
   testWidgets('exposes actionable value semantics', _valueSemantics);
   testWidgets('keeps its treatment while actionable', _valueTapTreatment);
   testWidgets('carries emphasis into a rich span', _richSpanEmphasis);
@@ -354,10 +354,7 @@ Future<void> _customLinkPresentation(WidgetTester tester) async {
       fontWeight: button.textStyle?.fontWeight,
       customIconCount: find.byKey(customIconKey).evaluate().length,
       defaultIconCount: find.byIcon(Icons.map).evaluate().length,
-      tooltipCount: find
-          .byTooltip('Open the venue map')
-          .evaluate()
-          .length,
+      tooltipCount: find.byTooltip('Open the venue map').evaluate().length,
     ),
     const (
       icon: Icons.map,
@@ -503,18 +500,11 @@ Future<void> _valueSemantics(WidgetTester tester) async {
   final semantics = tester.ensureSemantics();
   try {
     await tester.pumpWidget(
-      _host(
-        LinagoraEventInfoText(
-          'alex.martin@example.invalid',
-          onTap: () {},
-        ),
-      ),
+      _host(LinagoraEventInfoText('alex.martin@example.invalid', onTap: () {})),
     );
 
     expect(
-      tester.getSemantics(
-        find.bySemanticsLabel('alex.martin@example.invalid'),
-      ),
+      tester.getSemantics(find.bySemanticsLabel('alex.martin@example.invalid')),
       matchesSemantics(
         label: 'alex.martin@example.invalid',
         isButton: true,
@@ -552,12 +542,7 @@ Future<void> _valueTapTreatment(WidgetTester tester) async {
 }
 
 void _rejectsInvalidLinkIconSpacing() {
-  const invalid = [
-    -1.0,
-    double.nan,
-    double.infinity,
-    double.negativeInfinity,
-  ];
+  const invalid = [-1.0, double.nan, double.infinity, double.negativeInfinity];
 
   for (final value in invalid) {
     expect(

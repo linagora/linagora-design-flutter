@@ -306,10 +306,12 @@ class LinagoraSidebarConfirmPopover extends StatelessWidget {
                                         sidebar.trailingForeground,
                                     size: popoverStyle.closeIconSize,
                                   ),
-                                  child: closeIcon ?? Icon(
-                                    Icons.close,
-                                    size: popoverStyle.closeIconSize,
-                                  ),
+                                  child:
+                                      closeIcon ??
+                                      Icon(
+                                        Icons.close,
+                                        size: popoverStyle.closeIconSize,
+                                      ),
                                 ),
                               ),
                             ),

@@ -10,10 +10,7 @@ void main() {
 }
 
 void _registerInlineLayoutTests() {
-  testWidgets(
-    'starts the content column 83px in',
-    _contentColumn,
-  );
+  testWidgets('starts the content column 83px in', _contentColumn);
   testWidgets(
     'collapses the prefix gap when there is no prefix',
     _noPrefixCollapsesGap,
@@ -64,7 +61,10 @@ void _registerResponsiveLayoutTests() {
     'stays inline when its available width is unbounded',
     _adaptiveUsesInlineAtUnboundedWidth,
   );
-  testWidgets('drops the trailing action below a stacked row', _stackedTrailing);
+  testWidgets(
+    'drops the trailing action below a stacked row',
+    _stackedTrailing,
+  );
   testWidgets(
     'honours stacked spacing and alignment',
     _stackedSpacingAndAlignment,
@@ -264,7 +264,9 @@ Future<void> _runSpacing(WidgetTester tester) async {
   );
 
   final firstRight = tester.getTopRight(find.text('Alex Martin')).dx;
-  final secondLeft = tester.getTopLeft(find.text('alex.martin@example.invalid')).dx;
+  final secondLeft = tester
+      .getTopLeft(find.text('alex.martin@example.invalid'))
+      .dx;
 
   expect(secondLeft - firstRight, LinagoraEventInfoRun.defaultSpacing);
 }
@@ -392,9 +394,7 @@ Future<void> _groupRespectsExplicitPrefixWidth(WidgetTester tester) async {
     ),
   );
 
-  final rowLeft = tester
-      .getTopLeft(find.byType(LinagoraEventInfoRowGroup))
-      .dx;
+  final rowLeft = tester.getTopLeft(find.byType(LinagoraEventInfoRowGroup)).dx;
 
   expect(tester.getTopLeft(find.text('Tuesday, Jun 16')).dx - rowLeft, 83);
   expect(tester.getTopLeft(find.text('Villa Good Tech')).dx - rowLeft, 136);
@@ -519,10 +519,7 @@ Future<void> _adaptiveStaysInline(WidgetTester tester) async {
 
 Future<void> _adaptiveBoundaryStaysInline(WidgetTester tester) async {
   await tester.pumpWidget(
-    _host(
-      _adaptiveRow,
-      width: LinagoraEventInfoRow.defaultStackedBreakpoint,
-    ),
+    _host(_adaptiveRow, width: LinagoraEventInfoRow.defaultStackedBreakpoint),
   );
 
   expect(
@@ -553,11 +550,7 @@ Future<void> _adaptiveHonoursCustomBreakpoint(WidgetTester tester) async {
 }
 
 Future<void> _adaptiveUsesInlineAtUnboundedWidth(WidgetTester tester) async {
-  await tester.pumpWidget(
-    _host(
-      const Row(children: [_adaptiveRow]),
-    ),
-  );
+  await tester.pumpWidget(_host(const Row(children: [_adaptiveRow])));
 
   expect(tester.takeException(), isNull);
   expect(
@@ -655,9 +648,8 @@ Future<void> _fitsLargeAccessibleText(WidgetTester tester) async {
   await tester.pumpWidget(
     MaterialApp(
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: const TextScaler.linear(2),
-        ),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: const TextScaler.linear(2)),
         child: child!,
       ),
       home: const Scaffold(
@@ -757,27 +749,16 @@ void _prefixColumnNotification() {
 void _acceptsZeroMeasurements() {
   _expectReturnsNormally([
     () => const LinagoraEventInfoRow(
-          prefixWidth: 0,
-          prefixSpacing: 0,
-          trailingSpacing: 0,
-          stackedBreakpoint: 0,
-          stackedSpacing: 0,
-          content: SizedBox(),
-        ),
-    () => const LinagoraEventInfoRun(
-          spacing: 0,
-          runSpacing: 0,
-          children: [],
-        ),
-    () => const LinagoraEventInfoPrefixColumn(
-          width: 0,
-          child: SizedBox(),
-        ),
-    () => const LinagoraEventInfoRowGroup(
-          spacing: 0,
-          prefixWidth: 0,
-          rows: [],
-        ),
+      prefixWidth: 0,
+      prefixSpacing: 0,
+      trailingSpacing: 0,
+      stackedBreakpoint: 0,
+      stackedSpacing: 0,
+      content: SizedBox(),
+    ),
+    () => const LinagoraEventInfoRun(spacing: 0, runSpacing: 0, children: []),
+    () => const LinagoraEventInfoPrefixColumn(width: 0, child: SizedBox()),
+    () => const LinagoraEventInfoRowGroup(spacing: 0, prefixWidth: 0, rows: []),
   ]);
 }
 
@@ -788,12 +769,7 @@ void _expectReturnsNormally(List<void Function()> constructors) {
 }
 
 void _rejectsInvalidMeasurements() {
-  const invalid = [
-    -1.0,
-    double.nan,
-    double.infinity,
-    double.negativeInfinity,
-  ];
+  const invalid = [-1.0, double.nan, double.infinity, double.negativeInfinity];
 
   _expectInvalidRowMeasurements(invalid);
   _expectInvalidRunMeasurements(invalid);
@@ -809,17 +785,13 @@ void _expectInvalidRowMeasurements(List<double> invalid) {
   _expectAssertionFailures(invalid, [
     (
       description: 'prefix width',
-      create: (value) => LinagoraEventInfoRow(
-        prefixWidth: value,
-        content: const SizedBox(),
-      ),
+      create: (value) =>
+          LinagoraEventInfoRow(prefixWidth: value, content: const SizedBox()),
     ),
     (
       description: 'prefix spacing',
-      create: (value) => LinagoraEventInfoRow(
-        prefixSpacing: value,
-        content: const SizedBox(),
-      ),
+      create: (value) =>
+          LinagoraEventInfoRow(prefixSpacing: value, content: const SizedBox()),
     ),
     (
       description: 'trailing spacing',
@@ -849,24 +821,18 @@ void _expectInvalidRunMeasurements(List<double> invalid) {
   _expectAssertionFailures(invalid, [
     (
       description: 'run spacing',
-      create: (value) => LinagoraEventInfoRun(
-        spacing: value,
-        children: const [],
-      ),
+      create: (value) =>
+          LinagoraEventInfoRun(spacing: value, children: const []),
     ),
     (
       description: 'run line spacing',
-      create: (value) => LinagoraEventInfoRun(
-        runSpacing: value,
-        children: const [],
-      ),
+      create: (value) =>
+          LinagoraEventInfoRun(runSpacing: value, children: const []),
     ),
     (
       description: 'inherited prefix width',
-      create: (value) => LinagoraEventInfoPrefixColumn(
-        width: value,
-        child: const SizedBox(),
-      ),
+      create: (value) =>
+          LinagoraEventInfoPrefixColumn(width: value, child: const SizedBox()),
     ),
   ]);
 }
@@ -875,17 +841,13 @@ void _expectInvalidGroupMeasurements(List<double> invalid) {
   _expectAssertionFailures(invalid, [
     (
       description: 'group spacing',
-      create: (value) => LinagoraEventInfoRowGroup(
-        spacing: value,
-        rows: const [],
-      ),
+      create: (value) =>
+          LinagoraEventInfoRowGroup(spacing: value, rows: const []),
     ),
     (
       description: 'group prefix width',
-      create: (value) => LinagoraEventInfoRowGroup(
-        prefixWidth: value,
-        rows: const [],
-      ),
+      create: (value) =>
+          LinagoraEventInfoRowGroup(prefixWidth: value, rows: const []),
     ),
   ]);
 }

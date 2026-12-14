@@ -15,12 +15,27 @@ void main() {
   testWidgets('blocks repeated menu activation while pending', _blocksReentry);
   testWidgets('accepts a menu future with a result', _menuResultFuture);
   testWidgets('resets a declined menu action immediately', _declinedMenuResets);
-  testWidgets('resets a failed menu action without re-raising', _failedMenuResets);
-  testWidgets('survives disposal while a menu is pending', _disposedWhilePending);
+  testWidgets(
+    'resets a failed menu action without re-raising',
+    _failedMenuResets,
+  );
+  testWidgets(
+    'survives disposal while a menu is pending',
+    _disposedWhilePending,
+  );
   testWidgets('hides sibling actions while one is open', _twoActionsInOneRow);
-  testWidgets('keeps an open action active when stable entries reorder', _reorderedActions);
-  testWidgets('hugs its content inside a bounded parent', _actionHugsItsContent);
-  testWidgets('reports a point menu anchor in root overlay coordinates', _pointAnchor);
+  testWidgets(
+    'keeps an open action active when stable entries reorder',
+    _reorderedActions,
+  );
+  testWidgets(
+    'hugs its content inside a bounded parent',
+    _actionHugsItsContent,
+  );
+  testWidgets(
+    'reports a point menu anchor in root overlay coordinates',
+    _pointAnchor,
+  );
   testWidgets('reports a menu anchor below the action', _belowMenuAnchor);
   testWidgets('centres text actions in their Material', _centresTextAction);
   testWidgets('does not select a row while Clean opens', _popoverDoesNotTapRow);
@@ -30,12 +45,18 @@ void main() {
   testWidgets('closes a popover on a route change', _popoverRouteDismissal);
   testWidgets('keeps the row flat under an open popover', _popoverKeepsRowFlat);
   testWidgets('lays out a popover at its content size', _popoverContentSize);
-  testWidgets('wraps popover content and restores focus', _popoverWrapperAndFocus);
+  testWidgets(
+    'wraps popover content and restores focus',
+    _popoverWrapperAndFocus,
+  );
   testWidgets('keeps a non-dismissible popover open', _popoverBarrierOptOut);
   testWidgets('mirrors popover placement in RTL', _popoverRtlPlacement);
   testWidgets('washes an active action from the dark token', _darkActiveWash);
   testWidgets('section headers report disclosure geometry', _headerGeometry);
-  testWidgets('rejects two disclosure callbacks at once', _headerCallbackAssert);
+  testWidgets(
+    'rejects two disclosure callbacks at once',
+    _headerCallbackAssert,
+  );
   testWidgets('confirmation popover mirrors its arrow in RTL', _confirmPopover);
   testWidgets('colours the confirm button from the tokens', _confirmColours);
   testWidgets(
@@ -76,9 +97,9 @@ Future<void> _menuActionKeepsTrailingVisible(WidgetTester tester) async {
             LinagoraSidebarItemActionEntry(
               id: 'more-spam',
               child: LinagoraSidebarMenuAction(
-              semanticLabel: 'More Spam actions',
-              child: const Icon(Icons.more_horiz),
-              onPressed: (_) => completion.future,
+                semanticLabel: 'More Spam actions',
+                child: const Icon(Icons.more_horiz),
+                onPressed: (_) => completion.future,
               ),
             ),
           ],
@@ -170,9 +191,11 @@ Future<void> _declinedMenuResets(WidgetTester tester) async {
   await tester.pump();
 
   expect(
-    tester.widget<LinagoraSidebarItemAction>(
-      find.byType(LinagoraSidebarItemAction),
-    ).active,
+    tester
+        .widget<LinagoraSidebarItemAction>(
+          find.byType(LinagoraSidebarItemAction),
+        )
+        .active,
     isFalse,
   );
 }
@@ -215,9 +238,9 @@ Future<void> _disposedWhilePending(WidgetTester tester) async {
           LinagoraSidebarItemActionEntry(
             id: 'more-spam',
             child: LinagoraSidebarMenuAction(
-            semanticLabel: 'More Spam actions',
-            child: const Icon(Icons.more_horiz),
-            onPressed: (_) => completion.future,
+              semanticLabel: 'More Spam actions',
+              child: const Icon(Icons.more_horiz),
+              onPressed: (_) => completion.future,
             ),
           ),
         ],
@@ -338,24 +361,24 @@ class _TwoActionsRow {
           LinagoraSidebarItemActionEntry(
             id: 'clean-spam',
             child: LinagoraSidebarPopoverAction(
-            key: cleanActionKey,
-            semanticLabel: 'Clean Spam',
-            child: const Text('Clean'),
-            popoverBuilder: (context, close) => Material(
-              child: TextButton(
-                onPressed: close,
-                child: const Text('Close Clean'),
+              key: cleanActionKey,
+              semanticLabel: 'Clean Spam',
+              child: const Text('Clean'),
+              popoverBuilder: (context, close) => Material(
+                child: TextButton(
+                  onPressed: close,
+                  child: const Text('Close Clean'),
+                ),
               ),
-            ),
             ),
           ),
           LinagoraSidebarItemActionEntry(
             id: 'more-spam',
             child: LinagoraSidebarMenuAction(
-            key: moreActionKey,
-            semanticLabel: 'More Spam actions',
-            child: const Icon(Icons.more_horiz),
-            onPressed: (_) => _moreCompletion.future,
+              key: moreActionKey,
+              semanticLabel: 'More Spam actions',
+              child: const Icon(Icons.more_horiz),
+              onPressed: (_) => _moreCompletion.future,
             ),
           ),
         ],
@@ -487,10 +510,8 @@ InkWell _rowInkWellOf(WidgetTester tester) => tester.widget<InkWell>(
       .first,
 );
 
-LinagoraSidebarItemAction _actionOf(WidgetTester tester) =>
-    tester.widget<LinagoraSidebarItemAction>(
-      find.byType(LinagoraSidebarItemAction),
-    );
+LinagoraSidebarItemAction _actionOf(WidgetTester tester) => tester
+    .widget<LinagoraSidebarItemAction>(find.byType(LinagoraSidebarItemAction));
 
 Future<void> _pointAnchor(WidgetTester tester) async {
   LinagoraSidebarActionDetails? details;
@@ -573,12 +594,12 @@ Future<void> _centresTextAction(WidgetTester tester) async {
           LinagoraSidebarItemActionEntry(
             id: 'clean-spam',
             child: LinagoraSidebarItemAction(
-            key: actionKey,
-            semanticLabel: 'Clean Spam',
-            onTap: _noop,
-            active: true,
-            padding: LinagoraSidebarItemAction.textPadding,
-            child: Text('Clean'),
+              key: actionKey,
+              semanticLabel: 'Clean Spam',
+              onTap: _noop,
+              active: true,
+              padding: LinagoraSidebarItemAction.textPadding,
+              child: Text('Clean'),
             ),
           ),
         ],
@@ -619,11 +640,10 @@ Future<void> _popoverDoesNotTapRow(WidgetTester tester) async {
           LinagoraSidebarItemActionEntry(
             id: 'clean-spam',
             child: LinagoraSidebarPopoverAction(
-            semanticLabel: 'Clean Spam',
-            popoverBuilder: (context, close) => const Material(
-              child: Text('Confirm clear'),
-            ),
-            child: const Text('Clean'),
+              semanticLabel: 'Clean Spam',
+              popoverBuilder: (context, close) =>
+                  const Material(child: Text('Confirm clear')),
+              child: const Text('Clean'),
             ),
           ),
         ],
@@ -652,15 +672,15 @@ Future<List<bool>> _openPopoverRow(WidgetTester tester) async {
           LinagoraSidebarItemActionEntry(
             id: 'clean-spam',
             child: LinagoraSidebarPopoverAction(
-            semanticLabel: 'Clean Spam',
-            onVisibleChange: visibility.add,
-            popoverBuilder: (context, close) => Material(
-              child: TextButton(
-                onPressed: close,
-                child: const Text('Confirm clear'),
+              semanticLabel: 'Clean Spam',
+              onVisibleChange: visibility.add,
+              popoverBuilder: (context, close) => Material(
+                child: TextButton(
+                  onPressed: close,
+                  child: const Text('Confirm clear'),
+                ),
               ),
-            ),
-            child: const Text('Clean'),
+              child: const Text('Clean'),
             ),
           ),
         ],
@@ -701,9 +721,8 @@ Future<void> _popoverModalSemantics(WidgetTester tester) async {
     LinagoraSidebarPopoverAction(
       semanticLabel: 'Clean Spam',
       modalSemanticLabel: 'Clear folder',
-      popoverBuilder: (context, close) => const Material(
-        child: Text('Confirm clear'),
-      ),
+      popoverBuilder: (context, close) =>
+          const Material(child: Text('Confirm clear')),
       child: const Text('Clean'),
     ),
   );
@@ -745,16 +764,20 @@ Future<void> _popoverKeepsRowFlat(WidgetTester tester) async {
   await _openPopoverRow(tester);
 
   final rowMaterial = tester.widget<Material>(
-    find.descendant(
-      of: find.byType(LinagoraSidebarItem),
-      matching: find.byType(Material),
-    ).first,
+    find
+        .descendant(
+          of: find.byType(LinagoraSidebarItem),
+          matching: find.byType(Material),
+        )
+        .first,
   );
   final rowInkWell = tester.widget<InkWell>(
-    find.descendant(
-      of: find.byType(LinagoraSidebarItem),
-      matching: find.byType(InkWell),
-    ).first,
+    find
+        .descendant(
+          of: find.byType(LinagoraSidebarItem),
+          matching: find.byType(InkWell),
+        )
+        .first,
   );
   final actionMaterial = tester.widget<Material>(
     find.descendant(
@@ -827,7 +850,10 @@ Future<void> _popoverWrapperAndFocus(WidgetTester tester) async {
 
   // The escape hatch a web product needs for PointerInterceptor.
   expect(
-    find.descendant(of: find.byKey(wrapperKey), matching: find.text('Confirm clear')),
+    find.descendant(
+      of: find.byKey(wrapperKey),
+      matching: find.text('Confirm clear'),
+    ),
     findsOneWidget,
   );
 
@@ -917,7 +943,10 @@ Future<void> _darkActiveWash(WidgetTester tester) async {
       matching: find.byType(Material),
     ),
   );
-  expect(wash.color, LinagoraSidebarStyle.dark().resolvedActionActiveBackground);
+  expect(
+    wash.color,
+    LinagoraSidebarStyle.dark().resolvedActionActiveBackground,
+  );
 }
 
 Future<void> _headerGeometry(WidgetTester tester) async {
@@ -984,10 +1013,7 @@ Future<void> _confirmColours(WidgetTester tester) async {
   final standard = await pumpConfirm(
     variant: LinagoraSidebarConfirmButtonVariant.primary,
   );
-  expect(
-    standard?.backgroundColor?.resolve(states),
-    style.activeForeground,
-  );
+  expect(standard?.backgroundColor?.resolve(states), style.activeForeground);
 }
 
 Future<void> _headerCallbackAssert(WidgetTester tester) async {

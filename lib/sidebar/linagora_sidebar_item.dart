@@ -203,11 +203,7 @@ class _LinagoraSidebarItemState extends State<LinagoraSidebarItem> {
             hasActiveAction: _actionActivity.isActive,
             actionActivity: _actionActivity,
             suppressRowInkFeedback: widget.hoverTrailing != null,
-            trailing: _trailing(
-              style,
-              isHovered,
-              _actionActivity.isActive,
-            ),
+            trailing: _trailing(style, isHovered, _actionActivity.isActive),
             onHoverChanged: LinagoraSidebarItem.hoverSupported
                 ? _setHovering
                 : null,
@@ -393,9 +389,8 @@ class LinagoraSidebarItemAction extends StatelessWidget {
                       padding:
                           padding ?? EdgeInsets.all(style.actionIconPadding),
                       child: DefaultTextStyle.merge(
-                        style: LinagoraTextTheme.material().labelSmall?.copyWith(
-                          color: style.trailingForeground,
-                        ),
+                        style: LinagoraTextTheme.material().labelSmall
+                            ?.copyWith(color: style.trailingForeground),
                         child: child,
                       ),
                     ),

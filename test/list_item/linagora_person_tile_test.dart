@@ -91,10 +91,7 @@ void main() {
   });
 
   group('LinagoraTileGroup', () {
-    testWidgets(
-      'stacks rows in an outlined card with dividers',
-      _outlinedCard,
-    );
+    testWidgets('stacks rows in an outlined card with dividers', _outlinedCard);
     testWidgets('fills the archive card and skips the outline', _filledCard);
     testWidgets('has no header for a single row', _singleRow);
     testWidgets('renders an empty card', _emptyCard);
@@ -589,10 +586,7 @@ Future<void> _outlinedCard(WidgetTester tester) async {
   );
 
   expect(find.text('Who has access'), findsOneWidget);
-  expect(
-    LinagoraPersonTileStyle.material().headerTextStyle.height,
-    18.4 / 14,
-  );
+  expect(LinagoraPersonTileStyle.material().headerTextStyle.height, 18.4 / 14);
   expect(find.byType(Divider), findsNWidgets(2));
   _expectOutlinedDecoration(tester);
   _expectHeaderAboveCard(tester);

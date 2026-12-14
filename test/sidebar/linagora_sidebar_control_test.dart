@@ -3,7 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
 void main() {
-  test('requires an accessible name for an interactive control', _requiresLabel);
+  test(
+    'requires an accessible name for an interactive control',
+    _requiresLabel,
+  );
   test(
     'does not allow a target smaller than its icon',
     _requiresLargeEnoughTarget,
@@ -13,11 +16,7 @@ void main() {
 
 void _requiresLabel() {
   expect(
-    () => LinagoraSidebarControl(
-      icon: Icons.add,
-      iconSize: 16,
-      onTap: _noop,
-    ),
+    () => LinagoraSidebarControl(icon: Icons.add, iconSize: 16, onTap: _noop),
     throwsAssertionError,
   );
 }

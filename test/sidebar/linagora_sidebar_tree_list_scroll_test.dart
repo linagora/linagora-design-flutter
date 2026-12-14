@@ -6,20 +6,29 @@ import 'linagora_sidebar_tree_list_test_utils.dart';
 
 void main() {
   testWidgets('builds only rows near the viewport', _buildsVisibleRows);
-  testWidgets('forwards scroll ownership to the list', _forwardsScrollOwnership);
-  testWidgets('accepts a GlobalKey without claiming it twice', _acceptsAGlobalKey);
-  testWidgets('keeps row elements when a sibling is inserted above', _keepsRowElementsOnInsert);
-  testWidgets('restores its scroll offset from page storage', _restoresScrollOffset);
+  testWidgets(
+    'forwards scroll ownership to the list',
+    _forwardsScrollOwnership,
+  );
+  testWidgets(
+    'accepts a GlobalKey without claiming it twice',
+    _acceptsAGlobalKey,
+  );
+  testWidgets(
+    'keeps row elements when a sibling is inserted above',
+    _keepsRowElementsOnInsert,
+  );
+  testWidgets(
+    'restores its scroll offset from page storage',
+    _restoresScrollOffset,
+  );
 }
 
 Future<void> _buildsVisibleRows(WidgetTester tester) async {
   var buildCount = 0;
   final entries = List.generate(
     200,
-    (index) => LinagoraSidebarTreeListEntry(
-      id: index,
-      data: 'Folder $index',
-    ),
+    (index) => LinagoraSidebarTreeListEntry(id: index, data: 'Folder $index'),
   );
 
   await pumpSidebarTreeList(
@@ -97,8 +106,7 @@ Future<void> _keepsRowElementsOnInsert(WidgetTester tester) async {
       tester,
       LinagoraSidebarTreeList<String>(
         entries: [
-          for (final id in ids)
-            LinagoraSidebarTreeListEntry(id: id, data: id),
+          for (final id in ids) LinagoraSidebarTreeListEntry(id: id, data: id),
         ],
         itemBuilder: (_, entry) => _LifecycleRow(label: entry.data),
       ),
@@ -167,10 +175,7 @@ Widget _scrollableTreeList(Key key) {
     key: key,
     entries: List.generate(
       100,
-      (index) => LinagoraSidebarTreeListEntry(
-        id: index,
-        data: 'Folder $index',
-      ),
+      (index) => LinagoraSidebarTreeListEntry(id: index, data: 'Folder $index'),
     ),
     itemBuilder: (_, entry) => SizedBox(height: 36, child: Text(entry.data)),
   );

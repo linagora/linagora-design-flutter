@@ -118,8 +118,9 @@ class LinagoraAccountSwitcherStyle {
     chipHoverColor: const Color(0x0A424244),
     surfaceColor: Colors.white,
     accentColor: LinagoraSysColors.material().primary,
-    dividerColor:
-        LinagoraSysColors.material().surfaceTint.withValues(alpha: 0.16),
+    dividerColor: LinagoraSysColors.material().surfaceTint.withValues(
+      alpha: 0.16,
+    ),
     tileStyle: LinagoraPersonTileStyle.material(),
   ));
 
@@ -148,7 +149,8 @@ class LinagoraAccountSwitcherStyle {
       Color accentColor,
       Color dividerColor,
       LinagoraPersonTileStyle tileStyle,
-    }) colors,
+    })
+    colors,
   ) {
     final text = LinagoraTextTheme.material();
     final type = LinagoraTypography.material();

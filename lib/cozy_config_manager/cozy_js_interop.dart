@@ -19,10 +19,7 @@ external JSPromise<JSString?> requestNotificationPermissionJs();
 external void sendNotificationJs(CozyNotificationData data);
 
 extension type CozyNotificationData(JSObject _) implements JSObject {
-  external factory CozyNotificationData.create({
-    JSString title,
-    JSString body,
-  });
+  external factory CozyNotificationData.create({JSString title, JSString body});
 
   external JSString get title;
   external JSString get body;

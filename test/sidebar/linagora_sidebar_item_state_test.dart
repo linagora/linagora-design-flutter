@@ -60,7 +60,10 @@ Future<void> _hoverFollowsMouse(WidgetTester tester) async {
 
   await hoverSidebarItem(tester, find.text('Starred'));
 
-  expect(sidebarBackground(tester), LinagoraSidebarStyle.light().hoverBackground);
+  expect(
+    sidebarBackground(tester),
+    LinagoraSidebarStyle.light().hoverBackground,
+  );
 }
 
 Future<void> _activeBeatsHover(WidgetTester tester) async {
@@ -114,7 +117,10 @@ Future<void> _hoverForced(WidgetTester tester) async {
     ),
   );
 
-  expect(sidebarBackground(tester), LinagoraSidebarStyle.light().hoverBackground);
+  expect(
+    sidebarBackground(tester),
+    LinagoraSidebarStyle.light().hoverBackground,
+  );
 }
 
 Future<void> _disabledDimsUniformly(WidgetTester tester) async {

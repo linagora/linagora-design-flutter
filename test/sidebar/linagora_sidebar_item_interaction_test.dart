@@ -203,12 +203,17 @@ Future<void> _textActionStyle(WidgetTester tester) async {
   );
 
   final action = find.byType(LinagoraSidebarItemAction);
-  final textStyle = (tester
-          .widget<RichText>(
-            find.descendant(of: action, matching: find.byType(RichText)),
-          )
-          .text as TextSpan)
-      .style!;
+  final textStyle =
+      (tester
+                  .widget<RichText>(
+                    find.descendant(
+                      of: action,
+                      matching: find.byType(RichText),
+                    ),
+                  )
+                  .text
+              as TextSpan)
+          .style!;
 
   expect(textStyle.fontSize, 11);
   expect(textStyle.height, 16 / 11);

@@ -283,10 +283,12 @@ Future<void> _darkRing(WidgetTester tester) async {
   );
 
   final ring = tester.widget<Container>(
-    find.ancestor(
-      of: find.byKey(const ValueKey('me')),
-      matching: find.byType(Container),
-    ).first,
+    find
+        .ancestor(
+          of: find.byKey(const ValueKey('me')),
+          matching: find.byType(Container),
+        )
+        .first,
   );
   expect(
     (ring.decoration! as BoxDecoration).border,

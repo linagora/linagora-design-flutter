@@ -203,10 +203,7 @@ Future<void> _keepsCopyActionAccessible(WidgetTester tester) async {
       ),
     );
 
-    expect(
-      find.bySemanticsLabel('Copy conference URL'),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('Copy conference URL'), findsOneWidget);
     expect(
       tester.getSemantics(find.bySemanticsLabel('Copy conference URL')),
       matchesSemantics(
@@ -386,7 +383,8 @@ Future<void> _invokesCallbacks(WidgetTester tester) async {
 }
 
 Future<void> _fitsALongLabelOnAPhone(WidgetTester tester) async {
-  const longLabel = 'Join the video conference that has a very long label '
+  const longLabel =
+      'Join the video conference that has a very long label '
       'because it has been localised into a wordier language';
 
   await tester.pumpWidget(
@@ -417,9 +415,8 @@ Future<void> _fitsALongLabelWithLargeText(WidgetTester tester) async {
   await tester.pumpWidget(
     MaterialApp(
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: const TextScaler.linear(2),
-        ),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: const TextScaler.linear(2)),
         child: child!,
       ),
       home: const Scaffold(

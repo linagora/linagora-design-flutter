@@ -16,8 +16,8 @@ class LinagoraAlertPointer extends StatelessWidget {
     required this.color,
     this.width = 24,
     this.height = 12,
-  })  : assert(width > 0, 'Pointer width must be positive'),
-        assert(height > 0, 'Pointer height must be positive');
+  }) : assert(width > 0, 'Pointer width must be positive'),
+       assert(height > 0, 'Pointer height must be positive');
 
   @override
   Widget build(BuildContext context) {

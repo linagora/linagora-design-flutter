@@ -50,11 +50,11 @@ class LinagoraTypography extends ThemeExtension<LinagoraTypography> {
   final Map<LinagoraTypographyVariant, TextStyle> styles;
 
   LinagoraTypography(Map<LinagoraTypographyVariant, TextStyle> styles)
-      : assert(
-          styles.length == LinagoraTypographyVariant.values.length,
-          'The scale must carry a style for every variant',
-        ),
-        styles = Map.unmodifiable(styles);
+    : assert(
+        styles.length == LinagoraTypographyVariant.values.length,
+        'The scale must carry a style for every variant',
+      ),
+      styles = Map.unmodifiable(styles);
 
   static final LinagoraTypography _material = _build();
 
@@ -66,22 +66,31 @@ class LinagoraTypography extends ThemeExtension<LinagoraTypography> {
     final text = LinagoraTextTheme.material();
     final tokens = LinagoraTextThemeExtension.material();
     return LinagoraTypography({
-      LinagoraTypographyVariant.h3:
-          text.headlineSmall!.copyWith(height: 28 / 24),
-      LinagoraTypographyVariant.h4: text.titleLarge!.copyWith(height: 25.7 / 22),
-      LinagoraTypographyVariant.h5:
-          tokens.titleSemibold.copyWith(height: 21 / 16),
-      LinagoraTypographyVariant.h6:
-          text.titleSmall!.copyWith(height: 18.4 / 14),
-      LinagoraTypographyVariant.body1:
-          tokens.bodyMedium1.copyWith(height: 21 / 16),
-      LinagoraTypographyVariant.body2:
-          text.bodyMedium!.copyWith(height: 18.4 / 14),
-      LinagoraTypographyVariant.body3:
-          tokens.bodyMedium3.copyWith(height: 18.4 / 14),
+      LinagoraTypographyVariant.h3: text.headlineSmall!.copyWith(
+        height: 28 / 24,
+      ),
+      LinagoraTypographyVariant.h4: text.titleLarge!.copyWith(
+        height: 25.7 / 22,
+      ),
+      LinagoraTypographyVariant.h5: tokens.titleSemibold.copyWith(
+        height: 21 / 16,
+      ),
+      LinagoraTypographyVariant.h6: text.titleSmall!.copyWith(
+        height: 18.4 / 14,
+      ),
+      LinagoraTypographyVariant.body1: tokens.bodyMedium1.copyWith(
+        height: 21 / 16,
+      ),
+      LinagoraTypographyVariant.body2: text.bodyMedium!.copyWith(
+        height: 18.4 / 14,
+      ),
+      LinagoraTypographyVariant.body3: tokens.bodyMedium3.copyWith(
+        height: 18.4 / 14,
+      ),
       LinagoraTypographyVariant.buttonMedium: text.labelLarge!,
-      LinagoraTypographyVariant.caption:
-          text.labelMedium!.copyWith(height: 15.8 / 12),
+      LinagoraTypographyVariant.caption: text.labelMedium!.copyWith(
+        height: 15.8 / 12,
+      ),
     });
   }
 
@@ -109,8 +118,7 @@ class LinagoraTypography extends ThemeExtension<LinagoraTypography> {
 
   TextStyle get body3 => resolve(LinagoraTypographyVariant.body3);
 
-  TextStyle get buttonMedium =>
-      resolve(LinagoraTypographyVariant.buttonMedium);
+  TextStyle get buttonMedium => resolve(LinagoraTypographyVariant.buttonMedium);
 
   TextStyle get caption => resolve(LinagoraTypographyVariant.caption);
 

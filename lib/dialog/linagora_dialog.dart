@@ -33,10 +33,12 @@ class LinagoraDialogAction {
 class LinagoraDialog extends StatelessWidget {
   static const Key backButtonKey = ValueKey('linagora_dialog_back');
   static const Key closeButtonKey = ValueKey('linagora_dialog_close');
-  static const Key primaryActionKey =
-      ValueKey('linagora_dialog_primary_action');
-  static const Key secondaryActionKey =
-      ValueKey('linagora_dialog_secondary_action');
+  static const Key primaryActionKey = ValueKey(
+    'linagora_dialog_primary_action',
+  );
+  static const Key secondaryActionKey = ValueKey(
+    'linagora_dialog_secondary_action',
+  );
 
   final String title;
   final String? message;
@@ -82,8 +84,10 @@ class LinagoraDialog extends StatelessWidget {
     this.onClose,
     this.closeTooltip,
     this.fixedActions = false,
-    this.insetPadding =
-        const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 24),
+    this.insetPadding = const EdgeInsetsDirectional.symmetric(
+      horizontal: 16,
+      vertical: 24,
+    ),
     this.style,
   });
 
@@ -207,9 +211,7 @@ class LinagoraDialog extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           if (secondaryAction != null)
-            Flexible(
-              child: _buildSecondaryAction(tokens, secondaryAction),
-            ),
+            Flexible(child: _buildSecondaryAction(tokens, secondaryAction)),
           if (secondaryAction != null && primaryAction != null)
             SizedBox(width: tokens.actionGap),
           if (primaryAction != null)
@@ -240,36 +242,36 @@ class LinagoraDialog extends StatelessWidget {
       disabledForegroundColor: LinagoraButton.disabledContentColor,
       // The destructive colour has no hover shade in the design, so it keeps
       // the state layer instead.
-      hoverBackgroundColor:
-          action.destructive ? null : tokens.primaryActionHoverColor,
+      hoverBackgroundColor: action.destructive
+          ? null
+          : tokens.primaryActionHoverColor,
     );
   }
 
   Widget _buildSecondaryAction(
     LinagoraDialogStyle tokens,
     LinagoraDialogAction action,
-  ) =>
-      LinagoraButton(
-        buttonKey: secondaryActionKey,
-        label: action.label,
-        onPressed: action.onPressed,
-        variant: LinagoraButtonVariant.outlined,
-        height: tokens.actionHeight,
-        padding: tokens.actionPadding,
-        textStyle: tokens.actionTextStyle,
-        foregroundColor: tokens.primaryActionColor,
-        disabledForegroundColor: LinagoraButton.disabledContentColor,
-        hoverOverlayColor: LinagoraButton.primaryHoverOverlayColor,
-        style: ButtonStyle(
-          side: WidgetStateProperty.resolveWith(
-            (states) => BorderSide(
-              color: states.contains(WidgetState.disabled)
-                  ? LinagoraButton.disabledContentColor
-                  : tokens.primaryActionColor,
-            ),
-          ),
+  ) => LinagoraButton(
+    buttonKey: secondaryActionKey,
+    label: action.label,
+    onPressed: action.onPressed,
+    variant: LinagoraButtonVariant.outlined,
+    height: tokens.actionHeight,
+    padding: tokens.actionPadding,
+    textStyle: tokens.actionTextStyle,
+    foregroundColor: tokens.primaryActionColor,
+    disabledForegroundColor: LinagoraButton.disabledContentColor,
+    hoverOverlayColor: LinagoraButton.primaryHoverOverlayColor,
+    style: ButtonStyle(
+      side: WidgetStateProperty.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.disabled)
+              ? LinagoraButton.disabledContentColor
+              : tokens.primaryActionColor,
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _LinagoraDialogIconButton extends StatelessWidget {
@@ -289,15 +291,15 @@ class _LinagoraDialogIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-        dimension: tokens.iconButtonSize,
-        child: IconButton(
-          key: buttonKey,
-          tooltip: tooltip,
-          onPressed: onPressed,
-          padding: EdgeInsets.zero,
-          iconSize: tokens.iconSize,
-          color: tokens.iconColor,
-          icon: Icon(icon),
-        ),
-      );
+    dimension: tokens.iconButtonSize,
+    child: IconButton(
+      key: buttonKey,
+      tooltip: tooltip,
+      onPressed: onPressed,
+      padding: EdgeInsets.zero,
+      iconSize: tokens.iconSize,
+      color: tokens.iconColor,
+      icon: Icon(icon),
+    ),
+  );
 }

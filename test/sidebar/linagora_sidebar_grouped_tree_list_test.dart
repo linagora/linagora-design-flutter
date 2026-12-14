@@ -51,10 +51,8 @@ Future<void> _buildsGroupedTree(WidgetTester tester) async {
               idOf: (node) => node.id,
               isExpanded: (node) => node.id == 'project',
             ),
-            itemBuilder: (context, entry) => SizedBox(
-              height: 36,
-              child: Text(entry.data.id),
-            ),
+            itemBuilder: (context, entry) =>
+                SizedBox(height: 36, child: Text(entry.data.id)),
           ),
         ],
       ),
@@ -98,10 +96,8 @@ Future<void> _initialDepthZeroGroup(WidgetTester tester) async {
               idOf: (node) => node.id,
               isExpanded: (node) => false,
             ),
-            itemBuilder: (context, entry) => SizedBox(
-              height: 36,
-              child: Text(entry.data.id),
-            ),
+            itemBuilder: (context, entry) =>
+                SizedBox(height: 36, child: Text(entry.data.id)),
           ),
         ],
       ),
@@ -158,10 +154,7 @@ Future<void> _keepsUnboundedGroupedIndent(WidgetTester tester) async {
   await tester.scrollUntilVisible(find.text('20'), 72);
   final deepLeft = tester.getRect(find.text('20')).left;
 
-  expect(
-    deepLeft - rootLeft,
-    20 * LinagoraSidebarSubItem.defaultIndent,
-  );
+  expect(deepLeft - rootLeft, 20 * LinagoraSidebarSubItem.defaultIndent);
   expect(tester.takeException(), isNull);
 }
 

@@ -4,7 +4,11 @@ import 'package:linagora_design_flutter/extensions/string_extension.dart';
 import 'package:linagora_design_flutter/avatar/round_avatar_style.dart';
 
 typedef WidgetBuilder = Widget Function(BuildContext context);
-typedef WidgetLoadingBuilder = Widget Function(BuildContext, Widget, ImageChunkEvent);
+typedef WidgetLoadingBuilder = Widget Function(
+  BuildContext,
+  Widget,
+  ImageChunkEvent,
+);
 
 class RoundAvatar extends StatelessWidget {
   /// An optional [ImageProvider] that provides the image to display in the avatar.
@@ -13,12 +17,12 @@ class RoundAvatar extends StatelessWidget {
   /// A function that is called while the image is loading and can be used to customize
   /// the widget that is displayed while the image is loading.
   final WidgetLoadingBuilder? imageLoadingBuilder;
-  
+
   /// A function that is called if there is an error loading the image and can be used to
   /// customize the widget that is displayed when an error occurs.
   /// If [errorBuilder] is null, [text] will be displayed
   final WidgetBuilder? errorBuilder;
- 
+
   /// The [text] to display in the avatar if no image is provided.
   /// If the [text] is longer than [maxChar] characters, it will be truncated to [maxChar] characters.
   final String text;
@@ -65,7 +69,7 @@ class RoundAvatar extends StatelessWidget {
     this.textStyle = RoundAvatarStyle.defaultTextStype,
     this.boxShadows,
     this.linearGradientColors,
-    this.stops
+    this.stops,
   });
 
   @override
@@ -84,10 +88,12 @@ class RoundAvatar extends StatelessWidget {
 
     Widget textWidget = Center(
       child: AutoSizeText(
-        text, 
+        text,
         minFontSize: minFontSize,
         style: textStyle,
-        maxLines: 1));
+        maxLines: 1,
+      ),
+    );
 
     Widget child = Container(
       decoration: BoxDecoration(
@@ -103,7 +109,7 @@ class RoundAvatar extends StatelessWidget {
       ),
       width: size,
       height: size,
-      child: textWidget
+      child: textWidget,
     );
 
     textWidget = child;
@@ -130,17 +136,12 @@ class RoundAvatar extends StatelessWidget {
             if (imageLoadingBuilder != null) {
               return imageLoadingBuilder!(context, widget, loadingProcess);
             }
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const Center(child: CircularProgressIndicator.adaptive());
           },
         ),
       );
     }
 
-    return CircleAvatar(
-      radius: size / 2,
-      child: child,
-    );
+    return CircleAvatar(radius: size / 2, child: child);
   }
 }

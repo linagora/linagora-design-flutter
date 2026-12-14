@@ -91,8 +91,9 @@ Future<_Pixels> _renderBadge(WidgetTester tester, String label) async {
 
   final boundary =
       key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  final image =
-      (await tester.runAsync(() => boundary.toImage(pixelRatio: _pixelRatio)))!;
+  final image = (await tester.runAsync(
+    () => boundary.toImage(pixelRatio: _pixelRatio),
+  ))!;
   final data = (await tester.runAsync(
     () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
   ))!;
@@ -109,9 +110,10 @@ Future<void> _loadTwakeInter() async {
   final loader = FontLoader('packages/linagora_design_flutter/TwakeInter');
   loader.addFont(
     Future.value(
-      File(
-        'assets/fonts/TwakeInter-Medium.ttf',
-      ).readAsBytesSync().buffer.asByteData(),
+      File('assets/fonts/TwakeInter-Medium.ttf')
+          .readAsBytesSync()
+          .buffer
+          .asByteData(),
     ),
   );
   await loader.load();

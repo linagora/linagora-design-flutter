@@ -15,10 +15,8 @@ class LinagoraHoverStyle {
   }
 
   LinagoraHoverStyle._material()
-      : selectedColor = LinagoraSysColors.material().secondaryContainer,
-        hoverColor = LinagoraSysColors.material().surface,
-        borderRadius = const BorderRadius.all(
-          Radius.circular(4),
-        ),
-        hoverBorderRadius = BorderRadius.circular(4);
+    : selectedColor = LinagoraSysColors.material().secondaryContainer,
+      hoverColor = LinagoraSysColors.material().surface,
+      borderRadius = const BorderRadius.all(Radius.circular(4)),
+      hoverBorderRadius = BorderRadius.circular(4);
 }

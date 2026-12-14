@@ -36,7 +36,8 @@ class PermissionNotAuthorizedWidget extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 16.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100.0),
-            color: backgroundColor ??
+            color:
+                backgroundColor ??
                 LinagoraSysColors.material().outline.withOpacity(0.4),
           ),
         ),
@@ -45,34 +46,32 @@ class PermissionNotAuthorizedWidget extends StatelessWidget {
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
             ),
-            childrenDelegate: SliverChildBuilderDelegate(
-              (context, index) {
-                if (index == 0) {
-                  return cameraWidget ??
-                      UseCameraWidget(
-                        backgroundImage: backgroundImageCamera,
-                        onPressed: onCameraPressed,
-                      );
-                }
-                return GestureDetector(
-                  onTap: () => onGoToSettings == null
-                      ? onGoToSettingsTapped(context)
-                      : onGoToSettings!(context),
-                  child: goToSettingsWidget ??
-                      SizedBox(
-                        height: 40,
-                        width: 40,
-                        child: Icon(
-                          Icons.photo,
-                          color: Theme.of(context).colorScheme.surfaceVariant,
-                        ),
+            childrenDelegate: SliverChildBuilderDelegate((context, index) {
+              if (index == 0) {
+                return cameraWidget ??
+                    UseCameraWidget(
+                      backgroundImage: backgroundImageCamera,
+                      onPressed: onCameraPressed,
+                    );
+              }
+              return GestureDetector(
+                onTap: () => onGoToSettings == null
+                    ? onGoToSettingsTapped(context)
+                    : onGoToSettings!(context),
+                child:
+                    goToSettingsWidget ??
+                    SizedBox(
+                      height: 40,
+                      width: 40,
+                      child: Icon(
+                        Icons.photo,
+                        color: Theme.of(context).colorScheme.surfaceVariant,
                       ),
-                );
-              },
-              childCount: 2,
-            ),
+                    ),
+              );
+            }, childCount: 2),
           ),
-        )
+        ),
       ],
     );
   }

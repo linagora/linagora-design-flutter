@@ -39,7 +39,8 @@ Future<void> _revealOutsideSharedViewport(WidgetTester tester) async {
                       controller: controller,
                       children: List.generate(
                         10,
-                        (index) => SizedBox(height: 30, child: Text('Row $index')),
+                        (index) =>
+                            SizedBox(height: 30, child: Text('Row $index')),
                       ),
                     ),
                   ),

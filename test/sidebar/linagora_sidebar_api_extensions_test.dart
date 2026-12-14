@@ -388,10 +388,10 @@ Future<void> _actionAnchor(WidgetTester tester) async {
     const Size.square(LinagoraSidebarItemAction.minimumDimension),
   );
   // Inside the overlay, so a menu positioned from it stays on screen.
-  expect(
-    [details.anchor.left, details.anchor.top],
-    everyElement(greaterThanOrEqualTo(0)),
-  );
+  expect([
+    details.anchor.left,
+    details.anchor.top,
+  ], everyElement(greaterThanOrEqualTo(0)));
 }
 
 Future<void> _storageStatus(WidgetTester tester) async {
@@ -468,11 +468,10 @@ Future<void> _storageTrailing(WidgetTester tester) async {
   expect(outerTap.count, 0);
 
   final details = trailing.details;
-  expect((details?.label, details?.isLoading, details?.statusState), (
-    'Storage',
-    true,
-    LinagoraSidebarStorageStatusState.warning,
-  ));
+  expect(
+    (details?.label, details?.isLoading, details?.statusState),
+    ('Storage', true, LinagoraSidebarStorageStatusState.warning),
+  );
 }
 
 class _TapRecorder {

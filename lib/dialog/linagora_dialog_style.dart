@@ -86,16 +86,15 @@ class LinagoraDialogStyle {
     FontWeight weight,
     double letterSpacing,
     Color color,
-  ) =>
-      TextStyle(
-        fontFamily: _fontFamily,
-        package: _package,
-        fontSize: size,
-        height: lineHeight / size,
-        fontWeight: weight,
-        letterSpacing: letterSpacing,
-        color: color,
-      );
+  ) => TextStyle(
+    fontFamily: _fontFamily,
+    package: _package,
+    fontSize: size,
+    height: lineHeight / size,
+    fontWeight: weight,
+    letterSpacing: letterSpacing,
+    color: color,
+  );
 
   static final LinagoraDialogStyle _material = LinagoraDialogStyle(
     surfaceColor: Colors.white,
@@ -107,11 +106,7 @@ class LinagoraDialogStyle {
         blurRadius: 8,
         spreadRadius: 3,
       ),
-      BoxShadow(
-        color: Color(0x4D000000),
-        offset: Offset(0, 1),
-        blurRadius: 3,
-      ),
+      BoxShadow(color: Color(0x4D000000), offset: Offset(0, 1), blurRadius: 3),
     ],
     maxWidth: 544,
     headerPadding: const EdgeInsetsDirectional.symmetric(
@@ -172,33 +167,32 @@ class LinagoraDialogStyle {
     Color? primaryActionHoverColor,
     Color? destructiveActionColor,
     Color? onActionColor,
-  }) =>
-      LinagoraDialogStyle(
-        surfaceColor: surfaceColor ?? this.surfaceColor,
-        surfaceRadius: surfaceRadius ?? this.surfaceRadius,
-        surfaceShadow: surfaceShadow ?? this.surfaceShadow,
-        maxWidth: maxWidth ?? this.maxWidth,
-        headerPadding: headerPadding ?? this.headerPadding,
-        headerGap: headerGap ?? this.headerGap,
-        contentPadding: contentPadding ?? this.contentPadding,
-        contentGap: contentGap ?? this.contentGap,
-        footerPadding: footerPadding ?? this.footerPadding,
-        fixedFooterPadding: fixedFooterPadding ?? this.fixedFooterPadding,
-        actionGap: actionGap ?? this.actionGap,
-        dividerColor: dividerColor ?? this.dividerColor,
-        titleTextStyle: titleTextStyle ?? this.titleTextStyle,
-        messageTextStyle: messageTextStyle ?? this.messageTextStyle,
-        actionTextStyle: actionTextStyle ?? this.actionTextStyle,
-        iconButtonSize: iconButtonSize ?? this.iconButtonSize,
-        iconSize: iconSize ?? this.iconSize,
-        iconColor: iconColor ?? this.iconColor,
-        actionHeight: actionHeight ?? this.actionHeight,
-        actionPadding: actionPadding ?? this.actionPadding,
-        primaryActionColor: primaryActionColor ?? this.primaryActionColor,
-        primaryActionHoverColor:
-            primaryActionHoverColor ?? this.primaryActionHoverColor,
-        destructiveActionColor:
-            destructiveActionColor ?? this.destructiveActionColor,
-        onActionColor: onActionColor ?? this.onActionColor,
-      );
+  }) => LinagoraDialogStyle(
+    surfaceColor: surfaceColor ?? this.surfaceColor,
+    surfaceRadius: surfaceRadius ?? this.surfaceRadius,
+    surfaceShadow: surfaceShadow ?? this.surfaceShadow,
+    maxWidth: maxWidth ?? this.maxWidth,
+    headerPadding: headerPadding ?? this.headerPadding,
+    headerGap: headerGap ?? this.headerGap,
+    contentPadding: contentPadding ?? this.contentPadding,
+    contentGap: contentGap ?? this.contentGap,
+    footerPadding: footerPadding ?? this.footerPadding,
+    fixedFooterPadding: fixedFooterPadding ?? this.fixedFooterPadding,
+    actionGap: actionGap ?? this.actionGap,
+    dividerColor: dividerColor ?? this.dividerColor,
+    titleTextStyle: titleTextStyle ?? this.titleTextStyle,
+    messageTextStyle: messageTextStyle ?? this.messageTextStyle,
+    actionTextStyle: actionTextStyle ?? this.actionTextStyle,
+    iconButtonSize: iconButtonSize ?? this.iconButtonSize,
+    iconSize: iconSize ?? this.iconSize,
+    iconColor: iconColor ?? this.iconColor,
+    actionHeight: actionHeight ?? this.actionHeight,
+    actionPadding: actionPadding ?? this.actionPadding,
+    primaryActionColor: primaryActionColor ?? this.primaryActionColor,
+    primaryActionHoverColor:
+        primaryActionHoverColor ?? this.primaryActionHoverColor,
+    destructiveActionColor:
+        destructiveActionColor ?? this.destructiveActionColor,
+    onActionColor: onActionColor ?? this.onActionColor,
+  );
 }

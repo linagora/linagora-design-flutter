@@ -22,6 +22,7 @@ class LinagoraSidebarAutoScrollOverlay extends StatefulWidget {
   });
 
   final bool isDragging;
+
   /// Defaults to the controller supplied by [LinagoraSidebarMenu].
   final ScrollController? controller;
 
@@ -227,10 +228,7 @@ class _LinagoraSidebarAutoScrollOverlayState
 }
 
 class _AutoScrollEdge extends StatelessWidget {
-  const _AutoScrollEdge({
-    required this.onHover,
-    required this.onExit,
-  });
+  const _AutoScrollEdge({required this.onHover, required this.onExit});
 
   final VoidCallback onHover;
   final VoidCallback onExit;
