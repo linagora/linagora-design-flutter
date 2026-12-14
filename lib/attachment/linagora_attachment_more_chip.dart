@@ -19,15 +19,17 @@ class LinagoraAttachmentMoreChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
     final m = AttachmentChipMetrics.of(context);
+    final base = this.style ?? LinagoraAttachmentChipStyle.of(context);
+    // Standard density matches the 14 label of the chips beside it.
+    final style = this.style ?? (m.isCompact ? base : base.touch());
     final content = ConstrainedBox(
       constraints: BoxConstraints(
         minWidth: 71,
         minHeight: MediaQuery.textScalerOf(context).scale(m.pillHeight),
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 8),
+        padding: EdgeInsetsDirectional.fromSTEB(m.startInset, 8, m.endInset, 8),
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           widthFactor: 1,

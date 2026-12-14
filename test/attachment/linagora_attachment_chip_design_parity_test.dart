@@ -743,6 +743,21 @@ void main() {
       }
     });
 
+    testWidgets('more chip uses the touch label and 8 start inset', (
+      tester,
+    ) async {
+      await pumpTouch(tester, LinagoraAttachmentMoreChip(label: '+5 more', onTap: () {}));
+      final text = find.text('+5 more');
+      final pill = tester.getRect(
+        find.descendant(
+          of: find.byType(LinagoraAttachmentMoreChip),
+          matching: find.byType(Material),
+        ).first,
+      );
+      expect(tester.widget<Text>(text).style!.fontSize, 14);
+      expect(tester.getRect(text).left - pill.left, 8);
+    });
+
     testWidgets('more chip and attachment chip share one row height', (
       tester,
     ) async {
