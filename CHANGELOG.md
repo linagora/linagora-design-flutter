@@ -8,6 +8,8 @@
 
 ### Changed
 
+* `LinagoraAttachmentChip` matches the Figma chip pixel for pixel: with actions the filename slot is a fixed 79, so every chip is 159 wide with the actions pinned to the end. The Drive and download icons are Figma's current assets (the cloud keeps its inner-only stroke), at full 16 dp frames.
+* `LinagoraAttachmentChip` follows `ThemeData.visualDensity`: compact keeps the Figma metrics, standard (phones) uses 20 dp icons, a 36 high pill, a 14 label and a 260 wide chip. Hover, tap and long-press regions stay inside the pill: the filename and the two actions tile its row, with no 48 dp overhang.
 * `LinagoraSettingItem.selectable(control: checkbox)` draws the Figma "Checkboxes" mark: filled primary when checked, instead of a grey outlined icon in both states.
 * `LinagoraSettingItem.minHeight` is 88 (was 92), the Figma `Style=Title+Desc` height. Rows with a one-line subtitle get 4 dp shorter.
 
