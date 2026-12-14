@@ -7,14 +7,12 @@ import 'package:flutter/material.dart';
 /// Products can use [LinagoraSidebarActionDetails.anchor] with `showMenu`, or
 /// use [LinagoraSidebarActionDetails.globalBounds] to place another UI of
 /// their choosing. The design system does not choose that UI.
-typedef OnLinagoraSidebarActionPressed = FutureOr<void> Function(
-  LinagoraSidebarActionDetails details,
-);
+typedef OnLinagoraSidebarActionPressed =
+    FutureOr<void> Function(LinagoraSidebarActionDetails details);
 
 /// Reports a sidebar expand-toggle press with the toggle's geometry.
-typedef OnLinagoraSidebarExpandTogglePressed = FutureOr<void> Function(
-  LinagoraSidebarActionDetails details,
-);
+typedef OnLinagoraSidebarExpandTogglePressed =
+    FutureOr<void> Function(LinagoraSidebarActionDetails details);
 
 /// Geometry supplied when a sidebar action is pressed.
 class LinagoraSidebarActionDetails {

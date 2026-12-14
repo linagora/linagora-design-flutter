@@ -73,63 +73,67 @@ class OptionsDialog<T> extends StatelessWidget {
     final items = SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children: availableOptions.map((option) {
-          return Column(
-            children: [
-              if (option != availableOptions.first)
-                Container(
-                  height: 8,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      top: BorderSide(
-                        width: 1,
-                        color: LinagoraKeyColors.material().primary.withValues(
-                          alpha: 0.16,
+        children: availableOptions.map(
+          (option) {
+            return Column(
+              children: [
+                if (option != availableOptions.first)
+                  Container(
+                    height: 8,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(
+                          width: 1,
+                          color: LinagoraKeyColors.material()
+                              .primary
+                              .withValues(alpha: 0.16),
                         ),
                       ),
                     ),
                   ),
-                ),
-              Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  onTap: () => onSelected(option),
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.all(8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.symmetric(
-                              vertical: 2,
-                            ),
-                            child: Text(
-                              option.name,
-                              style: textTheme.bodyMedium?.copyWith(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                height: 20 / 14,
-                                letterSpacing: 0.25,
-                                color: LinagoraRefColors.material().neutral[10],
+                Material(
+                  type: MaterialType.transparency,
+                  child: InkWell(
+                    onTap: () => onSelected(option),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.all(8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsetsDirectional.symmetric(
+                                vertical: 2,
+                              ),
+                              child: Text(
+                                option.name,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  height: 20 / 14,
+                                  letterSpacing: 0.25,
+                                  color:
+                                      LinagoraRefColors.material().neutral[10],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        if (option.trailingIcon != null)
-                          Container(
-                            width: 24,
-                            height: 24,
-                            margin: const EdgeInsetsDirectional.only(start: 8),
-                            child: option.trailingIcon,
-                          ),
-                      ],
+                          if (option.trailingIcon != null)
+                            Container(
+                              width: 24,
+                              height: 24,
+                              margin:
+                                  const EdgeInsetsDirectional.only(start: 8),
+                              child: option.trailingIcon,
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          );
-        }).toList(),
+              ],
+            );
+          },
+        ).toList(),
       ),
     );
 
@@ -148,7 +152,10 @@ class OptionsDialog<T> extends StatelessWidget {
 
       descriptionWidget = Padding(
         padding: const EdgeInsetsDirectional.all(8),
-        child: Text(description!, style: descriptionTextStyle),
+        child: Text(
+          description!,
+          style: descriptionTextStyle,
+        ),
       );
     }
 

@@ -1,1 +1,4 @@
-enum LinagoraTextFieldVariant { filled, outline }
+enum LinagoraTextFieldVariant {
+  filled,
+  outline,
+}

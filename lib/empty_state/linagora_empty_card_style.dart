@@ -108,8 +108,7 @@ class LinagoraEmptyCardStyle {
       Color actionForegroundColor,
       Color actionDisabledBackgroundColor,
       Color actionDisabledForegroundColor,
-    })
-    colors,
+    }) colors,
   ) {
     final text = LinagoraTextTheme.material();
     return LinagoraEmptyCardStyle(
@@ -179,10 +178,10 @@ class LinagoraEmptyCardStyle {
           actionBackgroundColor ?? this.actionBackgroundColor,
       actionForegroundColor:
           actionForegroundColor ?? this.actionForegroundColor,
-      actionDisabledBackgroundColor:
-          actionDisabledBackgroundColor ?? this.actionDisabledBackgroundColor,
-      actionDisabledForegroundColor:
-          actionDisabledForegroundColor ?? this.actionDisabledForegroundColor,
+      actionDisabledBackgroundColor: actionDisabledBackgroundColor ??
+          this.actionDisabledBackgroundColor,
+      actionDisabledForegroundColor: actionDisabledForegroundColor ??
+          this.actionDisabledForegroundColor,
     );
   }
 }

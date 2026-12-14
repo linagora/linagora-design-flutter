@@ -13,10 +13,7 @@ void main() {
     'does not overflow with a long label, chevron, and trailing slot',
     _longLabelWithChevronAndTrailing,
   );
-  testWidgets(
-    'grows past the minimum height at a large text scale',
-    _textScale,
-  );
+  testWidgets('grows past the minimum height at a large text scale', _textScale);
   testWidgets(
     'grows for multi-line caller supporting content',
     _supportingContentGrows,
@@ -42,10 +39,7 @@ void main() {
   );
   testWidgets('uses a scoped sidebar theme', _scopedTheme);
   test('mutes the trailing token below the label token', _trailingTokenIsMuted);
-  test(
-    'copies a sidebar style without changing untouched tokens',
-    _styleCopyWith,
-  );
+  test('copies a sidebar style without changing untouched tokens', _styleCopyWith);
   test('returns an equal style from an empty copy', _styleCopyWithNothing);
   test('copies each sidebar token group', _styleCopyWithGroups);
   test('compares custom styles by value', _styleEquality);
@@ -63,19 +57,13 @@ Future<void> _scopedTheme(WidgetTester tester) async {
       home: LinagoraSidebarTheme(
         data: style,
         child: const Scaffold(
-          body: SizedBox(
-            width: 204,
-            child: LinagoraSidebarItem(label: 'Inbox'),
-          ),
+          body: SizedBox(width: 204, child: LinagoraSidebarItem(label: 'Inbox')),
         ),
       ),
     ),
   );
 
-  expect(
-    tester.widget<Text>(find.text('Inbox')).style?.color,
-    style.foreground,
-  );
+  expect(tester.widget<Text>(find.text('Inbox')).style?.color, style.foreground);
   expect(tester.getSize(sidebarRowFinder).height, greaterThanOrEqualTo(48));
 }
 
@@ -172,46 +160,51 @@ void _expectTokensFromOverride(Map<String, (Object?, Object?)> tokens) {
   });
 }
 
-void _expectItemOverride(
-  LinagoraSidebarStyle style,
-) => _expectTokensFromOverride({
-  'itemMinHeight': (style.itemMinHeight, _itemOverride.itemMinHeight),
-  'itemBorderRadius': (style.itemBorderRadius, _itemOverride.itemBorderRadius),
-  'itemIconSize': (style.itemIconSize, _itemOverride.itemIconSize),
-  'itemHorizontalPadding': (
-    style.itemHorizontalPadding,
-    _itemOverride.itemHorizontalPadding,
-  ),
-  'chevronSize': (style.chevronSize, _itemOverride.chevronSize),
-  'itemSpacing': (style.itemSpacing, _itemOverride.itemSpacing),
-  'hoverBackground': (style.hoverBackground, _itemOverride.hoverBackground),
-  'selectedBackground': (
-    style.selectedBackground,
-    _itemOverride.selectedBackground,
-  ),
-  'badgeBackground': (style.badgeBackground, _itemOverride.badgeBackground),
-  'badgeHeight': (style.badgeHeight, _itemOverride.badgeHeight),
-  'badgeHorizontalPadding': (
-    style.badgeHorizontalPadding,
-    _itemOverride.badgeHorizontalPadding,
-  ),
-  'badgeForeground': (style.badgeForeground, _itemOverride.badgeForeground),
-  'foreground': (style.foreground, _itemOverride.foreground),
-  'activeForeground': (style.activeForeground, _itemOverride.activeForeground),
-  'trailingForeground': (
-    style.trailingForeground,
-    _itemOverride.trailingForeground,
-  ),
-  'actionActiveBackground': (
-    style.actionActiveBackground,
-    _itemOverride.actionActiveBackground,
-  ),
-  'actionIconPadding': (
-    style.actionIconPadding,
-    _itemOverride.actionIconPadding,
-  ),
-  'disabledOpacity': (style.disabledOpacity, _itemOverride.disabledOpacity),
-});
+void _expectItemOverride(LinagoraSidebarStyle style) =>
+    _expectTokensFromOverride({
+      'itemMinHeight': (style.itemMinHeight, _itemOverride.itemMinHeight),
+      'itemBorderRadius': (
+        style.itemBorderRadius,
+        _itemOverride.itemBorderRadius,
+      ),
+      'itemIconSize': (style.itemIconSize, _itemOverride.itemIconSize),
+      'itemHorizontalPadding': (
+        style.itemHorizontalPadding,
+        _itemOverride.itemHorizontalPadding,
+      ),
+      'chevronSize': (style.chevronSize, _itemOverride.chevronSize),
+      'itemSpacing': (style.itemSpacing, _itemOverride.itemSpacing),
+      'hoverBackground': (style.hoverBackground, _itemOverride.hoverBackground),
+      'selectedBackground': (
+        style.selectedBackground,
+        _itemOverride.selectedBackground,
+      ),
+      'badgeBackground': (style.badgeBackground, _itemOverride.badgeBackground),
+      'badgeHeight': (style.badgeHeight, _itemOverride.badgeHeight),
+      'badgeHorizontalPadding': (
+        style.badgeHorizontalPadding,
+        _itemOverride.badgeHorizontalPadding,
+      ),
+      'badgeForeground': (style.badgeForeground, _itemOverride.badgeForeground),
+      'foreground': (style.foreground, _itemOverride.foreground),
+      'activeForeground': (
+        style.activeForeground,
+        _itemOverride.activeForeground,
+      ),
+      'trailingForeground': (
+        style.trailingForeground,
+        _itemOverride.trailingForeground,
+      ),
+      'actionActiveBackground': (
+        style.actionActiveBackground,
+        _itemOverride.actionActiveBackground,
+      ),
+      'actionIconPadding': (
+        style.actionIconPadding,
+        _itemOverride.actionIconPadding,
+      ),
+      'disabledOpacity': (style.disabledOpacity, _itemOverride.disabledOpacity),
+    });
 
 void _expectSectionOverride(LinagoraSidebarStyle style) =>
     _expectTokensFromOverride({
@@ -348,10 +341,7 @@ Future<void> _badgeUsesStyle(WidgetTester tester) async {
     LinagoraSidebarItem(label: 'Inbox', badgeLabel: '5', style: dark),
   );
 
-  expect(
-    tester.widget<Text>(find.text('5')).style?.color,
-    dark.badgeForeground,
-  );
+  expect(tester.widget<Text>(find.text('5')).style?.color, dark.badgeForeground);
   expect(
     dark.badgeForeground,
     isNot(LinagoraSidebarStyle.light().badgeForeground),
@@ -509,7 +499,6 @@ Future<void> _chevronHugsLabel(WidgetTester tester) async {
   expect(chevron.width, style.chevronSize);
   expect(chevron.right, lessThan(badge.left));
 }
-
 Future<void> _indentedChevronHugsLabel(WidgetTester tester) async {
   await tester.pumpWidget(
     const MaterialApp(
@@ -537,6 +526,7 @@ Future<void> _indentedChevronHugsLabel(WidgetTester tester) async {
   expect(chevron.left - label.right, closeTo(style.itemSpacing, 1));
   expect(chevron.right, lessThanOrEqualTo(badge.left));
 }
+
 
 Future<void> _badgeHugsTheRowEdge(WidgetTester tester) async {
   await _pumpExpandedFolderRow(tester);
@@ -597,10 +587,7 @@ Future<void> _iconKeepsStyleGeometry(WidgetTester tester) async {
   final iconRect = tester.getRect(find.byIcon(Icons.label));
   final labelRect = tester.getRect(find.text('Design'));
 
-  expect(
-    tester.widget<Icon>(find.byIcon(Icons.label)).size,
-    style.itemIconSize,
-  );
+  expect(tester.widget<Icon>(find.byIcon(Icons.label)).size, style.itemIconSize);
   expect(labelRect.left - iconRect.right, closeTo(style.itemSpacing, 0.1));
 }
 

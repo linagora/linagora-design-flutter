@@ -26,10 +26,7 @@ void _registerRenderingTests() {
   testWidgets('holds the column for a blank label', _blankLabelHoldsColumn);
   testWidgets('renders any subset of the action buttons', _actionSubset);
   testWidgets('renders custom action icons', _customActionIcons);
-  testWidgets(
-    'lines an unlabelled row up with the labelled ones',
-    _emptyLabelColumn,
-  );
+  testWidgets('lines an unlabelled row up with the labelled ones', _emptyLabelColumn);
   testWidgets('shows a status notice under the rows', _statusNotice);
 }
 
@@ -76,18 +73,24 @@ void _registerResponsiveTests() {
   testWidgets('goes compact under the breakpoint', _adaptiveGoesCompact);
   testWidgets(
     'shrink-wraps a regular card in unbounded width',
-    (tester) =>
-        _survivesUnboundedWidth(tester, LinagoraEventCardLayout.regular),
+    (tester) => _survivesUnboundedWidth(
+      tester,
+      LinagoraEventCardLayout.regular,
+    ),
   );
   testWidgets(
     'shrink-wraps an adaptive card in unbounded width',
-    (tester) =>
-        _survivesUnboundedWidth(tester, LinagoraEventCardLayout.adaptive),
+    (tester) => _survivesUnboundedWidth(
+      tester,
+      LinagoraEventCardLayout.adaptive,
+    ),
   );
   testWidgets(
     'shrink-wraps a compact card in unbounded width',
-    (tester) =>
-        _survivesUnboundedWidth(tester, LinagoraEventCardLayout.compact),
+    (tester) => _survivesUnboundedWidth(
+      tester,
+      LinagoraEventCardLayout.compact,
+    ),
   );
   testWidgets(
     'fits a pinned regular layout into a narrow card',
@@ -184,15 +187,7 @@ Widget _host(
 }
 
 /// A section a card can leave out.
-enum _Section {
-  date,
-  activity,
-  moreInformation,
-  conference,
-  details,
-  attending,
-  calendar,
-}
+enum _Section { date, activity, moreInformation, conference, details, attending, calendar }
 
 /// A fully populated card, minus the sections named in [hidden].
 ///
@@ -248,7 +243,9 @@ Future<void> _rendersEverySection(WidgetTester tester) async {
 
 Future<void> _emptyEvent(WidgetTester tester) async {
   await tester.pumpWidget(
-    _host(const LinagoraEventCard(layout: LinagoraEventCardLayout.regular)),
+    _host(
+      const LinagoraEventCard(layout: LinagoraEventCardLayout.regular),
+    ),
   );
 
   expect(tester.takeException(), isNull);
@@ -461,7 +458,9 @@ Future<void> _blankLabelHoldsColumn(WidgetTester tester) async {
             label: 'When',
             values: [LinagoraEventValue('Tuesday, Jun 16')],
           ),
-          LinagoraEventDetail(values: [LinagoraEventValue('Villa Good Tech')]),
+          LinagoraEventDetail(
+            values: [LinagoraEventValue('Villa Good Tech')],
+          ),
         ],
       ),
     ),
@@ -655,8 +654,7 @@ Future<void> _regularAlignmentScalesWithText(WidgetTester tester) async {
 }
 
 Future<void> _headerKeepsItsGap(WidgetTester tester) async {
-  const activity =
-      'has invited you in to a meeting that runs long enough '
+  const activity = 'has invited you in to a meeting that runs long enough '
       'for the badge to fill the whole column beside the join button';
 
   await tester.pumpWidget(
@@ -737,7 +735,9 @@ Future<void> _survivesUnboundedWidth(
   );
   expect(
     find.byType(LinagoraEventDateIcon),
-    layout == LinagoraEventCardLayout.compact ? findsNothing : findsOneWidget,
+    layout == LinagoraEventCardLayout.compact
+        ? findsNothing
+        : findsOneWidget,
   );
 }
 
@@ -754,11 +754,16 @@ Future<void> _regularSurvivesNarrowWidth(WidgetTester tester) async {
 
 LinagoraButton _responseButton(WidgetTester tester, String label) {
   return tester.widget<LinagoraButton>(
-    find.ancestor(of: find.text(label), matching: find.byType(LinagoraButton)),
+    find.ancestor(
+      of: find.text(label),
+      matching: find.byType(LinagoraButton),
+    ),
   );
 }
 
-Future<void> _selectionSettlesOnlyTheChosenResponse(WidgetTester tester) async {
+Future<void> _selectionSettlesOnlyTheChosenResponse(
+  WidgetTester tester,
+) async {
   var selectedTaps = 0;
   var availableTaps = 0;
   await tester.pumpWidget(
@@ -770,8 +775,14 @@ Future<void> _selectionSettlesOnlyTheChosenResponse(WidgetTester tester) async {
           responses: [
             // Both carry a callback, so a settled pill can only come from the
             // selection rather than from a missing one.
-            LinagoraEventAction(label: 'Yes', onPressed: () => selectedTaps++),
-            LinagoraEventAction(label: 'No', onPressed: () => availableTaps++),
+            LinagoraEventAction(
+              label: 'Yes',
+              onPressed: () => selectedTaps++,
+            ),
+            LinagoraEventAction(
+              label: 'No',
+              onPressed: () => availableTaps++,
+            ),
           ],
         ),
       ),
@@ -792,7 +803,10 @@ Future<void> _selectionSettlesOnlyTheChosenResponse(WidgetTester tester) async {
 
 void _expectDisabledResponsePalette(WidgetTester tester, String label) {
   final button = tester.widget<FilledButton>(
-    find.ancestor(of: find.text(label), matching: find.byType(FilledButton)),
+    find.ancestor(
+      of: find.text(label),
+      matching: find.byType(FilledButton),
+    ),
   );
   const disabledStates = {WidgetState.disabled};
   expect(
@@ -1187,7 +1201,10 @@ void _invalidExpansion() {
       reason: 'Invalid value spacing $valueSpacing must be rejected',
     );
   }
-  expect(() => const LinagoraEventDetail(valueSpacing: 0), returnsNormally);
+  expect(
+    () => const LinagoraEventDetail(valueSpacing: 0),
+    returnsNormally,
+  );
   expect(
     () => LinagoraEventDetailExpansion(
       expandLabel: 'See all',
@@ -1222,7 +1239,10 @@ void _invalidExpansion() {
 Future<void> _pillHeightSurvivesDesktopDensity(WidgetTester tester) async {
   await tester.pumpWidget(_host(_card(), density: VisualDensity.compact));
 
-  expect(tester.getSize(find.widgetWithText(LinagoraButton, 'Yes')).height, 40);
+  expect(
+    tester.getSize(find.widgetWithText(LinagoraButton, 'Yes')).height,
+    40,
+  );
 }
 
 /// The style the text actually paints with, which for a button label comes

@@ -47,7 +47,9 @@ class LinagoraSidebarBadge extends StatelessWidget {
           minWidth: style.badgeHeight,
           minHeight: style.badgeHeight,
         ),
-        padding: EdgeInsets.symmetric(horizontal: style.badgeHorizontalPadding),
+        padding: EdgeInsets.symmetric(
+          horizontal: style.badgeHorizontalPadding,
+        ),
         decoration: ShapeDecoration(
           color: backgroundColor ?? style.badgeBackground,
           shape: const StadiumBorder(),
@@ -101,8 +103,7 @@ class LinagoraSidebarBadge extends StatelessWidget {
     // throws.
     try {
       painter.layout();
-      final capHeight =
-          textScaler.scale(textStyle.fontSize ?? 0) *
+      final capHeight = textScaler.scale(textStyle.fontSize ?? 0) *
           LinagoraSidebarStyle.badgeCapHeightRatio;
       // Where the baseline leaves the ink centred.
       final baseline = (pillHeight + capHeight) / 2;

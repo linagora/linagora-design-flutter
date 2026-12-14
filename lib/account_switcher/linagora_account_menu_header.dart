@@ -109,9 +109,7 @@ class LinagoraAccountMenuHeader extends StatelessWidget {
             tooltip: copyTooltip,
             onPressed: onCopyEmail,
             padding: EdgeInsets.zero,
-            constraints: BoxConstraints.tight(
-              Size.square(tokens.headerCopySize),
-            ),
+            constraints: BoxConstraints.tight(Size.square(tokens.headerCopySize)),
             style: IconButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               minimumSize: Size.square(tokens.headerCopySize),

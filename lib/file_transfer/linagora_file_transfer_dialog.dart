@@ -13,9 +13,8 @@ import 'package:vector_graphics/vector_graphics.dart';
 /// `LinagoraFileTransferRow` each, so per-row state stays in the app.
 class LinagoraFileTransferDialog extends StatelessWidget {
   static const Key closeButtonKey = ValueKey('linagora_file_transfer_close');
-  static const Key cancelAllButtonKey = ValueKey(
-    'linagora_file_transfer_cancel_all',
-  );
+  static const Key cancelAllButtonKey =
+      ValueKey('linagora_file_transfer_cancel_all');
 
   final String title;
 
@@ -86,49 +85,51 @@ class LinagoraFileTransferDialog extends StatelessWidget {
   }
 
   Widget _buildHeader(LinagoraFileTransferStyle tokens) => Padding(
-    padding: tokens.headerPadding,
-    child: Row(
-      children: [
-        Expanded(child: Text(title, style: tokens.titleTextStyle)),
-        SizedBox.square(
-          dimension: tokens.closeButtonSize,
-          child: onClose == null
-              ? null
-              : IconButton(
-                  key: closeButtonKey,
-                  tooltip: closeTooltip,
-                  onPressed: onClose,
-                  padding: EdgeInsets.zero,
-                  icon: SvgPicture(
-                    const AssetBytesLoader(LinagoraDesignImages.svgBytesClose),
-                    width: tokens.headerCloseIconSize,
-                    height: tokens.headerCloseIconSize,
-                    colorFilter: ColorFilter.mode(
-                      tokens.closeIconColor,
-                      BlendMode.srcIn,
+        padding: tokens.headerPadding,
+        child: Row(
+          children: [
+            Expanded(child: Text(title, style: tokens.titleTextStyle)),
+            SizedBox.square(
+              dimension: tokens.closeButtonSize,
+              child: onClose == null
+                  ? null
+                  : IconButton(
+                      key: closeButtonKey,
+                      tooltip: closeTooltip,
+                      onPressed: onClose,
+                      padding: EdgeInsets.zero,
+                      icon: SvgPicture(
+                        const AssetBytesLoader(
+                          LinagoraDesignImages.svgBytesClose,
+                        ),
+                        width: tokens.headerCloseIconSize,
+                        height: tokens.headerCloseIconSize,
+                        colorFilter: ColorFilter.mode(
+                          tokens.closeIconColor,
+                          BlendMode.srcIn,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
   Widget _buildFooter(LinagoraFileTransferStyle tokens) => Align(
-    alignment: layout == LinagoraFileTransferLayout.wide
-        ? AlignmentDirectional.centerEnd
-        : AlignmentDirectional.centerStart,
-    child: Padding(
-      padding: tokens.footerPadding,
-      child: Opacity(
-        opacity: showCancelAll ? 1 : 0,
-        child: ExcludeSemantics(
-          excluding: !showCancelAll,
-          child: ExcludeFocus(
-            excluding: !showCancelAll,
-            child: IgnorePointer(
-              ignoring: !showCancelAll,
-              child: TextButton(
+        alignment: layout == LinagoraFileTransferLayout.wide
+            ? AlignmentDirectional.centerEnd
+            : AlignmentDirectional.centerStart,
+        child: Padding(
+          padding: tokens.footerPadding,
+          child: Opacity(
+            opacity: showCancelAll ? 1 : 0,
+            child: ExcludeSemantics(
+              excluding: !showCancelAll,
+              child: ExcludeFocus(
+                excluding: !showCancelAll,
+                child: IgnorePointer(
+                  ignoring: !showCancelAll,
+                  child: TextButton(
                 key: cancelAllButtonKey,
                 onPressed: onCancelAll,
                 style: TextButton.styleFrom(
@@ -141,11 +142,11 @@ class LinagoraFileTransferDialog extends StatelessWidget {
                   foregroundColor: tokens.cancelTextStyle.color,
                 ),
                 child: Text(cancelLabel),
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
-    ),
-  );
+      );
 }

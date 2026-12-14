@@ -28,10 +28,7 @@ Future<void> _indentsChildContentInSliver(WidgetTester tester) async {
       slivers: [
         LinagoraSidebarSliverTreeList<String>(
           entries: const [
-            LinagoraSidebarTreeListEntry(
-              id: 'personal',
-              data: 'Personal folders',
-            ),
+            LinagoraSidebarTreeListEntry(id: 'personal', data: 'Personal folders'),
             LinagoraSidebarTreeListEntry(
               id: 'project',
               data: 'Project',

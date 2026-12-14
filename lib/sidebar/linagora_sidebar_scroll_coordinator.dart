@@ -17,10 +17,10 @@ class LinagoraSidebarScrollCoordinator extends InheritedWidget {
 
   final ScrollController? controller;
 
-  static LinagoraSidebarScrollCoordinator? maybeOf(
-    BuildContext context,
-  ) => context
-      .dependOnInheritedWidgetOfExactType<LinagoraSidebarScrollCoordinator>();
+  static LinagoraSidebarScrollCoordinator? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<
+        LinagoraSidebarScrollCoordinator
+      >();
 
   /// Reveals [targetContext] after the current frame when it sits too close to
   /// the end of the menu body to make an expansion useful.

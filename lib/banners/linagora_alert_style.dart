@@ -4,7 +4,13 @@ import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 
 /// Severity of a [LinagoraAlert], which picks its accent colour and the
 /// default leading glyph.
-enum LinagoraAlertColor { primary, secondary, error, warning, success }
+enum LinagoraAlertColor {
+  primary,
+  secondary,
+  error,
+  warning,
+  success,
+}
 
 /// How a [LinagoraAlert] draws its container.
 enum LinagoraAlertVariant {
@@ -27,10 +33,17 @@ enum LinagoraAlertSize {
 
 /// Vertical placement of the trailing action cluster. The leading icon and
 /// the text always align to the first line, independently of this.
-enum LinagoraAlertActionsAlignment { top, center, bottom }
+enum LinagoraAlertActionsAlignment {
+  top,
+  center,
+  bottom,
+}
 
 /// Horizontal alignment of the title and message within the text block.
-enum LinagoraAlertTextAlignment { start, center }
+enum LinagoraAlertTextAlignment {
+  start,
+  center,
+}
 
 /// Spacing a [LinagoraAlertSize] resolves to.
 class LinagoraAlertMetrics {
@@ -53,15 +66,15 @@ class LinagoraAlertMetrics {
   factory LinagoraAlertMetrics.resolve(LinagoraAlertSize size) {
     return switch (size) {
       LinagoraAlertSize.normal => const LinagoraAlertMetrics(
-        textVerticalPadding: LinagoraSpacing.base,
-        textSpacing: LinagoraSpacing.base,
-        iconTopPadding: 10,
-      ),
+          textVerticalPadding: LinagoraSpacing.base,
+          textSpacing: LinagoraSpacing.base,
+          iconTopPadding: 10,
+        ),
       LinagoraAlertSize.compact => const LinagoraAlertMetrics(
-        textVerticalPadding: LinagoraSpacing.base / 2,
-        textSpacing: LinagoraSpacing.base / 2,
-        iconTopPadding: 6,
-      ),
+          textVerticalPadding: LinagoraSpacing.base / 2,
+          textSpacing: LinagoraSpacing.base / 2,
+          iconTopPadding: 6,
+        ),
     };
   }
 }

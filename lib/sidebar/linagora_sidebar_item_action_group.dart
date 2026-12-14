@@ -8,7 +8,10 @@ import 'package:linagora_design_flutter/sidebar/linagora_sidebar_style.dart';
 /// it keeps only that trigger visible without keeping the row hovered.
 @immutable
 class LinagoraSidebarItemActionEntry {
-  const LinagoraSidebarItemActionEntry({required this.id, required this.child});
+  const LinagoraSidebarItemActionEntry({
+    required this.id,
+    required this.child,
+  });
 
   /// Stable identifier used to preserve action state when actions reorder.
   final Object id;
@@ -32,8 +35,7 @@ class LinagoraSidebarItemActions extends StatefulWidget {
       _LinagoraSidebarItemActionsState();
 }
 
-class _LinagoraSidebarItemActionsState
-    extends State<LinagoraSidebarItemActions> {
+class _LinagoraSidebarItemActionsState extends State<LinagoraSidebarItemActions> {
   final LinagoraSidebarActionActivity _activity =
       LinagoraSidebarActionActivity();
   final Map<Object, Object> _actionSlotsById = <Object, Object>{};
@@ -90,7 +92,8 @@ class _LinagoraSidebarItemActionsState
     bool showOnlyActive,
   ) {
     final slot = _actionSlotsById[entry.id]!;
-    final isHidden = showOnlyActive && !identical(slot, activeAction);
+    final isHidden =
+        showOnlyActive && !identical(slot, activeAction);
     return KeyedSubtree(
       key: ValueKey(slot),
       child: ExcludeSemantics(

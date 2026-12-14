@@ -4,7 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
 void main() {
-  testWidgets('shows no edges until a drag starts', _hiddenWithoutDrag);
+  testWidgets(
+    'shows no edges until a drag starts',
+    _hiddenWithoutDrag,
+  );
   testWidgets(
     'shows both edges while dragging with scroll room on each side',
     _showsBothEdgesWhileDragging,

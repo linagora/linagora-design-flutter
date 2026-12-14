@@ -5,7 +5,13 @@ import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 Future<void> pumpSidebarTreeList(WidgetTester tester, Widget child) {
   return tester.pumpWidget(
     MaterialApp(
-      home: Scaffold(body: SizedBox(width: 204, height: 180, child: child)),
+      home: Scaffold(
+        body: SizedBox(
+          width: 204,
+          height: 180,
+          child: child,
+        ),
+      ),
     ),
   );
 }

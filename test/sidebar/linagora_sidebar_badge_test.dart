@@ -36,10 +36,7 @@ void main() {
     ),
   );
   testWidgets('resolves dark badge tokens from the ambient theme', _darkTokens);
-  testWidgets(
-    'lets an injected style beat the ambient theme',
-    _injectedStyleWins,
-  );
+  testWidgets('lets an injected style beat the ambient theme', _injectedStyleWins);
   testWidgets('sizes the pill 16px tall, not a block', _pillHeight);
   testWidgets('caps the width at the widest label', _capsWidth);
   testWidgets(
@@ -184,7 +181,10 @@ Future<void> _rtlCapDoesNotOverflow(WidgetTester tester) async {
   expect(tester.takeException(), isNull);
 }
 
-Future<void> _pumpBadge(WidgetTester tester, _BadgeHarness harness) {
+Future<void> _pumpBadge(
+  WidgetTester tester,
+  _BadgeHarness harness,
+) {
   return tester.pumpWidget(
     MaterialApp(
       theme: ThemeData(brightness: harness.brightness),
@@ -233,19 +233,20 @@ ShapeDecoration _badgeDecoration(WidgetTester tester) {
   return container.decoration! as ShapeDecoration;
 }
 
-Text _badgeText(WidgetTester tester) => tester.widget<Text>(
-  find.descendant(
-    of: find.byType(LinagoraSidebarBadge),
-    matching: find.byType(Text),
-  ),
-);
+Text _badgeText(WidgetTester tester) =>
+    tester.widget<Text>(find.descendant(
+      of: find.byType(LinagoraSidebarBadge),
+      matching: find.byType(Text),
+    ));
 
 Size _badgeSize(WidgetTester tester) =>
     tester.getSize(find.byType(LinagoraSidebarBadge));
 
-Color _badgeBackground(WidgetTester tester) => _badgeDecoration(tester).color!;
+Color _badgeBackground(WidgetTester tester) =>
+    _badgeDecoration(tester).color!;
 
-Color _badgeForeground(WidgetTester tester) => _badgeText(tester).style!.color!;
+Color _badgeForeground(WidgetTester tester) =>
+    _badgeText(tester).style!.color!;
 
 Future<void> Function(WidgetTester) _colorOverrideWins({
   required LinagoraSidebarBadge badge,

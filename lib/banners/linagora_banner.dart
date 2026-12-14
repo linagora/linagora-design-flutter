@@ -73,7 +73,9 @@ class LinagoraBanner extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Expanded(child: _buildMessage(context, colors)),
+            Expanded(
+              child: _buildMessage(context, colors),
+            ),
             if (_hasDismiss) _buildTrailing(colors),
           ],
         ),
@@ -91,8 +93,9 @@ class LinagoraBanner extends StatelessWidget {
         Flexible(
           child: Text(
             message,
-            style: Theme.of(context).textTheme.labelLarge
-                ?.copyWith(color: colors.tertiary),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: colors.tertiary,
+                ),
           ),
         ),
         const SizedBox(width: LinagoraSpacing.base),
@@ -117,7 +120,9 @@ class LinagoraBanner extends StatelessWidget {
 
   Widget _buildTrailing(LinagoraSysColors colors) {
     return Padding(
-      padding: const EdgeInsets.only(left: LinagoraSpacing.base),
+      padding: const EdgeInsets.only(
+        left: LinagoraSpacing.base,
+      ),
       child: LinagoraIconButton(
         icon: Icons.close,
         color: colors.tertiary,

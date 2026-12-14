@@ -11,6 +11,7 @@ import 'package:photo_manager/photo_manager.dart';
 import 'package:collection/collection.dart';
 
 class ImagesPickerGrid extends StatefulWidget {
+
   const ImagesPickerGrid({
     super.key,
     this.controller,
@@ -22,9 +23,7 @@ class ImagesPickerGrid extends StatefulWidget {
     this.pageSize = maxImagesPerPage,
     this.itemsPerWidth = 3,
     this.assetBackgroundColor,
-    this.thumbnailOption = const ThumbnailOption(
-      size: ImagePickerItemWidget.thumbnailDefaultSize,
-    ),
+    this.thumbnailOption = const ThumbnailOption(size: ImagePickerItemWidget.thumbnailDefaultSize),
     this.isLimitSelectImage = false,
     this.selectMoreImageWidget,
     this.assetItemBuilder,
@@ -72,11 +71,7 @@ class _ImagesPickerGridState extends State<ImagesPickerGrid> {
   bool _hasMoreToLoad = true;
   int _totalEntitiesCount = 0;
 
-  late final controller =
-      widget.controller ??
-      ImagePickerGridController(
-        AssetCounter(imagePickerMode: ImagePickerMode.multiple),
-      );
+  late final controller = widget.controller ?? ImagePickerGridController(AssetCounter(imagePickerMode: ImagePickerMode.multiple));
 
   @override
   void initState() {
@@ -113,10 +108,7 @@ class _ImagesPickerGridState extends State<ImagesPickerGrid> {
   }
 
   Future<void> _getAssetListIncrease(int newCount, int oldCount) async {
-    final newItems = await controller._getAssetListRange(
-      start: 0,
-      end: newCount,
-    );
+    final newItems = await controller._getAssetListRange(start: 0, end: newCount);
     _totalEntitiesCount = newItems.length;
     if (mounted) {
       setState(() {
@@ -146,8 +138,10 @@ class _ImagesPickerGridState extends State<ImagesPickerGrid> {
   }
 
   Future<void> _loadMoreAsset() async {
-    final List<AssetEntity> entities = await controller.assetPath!
-        .getAssetListPaged(page: _currentPage + 1, size: widget.pageSize);
+    final List<AssetEntity> entities = await controller.assetPath!.getAssetListPaged(
+      page: _currentPage + 1,
+      size: widget.pageSize,
+    );
     _totalEntitiesCount += entities.length;
 
     if (!mounted) {
@@ -183,49 +177,47 @@ class _ImagesPickerGridState extends State<ImagesPickerGrid> {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: widget.itemsPerWidth,
       ),
-      childrenDelegate: SliverChildBuilderDelegate((context, index) {
-        if (index == 0) {
-          return widget.cameraWidget ??
-              UseCameraWidget(
-                onPressed: widget.onCameraPressed,
-                backgroundImage: widget.backgroundImage,
-              );
-        }
+      childrenDelegate: SliverChildBuilderDelegate(
+        (context, index) {
+          if (index == 0) {
+            return widget.cameraWidget ?? UseCameraWidget(
+              onPressed: widget.onCameraPressed,
+              backgroundImage: widget.backgroundImage,
+            );
+          }
 
-        int imageIndex = index - 1;
+          int imageIndex = index - 1;
 
-        if (index == controller._totalAssets.length + 1 - widget.pageSize &&
-            _hasMoreToLoad) {
-          _loadMoreAsset();
-        }
+          if (index == controller._totalAssets.length + 1 - widget.pageSize && _hasMoreToLoad) {
+            _loadMoreAsset();
+          }
 
-        assetCounter.initializeIfNeeded(index: imageIndex);
+          assetCounter.initializeIfNeeded(index: imageIndex);
 
-        if (index == childCount - 1 && widget.isLimitSelectImage == true) {
-          return GestureDetector(
-            onTap: () async {
-              await PhotoManager.presentLimited();
-            },
-            child:
-                widget.selectMoreImageWidget ??
-                Icon(
-                  Icons.add_photo_alternate,
-                  size: 40,
-                  color: LinagoraSysColors.material().primary,
-                ),
+          if (index == childCount - 1 && widget.isLimitSelectImage == true) {
+            return GestureDetector(
+              onTap: () async {
+                await PhotoManager.presentLimited();
+              },
+              child: widget.selectMoreImageWidget ?? Icon(
+                Icons.add_photo_alternate,
+                size: 40,
+                color: LinagoraSysColors.material().primary)
+            );
+          }
+
+          return ImagePickerItemWidget(
+            key: ValueKey(imageIndex),
+            index: imageIndex,
+            entity: controller._totalAssets[imageIndex],
+            option: widget.thumbnailOption,
+            assetCounter: assetCounter,
+            backgroundColor: widget.assetBackgroundColor,
+            assetItemBuilder: widget.assetItemBuilder,
           );
-        }
-
-        return ImagePickerItemWidget(
-          key: ValueKey(imageIndex),
-          index: imageIndex,
-          entity: controller._totalAssets[imageIndex],
-          option: widget.thumbnailOption,
-          assetCounter: assetCounter,
-          backgroundColor: widget.assetBackgroundColor,
-          assetItemBuilder: widget.assetItemBuilder,
-        );
-      }, childCount: childCount),
+        },
+        childCount: childCount,
+      ),
     );
   }
 }
@@ -264,8 +256,8 @@ class ImagePickerGridController extends ChangeNotifier {
   }
 
   Future<List<AssetEntity>> _getAllAssets({
-    required int page,
-    required int size,
+    required int page, 
+    required int size
   }) async {
     _totalAssets = await assetPath!.getAssetListPaged(page: page, size: size);
     return _totalAssets;
@@ -273,7 +265,7 @@ class ImagePickerGridController extends ChangeNotifier {
 
   Future<List<AssetEntity>> _getAssetListRange({
     required int start,
-    required int end,
+    required int end
   }) async {
     _totalAssets = await assetPath!.getAssetListRange(start: start, end: end);
     return _totalAssets;
@@ -286,12 +278,11 @@ class ImagePickerGridController extends ChangeNotifier {
       final selectedIndexes = _assetCounter.selectedIndexes;
 
       return selectedIndexes
-          .map(
-            (index) => IndexedAssetEntity(
+          .map((index) =>
+          IndexedAssetEntity(
               index: _assetCounter.getSelectedIndexAt(index),
-              asset: _totalAssets[index],
-            ),
-          )
+              asset: _totalAssets[index])
+      )
           .toList();
     }
   }
@@ -311,4 +302,7 @@ class ImagePickerGridController extends ChangeNotifier {
   }
 }
 
-enum ImagePickerMode { single, multiple }
+enum ImagePickerMode {
+  single,
+  multiple,
+}

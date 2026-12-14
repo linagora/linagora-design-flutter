@@ -117,8 +117,7 @@ class LinagoraEventAction {
       id: id,
       label: label,
       onPressed: onPressed,
-      icon:
-          icon ??
+      icon: icon ??
           LinagoraEventActionIcon.widget(
             SvgPicture.asset(
               LinagoraDesignImages.calendarTodayIcon,
@@ -136,10 +135,15 @@ class LinagoraEventParticipant {
   final String? address;
   final VoidCallback? onAddressTap;
 
-  const LinagoraEventParticipant({this.name, this.address, this.onAddressTap});
+  const LinagoraEventParticipant({
+    this.name,
+    this.address,
+    this.onAddressTap,
+  });
 
   bool get isEmpty =>
-      (name == null || name!.isEmpty) && (address == null || address!.isEmpty);
+      (name == null || name!.isEmpty) &&
+      (address == null || address!.isEmpty);
 
   List<LinagoraEventValue> get values => [
     if (name?.isNotEmpty == true) LinagoraEventValue.strong(name!),
@@ -256,7 +260,8 @@ class LinagoraEventDetail {
     return LinagoraEventDetail(
       label: label,
       values: [
-        if (dateTime.date.isNotEmpty) LinagoraEventValue.strong(dateTime.date),
+        if (dateTime.date.isNotEmpty)
+          LinagoraEventValue.strong(dateTime.date),
         if (time != null) ...[
           if (dateTime.date.isNotEmpty && separator.isNotEmpty)
             LinagoraEventValue(separator),

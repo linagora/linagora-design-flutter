@@ -4,18 +4,16 @@ import 'package:flutter/widgets.dart';
 import 'package:linagora_design_flutter/sidebar/linagora_sidebar_callback_utils.dart';
 
 /// Decides whether a dragged value can be dropped on a sidebar item.
-typedef OnLinagoraSidebarItemWillAcceptDrop<T extends Object> = bool Function(
-  LinagoraSidebarItemDropDetails<T> details,
-);
+typedef OnLinagoraSidebarItemWillAcceptDrop<T extends Object> =
+    bool Function(LinagoraSidebarItemDropDetails<T> details);
 
 /// Reports a value dropped on a sidebar item.
 ///
 /// The return value may complete asynchronously, allowing the product to
 /// persist a move or another business operation without the design system
 /// knowing the dragged domain type.
-typedef OnLinagoraSidebarItemDrop<T extends Object> = FutureOr<void> Function(
-  LinagoraSidebarItemDropDetails<T> details,
-);
+typedef OnLinagoraSidebarItemDrop<T extends Object> =
+    FutureOr<void> Function(LinagoraSidebarItemDropDetails<T> details);
 
 /// Typed information about a value dropped on a sidebar item.
 class LinagoraSidebarItemDropDetails<T extends Object> {

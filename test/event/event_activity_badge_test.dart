@@ -187,7 +187,10 @@ Future<void> _usesActivityGap(WidgetTester tester) async {
 }
 
 Future<void> _hugsShortContent(WidgetTester tester) async {
-  await _pumpBadge(tester, const EventActivityBadge(activity: 'Short'));
+  await _pumpBadge(
+    tester,
+    const EventActivityBadge(activity: 'Short'),
+  );
 
   final badgeSize = tester.getSize(find.byType(EventActivityBadge));
   final textSize = tester.getSize(_badgeTextFinder());
@@ -251,7 +254,9 @@ Future<void> _semantics(WidgetTester tester) async {
     );
 
     expect(
-      find.bySemanticsLabel(RegExp(r'^userA\s+has accepted this invitation$')),
+      find.bySemanticsLabel(
+        RegExp(r'^userA\s+has accepted this invitation$'),
+      ),
       findsOneWidget,
     );
 

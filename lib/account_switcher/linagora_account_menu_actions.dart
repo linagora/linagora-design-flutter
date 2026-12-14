@@ -71,12 +71,12 @@ class LinagoraAccountMenuActions extends StatelessWidget {
   }
 
   Widget _icon(String asset, double size, Color color) => Center(
-    child: SvgPicture.asset(
-      asset,
-      package: LinagoraDesignImages.packageName,
-      width: size,
-      height: size,
-      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-    ),
-  );
+        child: SvgPicture.asset(
+          asset,
+          package: LinagoraDesignImages.packageName,
+          width: size,
+          height: size,
+          colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+        ),
+      );
 }

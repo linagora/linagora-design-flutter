@@ -39,10 +39,7 @@ void main() {
     'scrolls a section header away with its tree rows',
     _scrollsHeaderWithTree,
   );
-  testWidgets(
-    'keeps a collapsed section down to its header',
-    _collapsedSection,
-  );
+  testWidgets('keeps a collapsed section down to its header', _collapsedSection);
   testWidgets('keeps the spacing rhythm between regions', _sectionRhythm);
   testWidgets('uses injected layout tokens between regions', _customLayout);
   testWidgets(
@@ -84,8 +81,7 @@ Future<void> _customLayout(WidgetTester tester) async {
     ),
   );
 
-  final gap =
-      tester.getTopLeft(find.byKey(const Key('folders-header'))).dy -
+  final gap = tester.getTopLeft(find.byKey(const Key('folders-header'))).dy -
       tester.getBottomLeft(find.byKey(const Key('inbox'))).dy;
   expect(gap, closeTo(layout.sectionSpacing, 0.1));
   expect(
@@ -220,7 +216,11 @@ Future<void> _usesFooterBoundsAndSpacing(WidgetTester tester) async {
     compose,
     LinagoraSidebarMenu.footerInset - LinagoraSidebarMenu.horizontalPadding,
   );
-  _expectVerticalGap(storage, version, LinagoraSidebarMenu.footerItemSpacing);
+  _expectVerticalGap(
+    storage,
+    version,
+    LinagoraSidebarMenu.footerItemSpacing,
+  );
 }
 
 void _expectMatchingHorizontalBounds(Rect actual, Rect expected) {
@@ -292,7 +292,9 @@ Future<void> _autoScrollTargets(WidgetTester tester) async {
 
   final body = tester.getRect(find.byType(CustomScrollView));
   final footer = tester.getRect(find.byKey(footerKey));
-  final targets = tester.widgetList<InkWell>(find.byType(InkWell)).toList();
+  final targets = tester
+      .widgetList<InkWell>(find.byType(InkWell))
+      .toList();
 
   expect(targets, hasLength(2));
 
@@ -435,8 +437,7 @@ void _expectTreeToVirtualize(int builtRows) {
 }
 
 /// The footer stays put while the tree scrolls between it and the navigation.
-void _expectFooterToRemainVisible() =>
-    expect(find.text('Storage'), findsOneWidget);
+void _expectFooterToRemainVisible() => expect(find.text('Storage'), findsOneWidget);
 
 /// The tree shares the menu's viewport rather than scrolling inside itself, so
 /// the header above it travels with the rows.
@@ -466,10 +467,7 @@ Future<void> _scrollsHeaderWithTree(WidgetTester tester) async {
   await tester.drag(find.byType(CustomScrollView), const Offset(0, -60));
   await tester.pumpAndSettle();
 
-  expect(
-    tester.getTopLeft(find.text('Folders')).dy,
-    closeTo(headerTop - 60, 1),
-  );
+  expect(tester.getTopLeft(find.text('Folders')).dy, closeTo(headerTop - 60, 1));
   expect(tester.getTopLeft(find.text('Folder 0')).dy, closeTo(rowTop - 60, 1));
 }
 
@@ -556,7 +554,10 @@ Future<void> _restoresBodyScrollOffset(WidgetTester tester) async {
   );
 }
 
-Widget _scrollableMenu(Key scrollViewKey, {ScrollController? controller}) {
+Widget _scrollableMenu(
+  Key scrollViewKey, {
+  ScrollController? controller,
+}) {
   return SizedBox(
     height: 300,
     child: LinagoraSidebarMenu(

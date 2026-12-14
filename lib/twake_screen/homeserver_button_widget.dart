@@ -37,8 +37,7 @@ class HomeserverButtonWidget extends StatelessWidget {
       onTap: onTap,
       child: Container(
         height: HomeserverButtonStyle.buttonHeight,
-        width:
-            MediaQuery.of(context).size.width -
+        width: MediaQuery.of(context).size.width -
             HomeserverButtonStyle.sizePaddingHorizontal,
         clipBehavior: Clip.antiAlias,
         decoration: ShapeDecoration(
@@ -50,7 +49,11 @@ class HomeserverButtonWidget extends StatelessWidget {
           ),
         ),
         child: Center(
-          child: Text(title, textAlign: TextAlign.center, style: textStyle),
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: textStyle,
+          ),
         ),
       ),
     );

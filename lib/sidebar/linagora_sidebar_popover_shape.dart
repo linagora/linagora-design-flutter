@@ -26,23 +26,26 @@ class LinagoraSidebarPopoverShape extends CustomClipper<Path> {
   Path getClip(Size size) {
     if (size.isEmpty) return Path();
     final isStart = arrowSide == LinagoraSidebarPopoverArrowSide.start;
-    final double arrowSize = math
-        .min(this.arrowSize, math.min(size.width, size.height) / 2)
-        .toDouble();
+    final double arrowSize = math.min(
+      this.arrowSize,
+      math.min(size.width, size.height) / 2,
+    ).toDouble();
     final double cardWidth = math.max(0, size.width - arrowSize).toDouble();
     final cardRect = isStart
         ? Rect.fromLTWH(arrowSize, 0, cardWidth, size.height)
         : Rect.fromLTWH(0, 0, cardWidth, size.height);
-    final double radius = math
-        .min(borderRadius, math.min(cardRect.width, cardRect.height) / 2)
-        .toDouble();
+    final double radius = math.min(
+      borderRadius,
+      math.min(cardRect.width, cardRect.height) / 2,
+    ).toDouble();
     final roundedCard = Path()
-      ..addRRect(RRect.fromRectAndRadius(cardRect, Radius.circular(radius)));
+      ..addRRect(
+        RRect.fromRectAndRadius(cardRect, Radius.circular(radius)),
+      );
     final arrowX = isStart ? arrowSize : size.width - arrowSize;
     final double minimumCenter = arrowSize;
-    final double maximumCenter = math
-        .max(minimumCenter, size.height - arrowSize)
-        .toDouble();
+    final double maximumCenter =
+        math.max(minimumCenter, size.height - arrowSize).toDouble();
     final double arrowCenterY = (size.height - arrowOffset - arrowSize)
         .clamp(minimumCenter, maximumCenter)
         .toDouble();

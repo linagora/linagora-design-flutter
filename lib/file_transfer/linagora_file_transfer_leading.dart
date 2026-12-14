@@ -19,14 +19,14 @@ class LinagoraFileTransferLeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
-    child: SizedBox.square(
-      dimension: size,
-      child: Icon(
-        Icons.insert_drive_file_outlined,
-        size: size,
-        color: color ?? Theme.of(context).colorScheme.primary,
-      ),
-    ),
-  );
+        borderRadius: BorderRadius.circular(radius),
+        child: SizedBox.square(
+          dimension: size,
+          child: Icon(
+            Icons.insert_drive_file_outlined,
+            size: size,
+            color: color ?? Theme.of(context).colorScheme.primary,
+          ),
+        ),
+      );
 }

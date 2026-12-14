@@ -19,7 +19,6 @@ class LinagoraSidebarFooter extends StatelessWidget {
   /// is applied, so a hidden quota or promotion does not leave an empty slot.
   final List<Widget?> children;
   final double spacing;
-
   /// Use [LinagoraSidebarMenu.footerPadding] when this footer is outside a
   /// [LinagoraSidebarMenu]. The menu applies that directional footer inset
   /// itself.
@@ -27,9 +26,7 @@ class LinagoraSidebarFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final visibleChildren = children.whereType<Widget>().toList(
-      growable: false,
-    );
+    final visibleChildren = children.whereType<Widget>().toList(growable: false);
     if (visibleChildren.isEmpty) return const SizedBox.shrink();
 
     return Padding(
@@ -68,10 +65,7 @@ class LinagoraSidebarUpsellButton extends StatelessWidget {
          icon != null || iconWidget != null,
          'A sidebar upsell button needs an icon or iconWidget',
        ),
-       assert(
-         minWidth >= 0,
-         'A sidebar upsell minimum width cannot be negative',
-       );
+       assert(minWidth >= 0, 'A sidebar upsell minimum width cannot be negative');
 
   final String label;
   final VoidCallback? onPressed;

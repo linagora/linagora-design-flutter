@@ -10,9 +10,8 @@ import 'package:linagora_design_flutter/sidebar/linagora_sidebar_style.dart';
 ///
 /// The product keeps ownership of that future, including its errors: a failing
 /// future resets the trigger but is not re-raised by the design system.
-typedef OnLinagoraSidebarMenuActionPressed = Future<Object?>? Function(
-  LinagoraSidebarActionDetails details,
-);
+typedef OnLinagoraSidebarMenuActionPressed =
+    Future<Object?>? Function(LinagoraSidebarActionDetails details);
 
 /// A sidebar action that stays active for the lifetime of a product menu.
 ///

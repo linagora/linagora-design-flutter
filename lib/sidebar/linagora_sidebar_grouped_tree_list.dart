@@ -77,12 +77,10 @@ class LinagoraSidebarSliverGroupedTreeList<T> extends StatelessWidget {
     final rows = <_LinagoraSidebarGroupedTreeRow<T>>[];
 
     for (final group in groups) {
-      rows.add(
-        _LinagoraSidebarGroupedTreeRow.header(
-          id: ('sidebar_group_header', group.id),
-          header: group.header,
-        ),
-      );
+      rows.add(_LinagoraSidebarGroupedTreeRow.header(
+        id: ('sidebar_group_header', group.id),
+        header: group.header,
+      ));
       if (!group.expanded) continue;
 
       final entries = LinagoraSidebarTreeFlattener.flatten(

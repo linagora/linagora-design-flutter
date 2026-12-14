@@ -23,7 +23,11 @@ abstract final class LinagoraEventTextValues {
     return [
       for (final element in elements)
         if (element.text.isNotEmpty)
-          _value(element, onOpenLink: onOpenLink, onOpenEmail: onOpenEmail),
+          _value(
+            element,
+            onOpenLink: onOpenLink,
+            onOpenEmail: onOpenEmail,
+          ),
     ];
   }
 
@@ -35,7 +39,9 @@ abstract final class LinagoraEventTextValues {
     if (element is UrlElement) {
       return LinagoraEventValue.link(
         element.text,
-        onTap: onOpenLink == null ? null : () => onOpenLink(element.url),
+        onTap: onOpenLink == null
+            ? null
+            : () => onOpenLink(element.url),
       );
     }
     if (element is EmailElement) {

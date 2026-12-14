@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/images_picker/images_picker.dart';
 
-typedef IsSelectedNotifier = ValueNotifier<bool>;
+typedef IsSelectedNotifier =  ValueNotifier<bool>;
 
 typedef SelectedIndexNotifier = ValueNotifier<int>;
 
@@ -9,7 +9,7 @@ class AssetCounter extends ChangeNotifier {
   final ImagePickerMode imagePickerMode;
 
   AssetCounter({this.imagePickerMode = ImagePickerMode.multiple});
-
+  
   final Map<int, IsSelectedNotifier> _isSelectedMap = {};
 
   final Map<int, SelectedIndexNotifier> _selectedIndexMap = {};
@@ -68,15 +68,15 @@ class AssetCounter extends ChangeNotifier {
       notifyListeners();
     });
   }
-
+  
   void _updateLargerSelectedIndexes(int index) {
     int tmp = _selectedIndexMap[index]!.value;
-    for (final key in _selectedIndexMap.keys) {
+    for(final key in _selectedIndexMap.keys) {
       if (key == index) {
         _selectedIndexMap[key]!.value = 0;
       }
       if (_selectedIndexMap[key]!.value > tmp) {
-        _selectedIndexMap[key]!.value--;
+          _selectedIndexMap[key]!.value--;
       }
     }
   }
@@ -100,15 +100,13 @@ class AssetCounter extends ChangeNotifier {
   }
 
   List<int> get selectedIndexes {
-    return _selectedIndexMap.keys
-        .where((key) => _isSelectedMap[key]?.value ?? false)
-        .toList();
+    return _selectedIndexMap.keys.where(
+      (key) => _isSelectedMap[key]?.value ?? false
+    ).toList();
   }
 
   void removeAllSelectedItem() {
-    _isSelectedMap.values
-        .map((valueNotifier) => valueNotifier.value = false)
-        .toList();
+    _isSelectedMap.values.map((valueNotifier) => valueNotifier.value = false).toList();
   }
 
   void clear() {

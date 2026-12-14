@@ -37,7 +37,8 @@ class _LinagoraSidebarItemContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(style.itemBorderRadius);
-    final suppressInkFeedback = hasActiveAction || suppressRowInkFeedback;
+    final suppressInkFeedback =
+        hasActiveAction || suppressRowInkFeedback;
 
     return Semantics(
       // Text and InkWell already publish the label and button role.
@@ -186,7 +187,10 @@ class _SidebarItemRow extends StatelessWidget {
       children: [
         Expanded(
           child: expandControl == null || _expandControlOverhang == 0
-              ? _translatedIndentedContent(offset, expandControl: expandControl)
+              ? _translatedIndentedContent(
+                  offset,
+                  expandControl: expandControl,
+                )
               : LayoutBuilder(
                   builder: (context, constraints) => Stack(
                     children: [
@@ -254,7 +258,10 @@ class _SidebarItemRow extends StatelessWidget {
 }
 
 class _SidebarItemExpandControl extends StatelessWidget {
-  const _SidebarItemExpandControl({required this.item, required this.style});
+  const _SidebarItemExpandControl({
+    required this.item,
+    required this.style,
+  });
 
   final LinagoraSidebarItem item;
   final LinagoraSidebarStyle style;
@@ -360,13 +367,18 @@ class _SidebarItemLabel extends StatelessWidget {
     final control = expandControl;
     if (control == null && !reserveExpandControl) return title;
 
-    final double gap = math.max(0, style.itemSpacing - expandControlOverhang);
+    final double gap = math.max(
+      0,
+      style.itemSpacing - expandControlOverhang,
+    );
     return Row(
       children: [
         Flexible(child: title),
         SizedBox(width: gap),
         control ??
-            SizedBox(width: style.chevronSize + expandControlOverhang * 2),
+            SizedBox(
+              width: style.chevronSize + expandControlOverhang * 2,
+            ),
       ],
     );
   }
@@ -402,7 +414,10 @@ class _SidebarItemPositionedExpandControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double gap = math.max(0, style.itemSpacing - expandControlOverhang);
+    final double gap = math.max(
+      0,
+      style.itemSpacing - expandControlOverhang,
+    );
     final controlWidth = style.chevronSize + expandControlOverhang * 2;
     final double labelWidth = math.max(0, contentWidth - leadingWidth);
     final double maxTitleWidth = math.max(0, labelWidth - gap - controlWidth);
@@ -420,7 +435,10 @@ class _SidebarItemPositionedExpandControl extends StatelessWidget {
         0,
         labelWidth - titleWidth - gap - controlWidth,
       );
-      final visibleOffset = math.min(contentOffset.dx.abs(), availableOffset);
+      final visibleOffset = math.min(
+        contentOffset.dx.abs(),
+        availableOffset,
+      );
       return PositionedDirectional(
         start: leadingWidth + titleWidth + gap + visibleOffset,
         top: 0,

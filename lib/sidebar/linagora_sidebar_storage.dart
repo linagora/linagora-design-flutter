@@ -15,9 +15,8 @@ enum LinagoraSidebarStorageProgressState { normal, warning, full }
 enum LinagoraSidebarStorageStatusState { normal, warning, error }
 
 /// Reports activation of a storage trailing action.
-typedef OnLinagoraSidebarStorageTrailingActionPressed = FutureOr<void> Function(
-  LinagoraSidebarStorageActionDetails details,
-);
+typedef OnLinagoraSidebarStorageTrailingActionPressed =
+    FutureOr<void> Function(LinagoraSidebarStorageActionDetails details);
 
 /// Storage data supplied to a trailing-action callback.
 class LinagoraSidebarStorageActionDetails {

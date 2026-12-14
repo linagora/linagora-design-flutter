@@ -57,9 +57,9 @@ class LinagoraIconButton extends StatelessWidget {
     this.tapTargetSize = MaterialTapTargetSize.padded,
     this.visualDensity = VisualDensity.compact,
   }) : assert(
-         icon != null || iconWidget != null,
-         'Provide either icon or iconWidget',
-       );
+          icon != null || iconWidget != null,
+          'Provide either icon or iconWidget',
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,8 @@ class LinagoraIconButton extends StatelessWidget {
   }
 
   BoxConstraints _constraints(BuildContext context) {
-    if (Theme.of(context).useMaterial3 ||
+    if (
+        Theme.of(context).useMaterial3 ||
         tapTargetSize == MaterialTapTargetSize.shrinkWrap) {
       return const BoxConstraints();
     }

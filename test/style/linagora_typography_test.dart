@@ -91,7 +91,11 @@ void main() {
       final scale = LinagoraTypography.material();
 
       for (final entry in _expected.entries) {
-        _expectMetrics(scale.resolve(entry.key), entry.value, entry.key.name);
+        _expectMetrics(
+          scale.resolve(entry.key),
+          entry.value,
+          entry.key.name,
+        );
       }
     });
 
@@ -119,10 +123,10 @@ void main() {
         (scale.h5.fontSize, scale.body2.fontSize),
         (titleSemibold.fontSize, bodyMedium.fontSize),
       );
-      expect((
-        scale.h5.height,
-        scale.body2.height,
-      ), isNot((titleSemibold.height, bodyMedium.height)));
+      expect(
+        (scale.h5.height, scale.body2.height),
+        isNot((titleSemibold.height, bodyMedium.height)),
+      );
     });
 
     test('buttonMedium matches the label token it shares metrics with', () {
@@ -151,9 +155,8 @@ void main() {
         MaterialApp(
           theme: ThemeData(
             extensions: [
-              LinagoraTypography.material().copyWith(
-                overrides: {LinagoraTypographyVariant.h5: overridden},
-              ),
+              LinagoraTypography.material()
+                  .copyWith(overrides: {LinagoraTypographyVariant.h5: overridden}),
             ],
           ),
           home: Builder(
@@ -169,9 +172,8 @@ void main() {
       expect(read.body2, LinagoraTypography.material().body2);
     });
 
-    testWidgets('of() falls back when the theme registers nothing', (
-      tester,
-    ) async {
+    testWidgets('of() falls back when the theme registers nothing',
+        (tester) async {
       late LinagoraTypography read;
 
       await tester.pumpWidget(
@@ -191,9 +193,7 @@ void main() {
     test('lerp moves between two scales', () {
       final from = LinagoraTypography.material();
       final to = from.copyWith(
-        overrides: {
-          LinagoraTypographyVariant.h5: const TextStyle(fontSize: 32),
-        },
+        overrides: {LinagoraTypographyVariant.h5: const TextStyle(fontSize: 32)},
       );
 
       expect(from.lerp(to, 0).h5.fontSize, from.h5.fontSize);

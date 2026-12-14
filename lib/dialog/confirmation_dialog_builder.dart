@@ -237,13 +237,19 @@ class _BodyContent extends StatelessWidget {
     if (textContent.trim().isNotEmpty) {
       return Padding(
         padding: const EdgeInsetsDirectional.only(top: 32),
-        child: Text(textContent, style: textTheme.bodyMedium),
+        child: Text(
+          textContent,
+          style: textTheme.bodyMedium,
+        ),
       );
     } else if (listTextSpan != null) {
       return Padding(
         padding: const EdgeInsetsDirectional.only(top: 32),
         child: RichText(
-          text: TextSpan(style: textTheme.bodyMedium, children: listTextSpan),
+          text: TextSpan(
+            style: textTheme.bodyMedium,
+            children: listTextSpan,
+          ),
         ),
       );
     }
@@ -287,8 +293,7 @@ class _BodyContent extends StatelessWidget {
                 height: 48,
                 child: _ConfirmDialogButton(
                   label: confirmText,
-                  backgroundColor:
-                      confirmBackgroundButtonColor ??
+                  backgroundColor: confirmBackgroundButtonColor ??
                       LinagoraSysColors.material().primary,
                   textColor: confirmLabelButtonColor ?? Colors.white,
                   onTapAction: onConfirmButtonAction,
@@ -299,7 +304,11 @@ class _BodyContent extends StatelessWidget {
       );
     } else {
       return Padding(
-        padding: const EdgeInsetsDirectional.only(top: 44, start: 12, end: 12),
+        padding: const EdgeInsetsDirectional.only(
+          top: 44,
+          start: 12,
+          end: 12,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
@@ -322,8 +331,7 @@ class _BodyContent extends StatelessWidget {
                 height: 48,
                 child: _ConfirmDialogButton(
                   label: confirmText,
-                  backgroundColor:
-                      confirmBackgroundButtonColor ??
+                  backgroundColor: confirmBackgroundButtonColor ??
                       LinagoraSysColors.material().primary,
                   textColor: confirmLabelButtonColor ?? Colors.white,
                   onTapAction: onConfirmButtonAction,

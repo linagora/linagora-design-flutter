@@ -37,8 +37,7 @@ class ImagePicker {
   }) async {
     AssetPathEntity? assetPath;
 
-    final permission =
-        permissionStatus == PermissionStatus.granted ||
+    final permission = permissionStatus == PermissionStatus.granted ||
         permissionStatus == PermissionStatus.limited;
     if (permission) {
       final assetsPath = await getAllAssetPaths(
@@ -53,9 +52,7 @@ class ImagePicker {
     }
 
     Widget buildBodyBottomSheet(
-      AssetPathEntity? assetPathEntity,
-      ScrollController scrollController,
-    ) {
+        AssetPathEntity? assetPathEntity, ScrollController scrollController) {
       if (permissionStatus == PermissionStatus.permanentlyDenied ||
           permissionStatus == PermissionStatus.denied) {
         return PermissionNotAuthorizedWidget(
@@ -107,14 +104,12 @@ class ImagePicker {
                   padding: const EdgeInsets.only(left: 4.0, top: 12.0),
                   width: 100,
                   height: 100,
-                  child:
-                      cameraWidget ??
+                  child: cameraWidget ??
                       UseCameraWidget(
-                        backgroundImage: backgroundImageCamera,
-                        onPressed: onCameraPressed,
-                      ),
+                          backgroundImage: backgroundImageCamera,
+                          onPressed: onCameraPressed),
                 ),
-              ),
+              )
             ],
           );
         }
@@ -127,32 +122,31 @@ class ImagePicker {
     return showModalBottomSheet(
       context: context,
       backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16.0),
+      ),
       isScrollControlled: true,
       builder: (context) => Padding(
         padding: MediaQuery.viewInsetsOf(context),
         child: Stack(
           children: [
             DraggableScrollableSheet(
-              initialChildSize: initialChildSize,
-              minChildSize: minChildSize,
-              maxChildSize: maxChildSize,
-              expand: false,
-              builder:
-                  (BuildContext context, ScrollController scrollController) {
-                    return Column(
-                      children: [
-                        Expanded(
-                          child: buildBodyBottomSheet(
-                            assetPath,
-                            scrollController,
-                          ),
-                        ),
-                        expandedWidget ?? const SizedBox.shrink(),
-                      ],
-                    );
-                  },
-            ),
+                initialChildSize: initialChildSize,
+                minChildSize: minChildSize,
+                maxChildSize: maxChildSize,
+                expand: false,
+                builder:
+                    (BuildContext context, ScrollController scrollController) {
+                  return Column(
+                    children: [
+                      Expanded(
+                        child:
+                            buildBodyBottomSheet(assetPath, scrollController),
+                      ),
+                      expandedWidget ?? const SizedBox.shrink(),
+                    ],
+                  );
+                }),
             Positioned(
               bottom: 0,
               left: 0,

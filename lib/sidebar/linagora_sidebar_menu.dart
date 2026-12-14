@@ -225,7 +225,10 @@ class LinagoraSidebarMenu extends StatelessWidget {
 
     if (shrinkWrap || bodyOverlay == null) return body;
 
-    return Stack(fit: StackFit.expand, children: [body, bodyOverlay!]);
+    return Stack(
+      fit: StackFit.expand,
+      children: [body, bodyOverlay!],
+    );
   }
 
   List<Widget> _bodySlivers() {
@@ -233,8 +236,7 @@ class LinagoraSidebarMenu extends StatelessWidget {
       if (navigationItems.isNotEmpty)
         _inset(SliverList.list(children: navigationItems)),
       for (var index = 0; index < sections.length; index++) ...[
-        if (index > 0 || navigationItems.isNotEmpty)
-          _gap(layout.sectionSpacing),
+        if (index > 0 || navigationItems.isNotEmpty) _gap(layout.sectionSpacing),
         ..._sectionSlivers(sections[index]),
       ],
     ];

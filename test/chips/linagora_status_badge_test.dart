@@ -7,10 +7,7 @@ Widget _host(Widget child, {double width = 400}) {
   return MaterialApp(
     home: Scaffold(
       body: Center(
-        child: SizedBox(
-          width: width,
-          child: Center(child: child),
-        ),
+        child: SizedBox(width: width, child: Center(child: child)),
       ),
     ),
   );
@@ -77,7 +74,9 @@ Future<void> _dark(WidgetTester tester) async {
 Future<void> _ellipsizes(WidgetTester tester) async {
   const label = 'A very long state name that cannot fit in the badge';
   await tester.pumpWidget(
-    _host(const SizedBox(width: 120, child: LinagoraStatusBadge(label: label))),
+    _host(
+      const SizedBox(width: 120, child: LinagoraStatusBadge(label: label)),
+    ),
   );
 
   expect(tester.takeException(), isNull);
@@ -106,7 +105,10 @@ Future<void> _ellipsizesInRow(WidgetTester tester) async {
   );
 
   expect(tester.takeException(), isNull);
-  expect(tester.getSize(find.byType(LinagoraStatusBadge)).width, lessThan(360));
+  expect(
+    tester.getSize(find.byType(LinagoraStatusBadge)).width,
+    lessThan(360),
+  );
   expect(
     tester.renderObject<RenderParagraph>(find.text(label)).didExceedMaxLines,
     isTrue,

@@ -27,11 +27,10 @@ Widget linagoraStackedAvatarsUseCase(BuildContext context) {
   );
 
   final isDark = Theme.of(context).brightness == Brightness.dark;
-  final style =
-      (isDark
-              ? LinagoraStackedAvatarsStyle.dark()
-              : LinagoraStackedAvatarsStyle.material())
-          .copyWith(size: size);
+  final style = (isDark
+          ? LinagoraStackedAvatarsStyle.dark()
+          : LinagoraStackedAvatarsStyle.material())
+      .copyWith(size: size);
 
   return ColoredBox(
     color: style.ringColor,
@@ -59,7 +58,7 @@ Widget linagoraStackedAvatarsUseCase(BuildContext context) {
 
 /// Initials scaled to the avatar so they stay inside the circle.
 TextStyle _initialsStyle(double size) => TextStyle(
-  color: Colors.white,
-  fontSize: size * 0.44,
-  fontWeight: FontWeight.w600,
-);
+      color: Colors.white,
+      fontSize: size * 0.44,
+      fontWeight: FontWeight.w600,
+    );

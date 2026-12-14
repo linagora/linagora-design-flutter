@@ -111,10 +111,7 @@ Future<void> _lightTokens(WidgetTester tester) async {
   final cardRect = tester.getRect(find.byKey(_cardKey));
   expect(closeActionRect.size, const Size(32, 32));
   expect(cardRect.right - closeActionRect.right, 12);
-  expect(
-    tester.widget<InkResponse>(closeAction).customBorder,
-    isA<CircleBorder>(),
-  );
+  expect(tester.widget<InkResponse>(closeAction).customBorder, isA<CircleBorder>());
 
   final style = _buttonStyle(tester, 'Cancel');
   const states = <WidgetState>{};
@@ -154,7 +151,9 @@ Future<void> _lightTokens(WidgetTester tester) async {
   expect(shadow.blurRadius, 24);
 }
 
-Future<void> _confirmVariantSelection(WidgetTester tester) async {
+Future<void> _confirmVariantSelection(
+  WidgetTester tester,
+) async {
   await _pumpPopover(tester);
 
   const states = <WidgetState>{};
@@ -312,15 +311,13 @@ Future<void> _rtlContentInsetMatchesArrowSide(WidgetTester tester) async {
   final shape = _shape(tester);
   expect(shape.arrowSide, LinagoraSidebarPopoverArrowSide.end);
 
-  final padding =
-      tester
-              .widget<Padding>(
-                find.byWidgetPredicate(
-                  (w) => w is Padding && w.padding is EdgeInsetsDirectional,
-                ),
-              )
-              .padding
-          as EdgeInsetsDirectional;
+  final padding = tester
+      .widget<Padding>(
+        find.byWidgetPredicate(
+          (w) => w is Padding && w.padding is EdgeInsetsDirectional,
+        ),
+      )
+      .padding as EdgeInsetsDirectional;
   final resolved = padding.resolve(TextDirection.rtl);
 
   expect(resolved.right, 20, reason: 'arrow sits on the physical right');
@@ -345,11 +342,13 @@ Future<void> _popoverStyleOverridesApply(WidgetTester tester) async {
     _buttonStyle(tester, 'Cancel').backgroundColor?.resolve(states),
     const Color(0xFF112233),
   );
-  final buttonShape = _buttonStyle(
-    tester,
-    'Cancel',
-  ).shape?.resolve(states) as RoundedRectangleBorder?;
-  expect(buttonShape?.borderRadius, const BorderRadius.all(Radius.circular(2)));
+  final buttonShape =
+      _buttonStyle(tester, 'Cancel').shape?.resolve(states)
+          as RoundedRectangleBorder?;
+  expect(
+    buttonShape?.borderRadius,
+    const BorderRadius.all(Radius.circular(2)),
+  );
 }
 
 Future<void> _arrowAlignment(WidgetTester tester) async {
@@ -388,10 +387,10 @@ Future<void> _arrowAlignment(WidgetTester tester) async {
   );
   final popoverRect = tester.getRect(find.byKey(_cardKey));
   final shape = _shape(tester);
-  final arrowTipY = popoverRect.bottom - shape.arrowOffset - shape.arrowSize;
+  final arrowTipY =
+      popoverRect.bottom - shape.arrowOffset - shape.arrowSize;
   expect(arrowTipY, closeTo(triggerRect.center.dy, 0.01));
 }
-
 Future<void> _pumpPopover(
   WidgetTester tester, {
   Brightness brightness = Brightness.light,

@@ -34,7 +34,10 @@ Future<void> _tapTargetSize(
     ),
   );
 
-  expect(tester.getSize(find.byType(IconButton)), testCase.expectedSize);
+  expect(
+    tester.getSize(find.byType(IconButton)),
+    testCase.expectedSize,
+  );
 }
 
 Future<void> _customMaterialInteractionBoundary(WidgetTester tester) async {

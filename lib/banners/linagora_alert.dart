@@ -202,19 +202,19 @@ class LinagoraAlert extends StatelessWidget {
     this.titleMaxLines,
     this.actionMaxWidth = 160,
     this.actionsMaxWidthFraction = 0.5,
-  }) : assert(
-         actionsMaxWidthFraction > 0 && actionsMaxWidthFraction <= 1,
-         'Actions max width fraction must be within (0, 1]',
-       ),
-       assert(
-         messageMaxLines == null || messageMaxLines > 0,
-         'Message max lines must be positive',
-       ),
-       assert(
-         titleMaxLines == null || titleMaxLines > 0,
-         'Title max lines must be positive',
-       ),
-       assert(actionMaxWidth > 0, 'Action max width must be positive');
+  })  : assert(
+          actionsMaxWidthFraction > 0 && actionsMaxWidthFraction <= 1,
+          'Actions max width fraction must be within (0, 1]',
+        ),
+        assert(
+          messageMaxLines == null || messageMaxLines > 0,
+          'Message max lines must be positive',
+        ),
+        assert(
+          titleMaxLines == null || titleMaxLines > 0,
+          'Title max lines must be positive',
+        ),
+        assert(actionMaxWidth > 0, 'Action max width must be positive');
 
   bool get _hasTitle => title?.isNotEmpty ?? false;
 
@@ -284,7 +284,11 @@ class LinagoraAlert extends StatelessWidget {
                 const SizedBox(height: actionsSpacing),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: _buildTrailing(context, palette, constraints.maxWidth),
+                  child: _buildTrailing(
+                    context,
+                    palette,
+                    constraints.maxWidth,
+                  ),
                 ),
               ],
             );
@@ -292,7 +296,8 @@ class LinagoraAlert extends StatelessWidget {
           return Row(
             // An unbounded parent asks the alert to shrink-wrap instead of
             // filling a finite surface, so loose flex must replace Expanded.
-            mainAxisSize: hasBoundedWidth ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisSize:
+                hasBoundedWidth ? MainAxisSize.max : MainAxisSize.min,
             // Places the trailing cluster against the content block as a
             // whole, while the inner row keeps the icon on the first line.
             crossAxisAlignment: switch (actionsAlignment) {
@@ -323,8 +328,8 @@ class LinagoraAlert extends StatelessWidget {
   double _trailingMaxWidth(BoxConstraints constraints) {
     if (!constraints.maxWidth.isFinite) return double.infinity;
     final requested = constraints.maxWidth * actionsMaxWidthFraction;
-    final contentMinimum =
-        _minimumTextWidth + (showIcon ? iconSize + iconSpacing : 0);
+    final contentMinimum = _minimumTextWidth +
+        (showIcon ? iconSize + iconSpacing : 0);
     final available = math.max(
       0.0,
       constraints.maxWidth - actionsSpacing - contentMinimum,
@@ -335,8 +340,8 @@ class LinagoraAlert extends StatelessWidget {
 
   bool _shouldStackTrailing(BoxConstraints constraints) {
     if (!constraints.maxWidth.isFinite) return false;
-    final contentMinimum =
-        _minimumTextWidth + (showIcon ? iconSize + iconSpacing : 0);
+    final contentMinimum = _minimumTextWidth +
+        (showIcon ? iconSize + iconSpacing : 0);
     final trailingMinimum =
         (_hasAction
             ? _actionMinimumWidth(
@@ -421,11 +426,13 @@ class LinagoraAlert extends StatelessWidget {
   }
 
   IconData get _defaultIcon => switch (color) {
-    LinagoraAlertColor.primary || LinagoraAlertColor.secondary => Icons.info,
-    LinagoraAlertColor.error => Icons.error,
-    LinagoraAlertColor.warning => Icons.warning_rounded,
-    LinagoraAlertColor.success => Icons.check_circle,
-  };
+        LinagoraAlertColor.primary ||
+        LinagoraAlertColor.secondary =>
+          Icons.info,
+        LinagoraAlertColor.error => Icons.error,
+        LinagoraAlertColor.warning => Icons.warning_rounded,
+        LinagoraAlertColor.success => Icons.check_circle,
+      };
 
   bool get _centred => textAlignment == LinagoraAlertTextAlignment.center;
 
@@ -455,13 +462,12 @@ class LinagoraAlert extends StatelessWidget {
               children: [
                 Text(
                   title!,
-                  style: _titleStyle(context)
-                      .copyWith(color: palette.foreground),
+                  style:
+                      _titleStyle(context).copyWith(color: palette.foreground),
                   textAlign: textAlign,
                   maxLines: titleMaxLines,
-                  overflow: titleMaxLines == null
-                      ? null
-                      : TextOverflow.ellipsis,
+                  overflow:
+                      titleMaxLines == null ? null : TextOverflow.ellipsis,
                 ),
                 SizedBox(height: metrics.textSpacing),
                 message,
@@ -528,7 +534,10 @@ class LinagoraAlert extends StatelessWidget {
     final hasIcon = action.hasIcon;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final availableWidth = math.min(actionMaxWidth, constraints.maxWidth);
+        final availableWidth = math.min(
+          actionMaxWidth,
+          constraints.maxWidth,
+        );
         final rigidContentWidth =
             padding.horizontal +
             (hasIcon ? iconSize + LinagoraSpacing.base : 0);
@@ -560,9 +569,8 @@ class LinagoraAlert extends StatelessWidget {
           foregroundColor: palette.accent,
           backgroundColor: filled ? palette.actionBackground : null,
           disabledForegroundColor: LinagoraButton.disabledContentColor,
-          disabledBackgroundColor: filled
-              ? LinagoraButton.disabledContainerColor
-              : null,
+          disabledBackgroundColor:
+              filled ? LinagoraButton.disabledContainerColor : null,
           hoverBackgroundColor: filled ? palette.actionHoverBackground : null,
           hoverOverlayColor: filled ? null : palette.actionHoverBackground,
           tooltip: isLabelTruncated ? action.label : null,

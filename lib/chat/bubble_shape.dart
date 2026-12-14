@@ -27,10 +27,10 @@ class BubbleShape extends ShapeBorder {
 
   @override
   ShapeBorder scale(double t) => BubbleShape(
-    borderRadius: borderRadius * t,
-    side: side.scale(t),
-    tailDirection: tailDirection,
-  );
+        borderRadius: borderRadius * t,
+        side: side.scale(t),
+        tailDirection: tailDirection,
+      );
 
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>

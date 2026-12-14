@@ -14,22 +14,22 @@ class LinagoraTextTheme {
   static TextTheme material() => _material;
 
   static TextTheme _build(LinagoraTextStyle tokens) => TextTheme(
-    displayLarge: tokens.displayLarge,
-    displayMedium: tokens.displayMedium,
-    displaySmall: tokens.displaySmall,
-    headlineLarge: tokens.headlineLarge,
-    headlineMedium: tokens.headlineMedium,
-    headlineSmall: tokens.headlineSmall,
-    titleLarge: tokens.titleLarge,
-    titleMedium: tokens.titleMedium,
-    titleSmall: tokens.titleSmall,
-    labelLarge: tokens.labelLarge,
-    labelMedium: tokens.labelMedium,
-    labelSmall: tokens.labelSmall,
-    bodyLarge: tokens.bodyLarge,
-    bodyMedium: tokens.bodyMedium,
-    bodySmall: tokens.bodySmall,
-  ).apply(fontFamily: _fontFamily, package: _package);
+        displayLarge: tokens.displayLarge,
+        displayMedium: tokens.displayMedium,
+        displaySmall: tokens.displaySmall,
+        headlineLarge: tokens.headlineLarge,
+        headlineMedium: tokens.headlineMedium,
+        headlineSmall: tokens.headlineSmall,
+        titleLarge: tokens.titleLarge,
+        titleMedium: tokens.titleMedium,
+        titleSmall: tokens.titleSmall,
+        labelLarge: tokens.labelLarge,
+        labelMedium: tokens.labelMedium,
+        labelSmall: tokens.labelSmall,
+        bodyLarge: tokens.bodyLarge,
+        bodyMedium: tokens.bodyMedium,
+        bodySmall: tokens.bodySmall,
+      ).apply(fontFamily: _fontFamily, package: _package);
 }
 
 /// Material [TextTheme] is capped at 15 slot, the rest is
@@ -58,17 +58,16 @@ class LinagoraTextThemeExtension
     required this.bodyMedium4,
   });
 
-  static final LinagoraTextThemeExtension _material = _build(
-    LinagoraTextStyle.material(),
-  );
+  static final LinagoraTextThemeExtension _material =
+      _build(LinagoraTextStyle.material());
 
   factory LinagoraTextThemeExtension.material() => _material;
 
   static LinagoraTextThemeExtension _build(LinagoraTextStyle tokens) {
     TextStyle withFont(TextStyle style) => style.apply(
-      fontFamily: LinagoraTextTheme._fontFamily,
-      package: LinagoraTextTheme._package,
-    );
+          fontFamily: LinagoraTextTheme._fontFamily,
+          package: LinagoraTextTheme._package,
+        );
     return LinagoraTextThemeExtension(
       titleSemibold: withFont(tokens.titleSemibold),
       titleSmall2: withFont(tokens.titleSmall2),

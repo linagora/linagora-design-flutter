@@ -70,8 +70,7 @@ class MultipleAccountView extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         accounts[index].accountName,
@@ -95,14 +94,13 @@ class MultipleAccountView extends StatelessWidget {
                                     margin: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color:
-                                          LinagoraSysColors.material().primary,
+                                      color: LinagoraSysColors.material().primary,
                                     ),
                                     child: Icon(
                                       Icons.check,
                                       size: 18,
-                                      color: LinagoraSysColors.material()
-                                          .onPrimary,
+                                      color:
+                                          LinagoraSysColors.material().onPrimary,
                                     ),
                                   ),
                               ],
@@ -124,8 +122,7 @@ class MultipleAccountView extends StatelessWidget {
                                       Icon(
                                         Icons.settings_outlined,
                                         size: 18,
-                                        color: LinagoraSysColors.material()
-                                            .primary,
+                                        color: LinagoraSysColors.material().primary,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
@@ -140,15 +137,14 @@ class MultipleAccountView extends StatelessWidget {
                               ),
                             Padding(
                               padding: EdgeInsets.only(
-                                top: accounts[index].isActive ? 0 : 16,
-                              ),
+                                  top: accounts[index].isActive ? 0 : 16),
                               child: Divider(
                                 color: LinagoraStateLayer(
                                   LinagoraSysColors.material().surfaceTint,
                                 ).opacityLayer3,
                                 thickness: 1,
                               ),
-                            ),
+                            )
                           ],
                         ),
                       ),

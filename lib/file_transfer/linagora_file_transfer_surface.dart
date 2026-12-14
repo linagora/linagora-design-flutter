@@ -26,10 +26,8 @@ class LinagoraFileTransferSurface extends StatelessWidget {
     this.layout = LinagoraFileTransferLayout.wide,
     this.style,
     this.semanticLabel,
-    this.insetPadding = const EdgeInsetsDirectional.symmetric(
-      horizontal: 24,
-      vertical: 16,
-    ),
+    this.insetPadding =
+        const EdgeInsetsDirectional.symmetric(horizontal: 24, vertical: 16),
   });
 
   @override
@@ -47,26 +45,26 @@ class LinagoraFileTransferSurface extends StatelessWidget {
   }
 
   Widget _buildWide(LinagoraFileTransferStyle tokens) => Center(
-    child: Padding(
-      padding: insetPadding,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: tokens.maxWidth),
-        child: Material(
-          type: MaterialType.transparency,
-          child: DecoratedBox(
-            decoration: _decoration(
-              tokens,
-              BorderRadius.circular(tokens.surfaceRadius),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(tokens.surfaceRadius),
-              child: child,
+        child: Padding(
+          padding: insetPadding,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: tokens.maxWidth),
+            child: Material(
+              type: MaterialType.transparency,
+              child: DecoratedBox(
+                decoration: _decoration(
+                  tokens,
+                  BorderRadius.circular(tokens.surfaceRadius),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(tokens.surfaceRadius),
+                  child: child,
+                ),
+              ),
             ),
           ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget _buildCompact(LinagoraFileTransferStyle tokens) {
     final radius = BorderRadius.vertical(
@@ -93,9 +91,10 @@ class LinagoraFileTransferSurface extends StatelessWidget {
   BoxDecoration _decoration(
     LinagoraFileTransferStyle tokens,
     BorderRadius radius,
-  ) => BoxDecoration(
-    color: tokens.surfaceColor,
-    borderRadius: radius,
-    boxShadow: tokens.surfaceShadow,
-  );
+  ) =>
+      BoxDecoration(
+        color: tokens.surfaceColor,
+        borderRadius: radius,
+        boxShadow: tokens.surfaceShadow,
+      );
 }

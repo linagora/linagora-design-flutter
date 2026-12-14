@@ -5,24 +5,23 @@ import 'package:photo_manager/photo_manager.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 
 class VideoItemWidget extends StatelessWidget {
+
   final AssetEntity entity;
 
   final ThumbnailOption option;
 
   final bool isOriginal;
-
+  
   const VideoItemWidget({
-    super.key,
-    required this.entity,
-    required this.option,
+    super.key, 
+    required this.entity, 
+    required this.option, 
     required this.isOriginal,
   });
 
   @override
   Widget build(BuildContext context) {
-    final thumbnailSize = ThumbnailSize.square(
-      (option.size.width * MediaQuery.of(context).devicePixelRatio).toInt(),
-    );
+    final thumbnailSize = ThumbnailSize.square((option.size.width * MediaQuery.of(context).devicePixelRatio).toInt());
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -34,7 +33,9 @@ class VideoItemWidget extends StatelessWidget {
           fit: BoxFit.cover,
           filterQuality: FilterQuality.medium,
           errorBuilder: (context, error, stackTrace) {
-            return const Center(child: Icon(Icons.error));
+            return const Center(
+              child: Icon(Icons.error),
+            );
           },
           gaplessPlayback: true,
           isOriginal: isOriginal,
@@ -53,7 +54,11 @@ class VideoItemWidget extends StatelessWidget {
                 Colors.black.withOpacity(0.1),
                 Colors.black.withOpacity(0.5),
               ],
-              stops: const [0.75, 0.8, 1],
+              stops: const [
+                0.75,
+                0.8,
+                1,
+              ],
             ),
           ),
           child: Text(

@@ -5,17 +5,14 @@ import 'package:linagora_design_flutter/images_picker/items/image_item_widget.da
 import 'package:linagora_design_flutter/images_picker/items/video_item_widget.dart';
 import 'package:photo_manager/photo_manager.dart';
 
-typedef AssetItemBuilder = Widget Function(
-  AssetEntity entity,
-  ThumbnailOption option,
-  bool isOriginal,
-);
+typedef AssetItemBuilder = Widget Function(AssetEntity entity, ThumbnailOption option, bool isOriginal); 
 
 class ImagePickerItemWidget extends StatefulWidget {
+
   final AssetEntity entity;
 
   final ThumbnailOption option;
-
+  
   final GestureTapCallback? onTap;
 
   final bool isOriginal;
@@ -46,8 +43,8 @@ class ImagePickerItemWidget extends StatefulWidget {
   State<ImagePickerItemWidget> createState() => _ImagePickerItemWidgetState();
 }
 
-class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
-    with SingleTickerProviderStateMixin {
+class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget> with SingleTickerProviderStateMixin {
+
   late final AnimationController _animationController = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 200),
@@ -66,13 +63,9 @@ class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
   void initState() {
     super.initState();
     assetCounter = widget.assetCounter;
-    cardinalNumberNotifier = ValueNotifier(
-      widget.assetCounter.getSelectedIndexAt(widget.index),
-    );
+    cardinalNumberNotifier = ValueNotifier(widget.assetCounter.getSelectedIndexAt(widget.index));
     assetCounter.registerListenerAtSelectedIndex(widget.index, () {
-      cardinalNumberNotifier.value = assetCounter.getSelectedIndexAt(
-        widget.index,
-      );
+      cardinalNumberNotifier.value = assetCounter.getSelectedIndexAt(widget.index);
     });
   }
 
@@ -84,9 +77,9 @@ class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
 
   void _onSelectedAsset() {
     assetCounter.isSelected(widget.index)
-        ? _animationController.reverse()
-        : _animationController.forward();
-
+      ? _animationController.reverse()
+      : _animationController.forward();
+    
     assetCounter.toggleAssetSelection(widget.index);
   }
 
@@ -108,9 +101,7 @@ class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
           },
           child: Container(
             decoration: BoxDecoration(
-              color:
-                  widget.backgroundColor ??
-                  Theme.of(context).colorScheme.surface,
+              color: widget.backgroundColor ?? Theme.of(context).colorScheme.surface,
               borderRadius: const BorderRadius.all(Radius.circular(4.0)),
             ),
             margin: const EdgeInsets.all(2.0),
@@ -125,7 +116,7 @@ class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
                 ),
               ),
             ),
-          ),
+          )
         ),
         Positioned(
           top: 6.0,
@@ -140,7 +131,7 @@ class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
                 return SelectedAssetWidget(
                   cardinalNumber: cardinalNumberNotifier.value,
                 );
-              },
+              }
             ),
           ),
         ),
@@ -149,34 +140,35 @@ class _ImagePickerItemWidgetState extends State<ImagePickerItemWidget>
   }
 
   Widget itemWidgetFactory({
-    required AssetEntity entity,
+    required AssetEntity entity, 
     required ThumbnailOption option,
     required bool isOriginal,
     AssetItemBuilder? assetItemBuilder,
   }) {
     switch (entity.type) {
       case AssetType.video:
-        return assetItemBuilder?.call(entity, option, isOriginal) ??
-            VideoItemWidget(
-              entity: entity,
-              option: option,
-              isOriginal: isOriginal,
-            );
+        return assetItemBuilder?.call(entity, option, isOriginal) ?? VideoItemWidget(
+          entity: entity,
+          option: option,
+          isOriginal: isOriginal,
+        );
       case AssetType.other:
       case AssetType.image:
       case AssetType.audio:
-        return assetItemBuilder?.call(entity, option, isOriginal) ??
-            ImageItemWidget(
-              entity: entity,
-              option: option,
-              isOriginal: isOriginal,
-            );
+        return assetItemBuilder?.call(entity, option, isOriginal) ?? ImageItemWidget(
+          entity: entity, 
+          option: option, 
+          isOriginal: isOriginal,
+      );
     }
   }
 }
 
 class SelectedAssetWidget extends StatefulWidget {
-  const SelectedAssetWidget({super.key, required this.cardinalNumber});
+  const SelectedAssetWidget({
+    super.key,
+    required this.cardinalNumber,
+  });
 
   final int cardinalNumber;
 
@@ -184,8 +176,8 @@ class SelectedAssetWidget extends StatefulWidget {
   State<SelectedAssetWidget> createState() => _SelectedAssetWidgetState();
 }
 
-class _SelectedAssetWidgetState extends State<SelectedAssetWidget>
-    with SingleTickerProviderStateMixin {
+class _SelectedAssetWidgetState extends State<SelectedAssetWidget> with SingleTickerProviderStateMixin {
+
   late final AnimationController _controller = AnimationController(
     reverseDuration: const Duration(milliseconds: 500),
     duration: const Duration(milliseconds: 500),
@@ -221,37 +213,38 @@ class _SelectedAssetWidgetState extends State<SelectedAssetWidget>
   @override
   Widget build(BuildContext context) {
     selectImage();
-
+    
     return Container(
       width: 20,
       height: 20,
       decoration: ShapeDecoration(
-        color: Colors.transparent,
+        color:Colors.transparent,
         shape: CircleBorder(
           side: BorderSide(
             width: isSelected ? 1 : 2,
             color: Theme.of(context).colorScheme.surfaceVariant,
-          ),
-        ),
+          )
+        )
       ),
       child: ScaleTransition(
         scale: _animation,
         child: isSelected
-            ? Container(
-                padding: const EdgeInsets.all(1.0),
-                decoration: ShapeDecoration(
-                  color: Theme.of(context).colorScheme.primary,
-                  shape: const CircleBorder(),
+          ? Container(
+              padding: const EdgeInsets.all(1.0),
+              decoration: ShapeDecoration(
+                color: Theme.of(context).colorScheme.primary,
+                shape: const CircleBorder()
+              ),
+              alignment: Alignment.center,
+              child: AutoSizeText(
+                "${widget.cardinalNumber}", 
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.surface,
                 ),
-                alignment: Alignment.center,
-                child: AutoSizeText(
-                  "${widget.cardinalNumber}",
-                  style: Theme.of(context).textTheme.labelLarge
-                      ?.copyWith(color: Theme.of(context).colorScheme.surface),
-                  minFontSize: 8,
-                ),
-              )
-            : null,
+                minFontSize: 8,
+              ),
+            )
+          : null,
       ),
     );
   }

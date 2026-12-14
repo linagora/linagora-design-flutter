@@ -128,8 +128,7 @@ class _LinagoraSegmentedTabsState<T> extends State<LinagoraSegmentedTabs<T>> {
 
   bool get _showsKeyboardFocus {
     if (!_focused || _suppressFocusHighlight) return false;
-    return FocusManager.instance.highlightMode ==
-        FocusHighlightMode.traditional;
+    return FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
   }
 
   int get _selectedIndex =>

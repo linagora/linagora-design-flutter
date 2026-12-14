@@ -27,7 +27,6 @@ class LinagoraFileTransferStyle {
   final EdgeInsetsGeometry descriptionPadding;
   final EdgeInsetsGeometry rowPadding;
   final EdgeInsetsGeometry cancelPadding;
-
   /// Padding around the footer Cancel, separate from the header's.
   final EdgeInsetsGeometry footerPadding;
 
@@ -64,16 +63,13 @@ class LinagoraFileTransferStyle {
 
   /// Gap between the chip and the status label (wide).
   final double itemGap;
-
   /// Gap after the status label: before the bar (wide) or the close (compact).
   final double labelTrailingGap;
-
   /// Gap between the wide bar and the row close.
   final double barEndGap;
   final double closeButtonSize;
   final double rowCloseIconSize;
   final double headerCloseIconSize;
-
   /// Tint of the row and header ✕, which the asset would otherwise draw blue-grey.
   final Color closeIconColor;
 
@@ -126,12 +122,13 @@ class LinagoraFileTransferStyle {
     double lineHeight,
     FontWeight weight,
     Color color,
-  ) => _baseText.copyWith(
-    fontSize: size,
-    height: lineHeight / size,
-    fontWeight: weight,
-    color: color,
-  );
+  ) =>
+      _baseText.copyWith(
+        fontSize: size,
+        height: lineHeight / size,
+        fontWeight: weight,
+        color: color,
+      );
 
   static final TextStyle _body = _text(16, 20, FontWeight.w500, _secondaryText);
 
@@ -208,12 +205,8 @@ class LinagoraFileTransferStyle {
   /// Mobile sheet: rounder surface, smaller title and status label.
   static final LinagoraFileTransferStyle _compact = _wide.copyWith(
     surfaceRadius: 14,
-    titleTextStyle: _text(
-      16,
-      21,
-      FontWeight.w600,
-      _titleColor,
-    ).copyWith(letterSpacing: 0.15),
+    titleTextStyle: _text(16, 21, FontWeight.w600, _titleColor)
+        .copyWith(letterSpacing: 0.15),
     statusTextStyle: _text(13, 16, FontWeight.w400, _secondaryText),
     statusLabelWidth: 64,
     headerPadding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
@@ -228,7 +221,8 @@ class LinagoraFileTransferStyle {
 
   factory LinagoraFileTransferStyle.forLayout(
     LinagoraFileTransferLayout layout,
-  ) => layout == LinagoraFileTransferLayout.wide ? _wide : _compact;
+  ) =>
+      layout == LinagoraFileTransferLayout.wide ? _wide : _compact;
 
   LinagoraFileTransferStyle copyWith({
     Color? surfaceColor,
@@ -267,89 +261,91 @@ class LinagoraFileTransferStyle {
     double? rowCloseIconSize,
     double? headerCloseIconSize,
     Color? closeIconColor,
-  }) => LinagoraFileTransferStyle(
-    surfaceColor: surfaceColor ?? this.surfaceColor,
-    surfaceRadius: surfaceRadius ?? this.surfaceRadius,
-    surfaceShadow: surfaceShadow ?? this.surfaceShadow,
-    maxWidth: maxWidth ?? this.maxWidth,
-    maxListHeight: maxListHeight ?? this.maxListHeight,
-    headerPadding: headerPadding ?? this.headerPadding,
-    descriptionPadding: descriptionPadding ?? this.descriptionPadding,
-    rowPadding: rowPadding ?? this.rowPadding,
-    cancelPadding: cancelPadding ?? this.cancelPadding,
-    footerPadding: footerPadding ?? this.footerPadding,
-    titleTextStyle: titleTextStyle ?? this.titleTextStyle,
-    bodyTextStyle: bodyTextStyle ?? this.bodyTextStyle,
-    emphasisTextStyle: emphasisTextStyle ?? this.emphasisTextStyle,
-    statusTextStyle: statusTextStyle ?? this.statusTextStyle,
-    statusLabelWidth: statusLabelWidth ?? this.statusLabelWidth,
-    fileNameTextStyle: fileNameTextStyle ?? this.fileNameTextStyle,
-    cancelTextStyle: cancelTextStyle ?? this.cancelTextStyle,
-    chipWidth: chipWidth ?? this.chipWidth,
-    chipRadius: chipRadius ?? this.chipRadius,
-    chipPadding: chipPadding ?? this.chipPadding,
-    chipBackgroundColor: chipBackgroundColor ?? this.chipBackgroundColor,
-    chipBorderColor: chipBorderColor ?? this.chipBorderColor,
-    barHeight: barHeight ?? this.barHeight,
-    barRadius: barRadius ?? this.barRadius,
-    barTrackColor: barTrackColor ?? this.barTrackColor,
-    barColor: barColor ?? this.barColor,
-    progressAnimationDuration:
-        progressAnimationDuration ?? this.progressAnimationDuration,
-    compactBarPadding: compactBarPadding ?? this.compactBarPadding,
-    compactBarGap: compactBarGap ?? this.compactBarGap,
-    itemGap: itemGap ?? this.itemGap,
-    labelTrailingGap: labelTrailingGap ?? this.labelTrailingGap,
-    barEndGap: barEndGap ?? this.barEndGap,
-    closeButtonSize: closeButtonSize ?? this.closeButtonSize,
-    rowCloseIconSize: rowCloseIconSize ?? this.rowCloseIconSize,
-    headerCloseIconSize: headerCloseIconSize ?? this.headerCloseIconSize,
-    closeIconColor: closeIconColor ?? this.closeIconColor,
-  );
+  }) =>
+      LinagoraFileTransferStyle(
+        surfaceColor: surfaceColor ?? this.surfaceColor,
+        surfaceRadius: surfaceRadius ?? this.surfaceRadius,
+        surfaceShadow: surfaceShadow ?? this.surfaceShadow,
+        maxWidth: maxWidth ?? this.maxWidth,
+        maxListHeight: maxListHeight ?? this.maxListHeight,
+        headerPadding: headerPadding ?? this.headerPadding,
+        descriptionPadding: descriptionPadding ?? this.descriptionPadding,
+        rowPadding: rowPadding ?? this.rowPadding,
+        cancelPadding: cancelPadding ?? this.cancelPadding,
+        footerPadding: footerPadding ?? this.footerPadding,
+        titleTextStyle: titleTextStyle ?? this.titleTextStyle,
+        bodyTextStyle: bodyTextStyle ?? this.bodyTextStyle,
+        emphasisTextStyle: emphasisTextStyle ?? this.emphasisTextStyle,
+        statusTextStyle: statusTextStyle ?? this.statusTextStyle,
+        statusLabelWidth: statusLabelWidth ?? this.statusLabelWidth,
+        fileNameTextStyle: fileNameTextStyle ?? this.fileNameTextStyle,
+        cancelTextStyle: cancelTextStyle ?? this.cancelTextStyle,
+        chipWidth: chipWidth ?? this.chipWidth,
+        chipRadius: chipRadius ?? this.chipRadius,
+        chipPadding: chipPadding ?? this.chipPadding,
+        chipBackgroundColor: chipBackgroundColor ?? this.chipBackgroundColor,
+        chipBorderColor: chipBorderColor ?? this.chipBorderColor,
+        barHeight: barHeight ?? this.barHeight,
+        barRadius: barRadius ?? this.barRadius,
+        barTrackColor: barTrackColor ?? this.barTrackColor,
+        barColor: barColor ?? this.barColor,
+        progressAnimationDuration:
+            progressAnimationDuration ?? this.progressAnimationDuration,
+        compactBarPadding: compactBarPadding ?? this.compactBarPadding,
+        compactBarGap: compactBarGap ?? this.compactBarGap,
+        itemGap: itemGap ?? this.itemGap,
+        labelTrailingGap: labelTrailingGap ?? this.labelTrailingGap,
+        barEndGap: barEndGap ?? this.barEndGap,
+        closeButtonSize: closeButtonSize ?? this.closeButtonSize,
+        rowCloseIconSize: rowCloseIconSize ?? this.rowCloseIconSize,
+        headerCloseIconSize: headerCloseIconSize ?? this.headerCloseIconSize,
+        closeIconColor: closeIconColor ?? this.closeIconColor,
+      );
 
   List<Object> get _props => [
-    surfaceColor,
-    surfaceRadius,
-    Object.hashAll(surfaceShadow),
-    maxWidth,
-    maxListHeight,
-    headerPadding,
-    descriptionPadding,
-    rowPadding,
-    cancelPadding,
-    footerPadding,
-    titleTextStyle,
-    bodyTextStyle,
-    emphasisTextStyle,
-    statusTextStyle,
-    statusLabelWidth,
-    fileNameTextStyle,
-    cancelTextStyle,
-    chipWidth,
-    chipRadius,
-    chipPadding,
-    chipBackgroundColor,
-    chipBorderColor,
-    barHeight,
-    barRadius,
-    barTrackColor,
-    barColor,
-    progressAnimationDuration,
-    compactBarPadding,
-    compactBarGap,
-    itemGap,
-    labelTrailingGap,
-    barEndGap,
-    closeButtonSize,
-    rowCloseIconSize,
-    headerCloseIconSize,
-    closeIconColor,
-  ];
+        surfaceColor,
+        surfaceRadius,
+        Object.hashAll(surfaceShadow),
+        maxWidth,
+        maxListHeight,
+        headerPadding,
+        descriptionPadding,
+        rowPadding,
+        cancelPadding,
+        footerPadding,
+        titleTextStyle,
+        bodyTextStyle,
+        emphasisTextStyle,
+        statusTextStyle,
+        statusLabelWidth,
+        fileNameTextStyle,
+        cancelTextStyle,
+        chipWidth,
+        chipRadius,
+        chipPadding,
+        chipBackgroundColor,
+        chipBorderColor,
+        barHeight,
+        barRadius,
+        barTrackColor,
+        barColor,
+        progressAnimationDuration,
+        compactBarPadding,
+        compactBarGap,
+        itemGap,
+        labelTrailingGap,
+        barEndGap,
+        closeButtonSize,
+        rowCloseIconSize,
+        headerCloseIconSize,
+        closeIconColor,
+      ];
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is LinagoraFileTransferStyle && listEquals(_props, other._props);
+      other is LinagoraFileTransferStyle &&
+          listEquals(_props, other._props);
 
   @override
   int get hashCode => Object.hashAll(_props);

@@ -2,10 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
 void main() {
-  test(
-    'flattens only expanded descendants with their visual depth',
-    _expandedTree,
-  );
+  test('flattens only expanded descendants with their visual depth', _expandedTree);
   test('preserves root and sibling order', _siblingOrder);
   test('maps IDs into a product-provided namespace', _namespaceIds);
   test('accepts an empty or childless tree', _degenerateTrees);
@@ -40,12 +37,7 @@ void _expandedTree() {
     initialDepth: 1,
   );
 
-  expect(entries.map((entry) => entry.id), [
-    'root',
-    'expanded',
-    'leaf',
-    'collapsed',
-  ]);
+  expect(entries.map((entry) => entry.id), ['root', 'expanded', 'leaf', 'collapsed']);
   expect(entries.map((entry) => entry.depth), [1, 2, 3, 2]);
 }
 
@@ -60,12 +52,10 @@ void _siblingOrder() {
     adapter: _adapter,
   );
 
-  expect(entries.map((entry) => entry.id), [
-    'first',
-    'first-child',
-    'second',
-    'second-child',
-  ]);
+  expect(
+    entries.map((entry) => entry.id),
+    ['first', 'first-child', 'second', 'second-child'],
+  );
 }
 
 void _namespaceIds() {
@@ -113,7 +103,10 @@ void _duplicateIds() {
 }
 
 void _deepTree() {
-  final root = _TreeNode('0', children: List<_TreeNode>.empty(growable: true));
+  final root = _TreeNode(
+    '0',
+    children: List<_TreeNode>.empty(growable: true),
+  );
   var parent = root;
   for (var depth = 1; depth < 10000; depth++) {
     final child = _TreeNode('$depth', children: []);

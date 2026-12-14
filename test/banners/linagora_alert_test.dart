@@ -18,9 +18,7 @@ void main() {
         // Scrollable so a deliberately narrow alert, which wraps tall, is
         // measured at its natural height instead of against the test surface.
         body: SingleChildScrollView(
-          child: Center(
-            child: SizedBox(width: width, child: child),
-          ),
+          child: Center(child: SizedBox(width: width, child: child)),
         ),
       ),
     );
@@ -56,9 +54,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('renders the title above the message when given', (
-      tester,
-    ) async {
+    testWidgets('renders the title above the message when given',
+        (tester) async {
       await tester.pumpWidget(
         host(const LinagoraAlert(title: 'Heads up', message: 'Body')),
       );
@@ -78,9 +75,8 @@ void main() {
       expect(find.byType(Text), findsOneWidget);
     });
 
-    testWidgets('shows the severity glyph by default and drops it on request', (
-      tester,
-    ) async {
+    testWidgets('shows the severity glyph by default and drops it on request',
+        (tester) async {
       await tester.pumpWidget(host(const LinagoraAlert(message: 'Body')));
       expect(find.byIcon(Icons.error), findsOneWidget);
 
@@ -111,9 +107,8 @@ void main() {
       }
     });
 
-    testWidgets('an explicit icon overrides the severity glyph', (
-      tester,
-    ) async {
+    testWidgets('an explicit icon overrides the severity glyph',
+        (tester) async {
       await tester.pumpWidget(
         host(const LinagoraAlert(message: 'Body', icon: Icons.lock)),
       );
@@ -122,9 +117,8 @@ void main() {
       expect(find.byIcon(Icons.error), findsNothing);
     });
 
-    testWidgets('an icon widget replaces the glyph and is sized to the token', (
-      tester,
-    ) async {
+    testWidgets('an icon widget replaces the glyph and is sized to the token',
+        (tester) async {
       await tester.pumpWidget(
         host(const LinagoraAlert(message: 'Body', iconWidget: FlutterLogo())),
       );
@@ -137,17 +131,16 @@ void main() {
       );
     });
 
-    testWidgets('the leading glyph matches the design at 16px', (tester) async {
+    testWidgets('the leading glyph matches the design at 16px',
+        (tester) async {
       await tester.pumpWidget(host(const LinagoraAlert(message: 'Body')));
 
       expect(tester.widget<Icon>(find.byIcon(Icons.error)).size, 16);
     });
 
-    testWidgets('max lines ellipsize instead of wrapping freely', (
-      tester,
-    ) async {
-      const long =
-          'A very long alert message that would otherwise wrap over '
+    testWidgets('max lines ellipsize instead of wrapping freely',
+        (tester) async {
+      const long = 'A very long alert message that would otherwise wrap over '
           'several lines inside a narrow container.';
       await tester.pumpWidget(
         host(
@@ -168,9 +161,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('an unbounded message wraps rather than truncating', (
-      tester,
-    ) async {
+    testWidgets('an unbounded message wraps rather than truncating',
+        (tester) async {
       await tester.pumpWidget(host(const LinagoraAlert(message: 'Body')));
 
       final text = tester.widget<Text>(find.text('Body'));
@@ -180,14 +172,16 @@ void main() {
   });
 
   group('trailing controls', () {
-    testWidgets('an explicit null callback keeps a disabled action visible', (
-      tester,
-    ) async {
+    testWidgets('an explicit null callback keeps a disabled action visible',
+        (tester) async {
       await tester.pumpWidget(
         host(
           const LinagoraAlert(
             message: 'Body',
-            action: LinagoraAlertAction(label: 'Not spam', onPressed: null),
+            action: LinagoraAlertAction(
+              label: 'Not spam',
+              onPressed: null,
+            ),
           ),
         ),
       );
@@ -205,9 +199,8 @@ void main() {
       expect(action.onPressed, isNull);
     });
 
-    testWidgets('a secondary action works without a primary action', (
-      tester,
-    ) async {
+    testWidgets('a secondary action works without a primary action',
+        (tester) async {
       var secondary = 0;
       await tester.pumpWidget(
         host(
@@ -268,7 +261,10 @@ void main() {
         host(
           LinagoraAlert(
             message: 'Body',
-            action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+            action: LinagoraAlertAction(
+              label: 'Not spam',
+              onPressed: () {},
+            ),
             secondaryAction: LinagoraAlertAction(
               label: 'Report',
               onPressed: () {},
@@ -316,9 +312,7 @@ void main() {
         host(LinagoraAlert(message: 'Body', onClose: () {})),
       );
       expect(
-        tester
-            .widget<LinagoraIconButton>(find.byType(LinagoraIconButton))
-            .tooltip,
+        tester.widget<LinagoraIconButton>(find.byType(LinagoraIconButton)).tooltip,
         'Dismiss',
       );
 
@@ -332,16 +326,13 @@ void main() {
         ),
       );
       expect(
-        tester
-            .widget<LinagoraIconButton>(find.byType(LinagoraIconButton))
-            .tooltip,
+        tester.widget<LinagoraIconButton>(find.byType(LinagoraIconButton)).tooltip,
         'Fermer',
       );
     });
 
-    testWidgets('the action button honours the minimum height token', (
-      tester,
-    ) async {
+    testWidgets('the action button honours the minimum height token',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
@@ -374,9 +365,8 @@ void main() {
       expect(find.byIcon(Icons.shield), findsOneWidget);
     });
 
-    testWidgets('an action icon widget replaces and sizes the icon glyph', (
-      tester,
-    ) async {
+    testWidgets('an action icon widget replaces and sizes the icon glyph',
+        (tester) async {
       const iconKey = Key('action-icon-widget');
       await tester.pumpWidget(
         host(
@@ -386,7 +376,10 @@ void main() {
               label: 'Not spam',
               onPressed: () {},
               icon: Icons.shield,
-              iconWidget: const SizedBox.square(key: iconKey, dimension: 8),
+              iconWidget: const SizedBox.square(
+                key: iconKey,
+                dimension: 8,
+              ),
             ),
           ),
         ),
@@ -400,14 +393,16 @@ void main() {
       );
     });
 
-    testWidgets('a fully visible action has no tooltip repeating its label', (
-      tester,
-    ) async {
+    testWidgets('a fully visible action has no tooltip repeating its label',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
             message: 'Body',
-            action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+            action: LinagoraAlertAction(
+              label: 'Not spam',
+              onPressed: () {},
+            ),
             secondaryAction: LinagoraAlertAction(
               label: 'Report',
               onPressed: () {},
@@ -424,15 +419,17 @@ void main() {
       }
     });
 
-    testWidgets('a truncated action exposes its full label in a tooltip', (
-      tester,
-    ) async {
+    testWidgets('a truncated action exposes its full label in a tooltip',
+        (tester) async {
       const label = 'Report this message as not spam';
       await tester.pumpWidget(
         host(
           LinagoraAlert(
             message: 'Body',
-            action: LinagoraAlertAction(label: label, onPressed: () {}),
+            action: LinagoraAlertAction(
+              label: label,
+              onPressed: () {},
+            ),
             actionMaxWidth: 80,
           ),
         ),
@@ -447,9 +444,8 @@ void main() {
   });
 
   group('layout', () {
-    testWidgets('container carries the radius and padding tokens', (
-      tester,
-    ) async {
+    testWidgets('container carries the radius and padding tokens',
+        (tester) async {
       await tester.pumpWidget(host(const LinagoraAlert(message: 'Body')));
 
       expect(
@@ -472,15 +468,13 @@ void main() {
       expect(titleLeft - iconRight, closeTo(LinagoraAlert.iconSpacing, 0.01));
     });
 
-    testWidgets('the icon aligns to the first line, not the block centre', (
-      tester,
-    ) async {
+    testWidgets('the icon aligns to the first line, not the block centre',
+        (tester) async {
       await tester.pumpWidget(
         host(
           const LinagoraAlert(
             title: 'Heads up',
-            message:
-                'A message long enough to wrap onto a second line inside '
+            message: 'A message long enough to wrap onto a second line inside '
                 'this narrow alert container.',
           ),
           width: 320,
@@ -492,16 +486,18 @@ void main() {
       expect(icon, closeTo(title, 1));
     });
 
-    testWidgets('a titled alert matches the design height at full width', (
-      tester,
-    ) async {
+    testWidgets('a titled alert matches the design height at full width',
+        (tester) async {
       Future<double> heightOf(LinagoraAlertSize size) async {
         await tester.pumpWidget(
           host(
             LinagoraAlert(
               title: 'This message may be dangerous',
               message: 'This message contains a suspicious link.',
-              action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+              action: LinagoraAlertAction(
+                label: 'Not spam',
+                onPressed: () {},
+              ),
               size: size,
             ),
             width: 1141,
@@ -520,18 +516,19 @@ void main() {
       expect(normal - compact, closeTo(12, 0.01));
     });
 
-    testWidgets('actions alignment moves the cluster within the block', (
-      tester,
-    ) async {
+    testWidgets('actions alignment moves the cluster within the block',
+        (tester) async {
       Future<double> actionCentre(LinagoraAlertActionsAlignment value) async {
         await tester.pumpWidget(
           host(
             LinagoraAlert(
               title: 'Heads up',
-              message:
-                  'A message long enough to wrap onto a second line '
+              message: 'A message long enough to wrap onto a second line '
                   'inside this narrow alert container.',
-              action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+              action: LinagoraAlertAction(
+                label: 'Not spam',
+                onPressed: () {},
+              ),
               actionsAlignment: value,
             ),
             width: 360,
@@ -548,9 +545,8 @@ void main() {
       expect(centre, lessThan(bottom));
     });
 
-    testWidgets('centred text alignment centres the title and message', (
-      tester,
-    ) async {
+    testWidgets('centred text alignment centres the title and message',
+        (tester) async {
       await tester.pumpWidget(
         host(
           const LinagoraAlert(
@@ -579,15 +575,13 @@ void main() {
       expect(tester.getSize(find.byType(LinagoraAlert)).width, 420);
     });
 
-    testWidgets('a long action label does not overflow a narrow alert', (
-      tester,
-    ) async {
+    testWidgets('a long action label does not overflow a narrow alert',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
             title: 'This message may be dangerous',
-            message:
-                'This message contains a suspicious link. Do not click '
+            message: 'This message contains a suspicious link. Do not click '
                 'it, reply, or share personal information.',
             action: LinagoraAlertAction(
               label: 'Report this as not spam right now',
@@ -602,9 +596,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('an action icon does not overflow a narrow alert', (
-      tester,
-    ) async {
+    testWidgets('an action icon does not overflow a narrow alert',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
@@ -623,14 +616,16 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('both actions and a dismiss control fit a narrow alert', (
-      tester,
-    ) async {
+    testWidgets('both actions and a dismiss control fit a narrow alert',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
             message: 'This message contains a suspicious link.',
-            action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+            action: LinagoraAlertAction(
+              label: 'Not spam',
+              onPressed: () {},
+            ),
             secondaryAction: LinagoraAlertAction(
               label: 'Report phishing',
               onPressed: () {},
@@ -644,38 +639,35 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets(
-      'moves trailing controls below content when width is critical',
-      (tester) async {
-        await tester.pumpWidget(
-          host(
-            LinagoraAlert(
-              message: 'Body',
-              action: LinagoraAlertAction(
-                label: 'Primary action',
-                onPressed: () {},
-              ),
-              secondaryAction: LinagoraAlertAction(
-                label: 'Secondary action',
-                onPressed: () {},
-              ),
-              onClose: () {},
+    testWidgets('moves trailing controls below content when width is critical',
+        (tester) async {
+      await tester.pumpWidget(
+        host(
+          LinagoraAlert(
+            message: 'Body',
+            action: LinagoraAlertAction(
+              label: 'Primary action',
+              onPressed: () {},
             ),
-            width: 120,
+            secondaryAction: LinagoraAlertAction(
+              label: 'Secondary action',
+              onPressed: () {},
+            ),
+            onClose: () {},
           ),
-        );
+          width: 120,
+        ),
+      );
 
-        expect(
-          tester.getTopLeft(find.byType(LinagoraIconButton)).dy,
-          greaterThanOrEqualTo(tester.getBottomLeft(find.text('Body')).dy),
-        );
-        expect(tester.takeException(), isNull);
-      },
-    );
+      expect(
+        tester.getTopLeft(find.byType(LinagoraIconButton)).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(find.text('Body')).dy),
+      );
+      expect(tester.takeException(), isNull);
+    });
 
-    testWidgets('shrink-wraps under unbounded horizontal constraints', (
-      tester,
-    ) async {
+    testWidgets('shrink-wraps under unbounded horizontal constraints',
+        (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -703,9 +695,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the maximum action share still reserves content width', (
-      tester,
-    ) async {
+    testWidgets('the maximum action share still reserves content width',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
@@ -729,9 +720,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a small action share still preserves the dismiss slot', (
-      tester,
-    ) async {
+    testWidgets('a small action share still preserves the dismiss slot',
+        (tester) async {
       await tester.pumpWidget(
         host(
           LinagoraAlert(
@@ -758,7 +748,10 @@ void main() {
             child: LinagoraAlert(
               title: 'This message may be dangerous',
               message: 'This message contains a suspicious link.',
-              action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+              action: LinagoraAlertAction(
+                label: 'Not spam',
+                onPressed: () {},
+              ),
               secondaryAction: LinagoraAlertAction(
                 label: 'Report phishing',
                 onPressed: () {},
@@ -773,16 +766,18 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('right-to-left layout keeps the controls in logical order', (
-      tester,
-    ) async {
+    testWidgets('right-to-left layout keeps the controls in logical order',
+        (tester) async {
       await tester.pumpWidget(
         host(
           Directionality(
             textDirection: TextDirection.rtl,
             child: LinagoraAlert(
               message: 'Body',
-              action: LinagoraAlertAction(label: 'Not spam', onPressed: () {}),
+              action: LinagoraAlertAction(
+                label: 'Not spam',
+                onPressed: () {},
+              ),
               secondaryAction: LinagoraAlertAction(
                 label: 'Report',
                 onPressed: () {},
@@ -810,9 +805,8 @@ void main() {
       expect(find.byType(LinagoraAlertPointer), findsNothing);
     });
 
-    testWidgets('the pointer hangs below the container in its fill', (
-      tester,
-    ) async {
+    testWidgets('the pointer hangs below the container in its fill',
+        (tester) async {
       await tester.pumpWidget(
         host(const LinagoraAlert(message: 'Body', showPointer: true)),
       );
@@ -846,9 +840,8 @@ void main() {
       expect(withTail - plain, closeTo(LinagoraAlert.pointerHeight, 0.01));
     });
 
-    testWidgets('standard does not reserve space for an invisible pointer', (
-      tester,
-    ) async {
+    testWidgets('standard does not reserve space for an invisible pointer',
+        (tester) async {
       await tester.pumpWidget(
         host(
           const LinagoraAlert(
@@ -873,9 +866,8 @@ void main() {
       expect(tester.getSize(find.byType(LinagoraAlert)).height, plain);
     });
 
-    testWidgets('standard can show a pointer with an explicit background', (
-      tester,
-    ) async {
+    testWidgets('standard can show a pointer with an explicit background',
+        (tester) async {
       const background = Color(0xFF00FF00);
       await tester.pumpWidget(
         host(
@@ -890,9 +882,9 @@ void main() {
 
       expect(find.byType(LinagoraAlertPointer), findsOneWidget);
       expect(
-        tester
-            .widget<LinagoraAlertPointer>(find.byType(LinagoraAlertPointer))
-            .color,
+        tester.widget<LinagoraAlertPointer>(
+          find.byType(LinagoraAlertPointer),
+        ).color,
         background,
       );
     });
@@ -904,9 +896,9 @@ void main() {
 
       expect(
         decoration(tester).color,
-        LinagoraSysColors.material().error.withValues(
-          alpha: LinagoraAlertPalette.containerOpacity,
-        ),
+        LinagoraSysColors.material()
+            .error
+            .withValues(alpha: LinagoraAlertPalette.containerOpacity),
       );
     });
 
@@ -927,16 +919,14 @@ void main() {
       );
     });
 
-    testWidgets('text uses the light text token on a light surface', (
-      tester,
-    ) async {
+    testWidgets('text uses the light text token on a light surface',
+        (tester) async {
       await tester.pumpWidget(
         host(const LinagoraAlert(title: 'Heads up', message: 'Body')),
       );
 
-      final expected = LinagoraAlertPalette.lightTextColor.withValues(
-        alpha: LinagoraAlertPalette.foregroundOpacity,
-      );
+      final expected = LinagoraAlertPalette.lightTextColor
+          .withValues(alpha: LinagoraAlertPalette.foregroundOpacity);
       expect(styleOf(tester, 'Heads up').color, expected);
       expect(styleOf(tester, 'Body').color, expected);
     });
@@ -952,26 +942,26 @@ void main() {
       expect(close.color!.a, lessThan(styleOf(tester, 'Body').color!.a));
     });
 
-    testWidgets('a dark surface takes its foreground from the theme', (
-      tester,
-    ) async {
+    testWidgets('a dark surface takes its foreground from the theme',
+        (tester) async {
       await tester.pumpWidget(
-        host(const LinagoraAlert(message: 'Body'), brightness: Brightness.dark),
+        host(
+          const LinagoraAlert(message: 'Body'),
+          brightness: Brightness.dark,
+        ),
       );
 
       expect(
         styleOf(tester, 'Body').color,
         isNot(
-          LinagoraAlertPalette.lightTextColor.withValues(
-            alpha: LinagoraAlertPalette.foregroundOpacity,
-          ),
+          LinagoraAlertPalette.lightTextColor
+              .withValues(alpha: LinagoraAlertPalette.foregroundOpacity),
         ),
       );
     });
 
-    testWidgets('an accent override retints the container and the icon', (
-      tester,
-    ) async {
+    testWidgets('an accent override retints the container and the icon',
+        (tester) async {
       const accent = Color(0xFF6750A4);
       await tester.pumpWidget(
         host(const LinagoraAlert(message: 'Body', accentColor: accent)),
@@ -984,9 +974,8 @@ void main() {
       expect(tester.widget<Icon>(find.byIcon(Icons.error)).color, accent);
     });
 
-    testWidgets('explicit background and foreground win over the palette', (
-      tester,
-    ) async {
+    testWidgets('explicit background and foreground win over the palette',
+        (tester) async {
       const background = Color(0xFF00FF00);
       const foreground = Color(0xFF0000FF);
       await tester.pumpWidget(
@@ -1003,9 +992,7 @@ void main() {
       expect(decoration(tester).color, background);
       expect(styleOf(tester, 'Body').color, foreground);
       expect(
-        tester
-            .widget<LinagoraIconButton>(find.byType(LinagoraIconButton))
-            .color,
+        tester.widget<LinagoraIconButton>(find.byType(LinagoraIconButton)).color,
         LinagoraAlertPalette.lightTextColor.withValues(
           alpha: LinagoraAlertPalette.closeOpacity,
         ),
@@ -1014,9 +1001,8 @@ void main() {
   });
 
   group('typography', () {
-    testWidgets('title and message carry the design line boxes', (
-      tester,
-    ) async {
+    testWidgets('title and message carry the design line boxes',
+        (tester) async {
       await tester.pumpWidget(
         host(const LinagoraAlert(title: 'Heads up', message: 'Body')),
       );
@@ -1034,9 +1020,8 @@ void main() {
       expect(message.letterSpacing, 0.25);
     });
 
-    testWidgets('typography survives a theme without the Linagora extension', (
-      tester,
-    ) async {
+    testWidgets('typography survives a theme without the Linagora extension',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -1049,75 +1034,75 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets(
-      'actions use the shared button style without a theme extension',
-      (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: LinagoraAlert(
-                message: 'Body',
-                action: LinagoraAlertAction(label: 'Primary', onPressed: () {}),
-                secondaryAction: LinagoraAlertAction(
-                  label: 'Secondary',
-                  onPressed: () {},
-                ),
+    testWidgets('actions use the shared button style without a theme extension',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: LinagoraAlert(
+              message: 'Body',
+              action: LinagoraAlertAction(
+                label: 'Primary',
+                onPressed: () {},
+              ),
+              secondaryAction: LinagoraAlertAction(
+                label: 'Secondary',
+                onPressed: () {},
               ),
             ),
           ),
-        );
+        ),
+      );
 
-        final expected = LinagoraTypography.material().buttonMedium;
-        for (final action in tester.widgetList<LinagoraButton>(
-          find.byType(LinagoraButton),
-        )) {
-          expect(action.textStyle, expected);
-        }
-      },
-    );
+      final expected = LinagoraTypography.material().buttonMedium;
+      for (final action in
+          tester.widgetList<LinagoraButton>(find.byType(LinagoraButton))) {
+        expect(action.textStyle, expected);
+      }
+    });
   });
 
   group('semantics', () {
-    testWidgets(
-      'announces as a live region by default and supports opting out',
-      (tester) async {
-        final semantics = tester.ensureSemantics();
-        try {
-          await tester.pumpWidget(host(const LinagoraAlert(message: 'Body')));
-          expect(
-            tester
-                .getSemantics(find.byType(LinagoraAlert))
-                .flagsCollection
-                .isLiveRegion,
-            isTrue,
-          );
+    testWidgets('announces as a live region by default and supports opting out',
+        (tester) async {
+      final semantics = tester.ensureSemantics();
+      try {
+        await tester.pumpWidget(host(const LinagoraAlert(message: 'Body')));
+        expect(
+          tester
+              .getSemantics(find.byType(LinagoraAlert))
+              .flagsCollection
+              .isLiveRegion,
+          isTrue,
+        );
 
-          await tester.pumpWidget(
-            host(const LinagoraAlert(message: 'Body', liveRegion: false)),
-          );
-          expect(
-            tester
-                .getSemantics(find.byType(LinagoraAlert))
-                .flagsCollection
-                .isLiveRegion,
-            isFalse,
-          );
-        } finally {
-          semantics.dispose();
-        }
-      },
-    );
+        await tester.pumpWidget(
+          host(const LinagoraAlert(message: 'Body', liveRegion: false)),
+        );
+        expect(
+          tester
+              .getSemantics(find.byType(LinagoraAlert))
+              .flagsCollection
+              .isLiveRegion,
+          isFalse,
+        );
+      } finally {
+        semantics.dispose();
+      }
+    });
 
-    testWidgets('a disabled action remains announced as disabled', (
-      tester,
-    ) async {
+    testWidgets('a disabled action remains announced as disabled',
+        (tester) async {
       final semantics = tester.ensureSemantics();
       try {
         await tester.pumpWidget(
           host(
             const LinagoraAlert(
               message: 'Body',
-              action: LinagoraAlertAction(label: 'Not spam', onPressed: null),
+              action: LinagoraAlertAction(
+                label: 'Not spam',
+                onPressed: null,
+              ),
             ),
           ),
         );
@@ -1222,11 +1207,17 @@ void main() {
 
     test('rejects invalid line and action constraints', () {
       expect(
-        () => LinagoraAlert(message: 'Body', actionsMaxWidthFraction: 0),
+        () => LinagoraAlert(
+          message: 'Body',
+          actionsMaxWidthFraction: 0,
+        ),
         throwsAssertionError,
       );
       expect(
-        () => LinagoraAlert(message: 'Body', actionsMaxWidthFraction: 1.01),
+        () => LinagoraAlert(
+          message: 'Body',
+          actionsMaxWidthFraction: 1.01,
+        ),
         throwsAssertionError,
       );
       expect(

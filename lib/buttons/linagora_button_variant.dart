@@ -1,1 +1,5 @@
-enum LinagoraButtonVariant { filled, outlined, text }
+enum LinagoraButtonVariant {
+  filled,
+  outlined,
+  text,
+}

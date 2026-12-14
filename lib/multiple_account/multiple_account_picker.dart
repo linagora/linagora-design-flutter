@@ -42,9 +42,11 @@ class MultipleAccountPicker {
       elevation: 0,
       isScrollControlled: true,
       builder: (context) => Container(
-        margin:
-            marginBody ??
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+        margin: marginBody ??
+            const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 32,
+            ),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: backgroundColor ?? LinagoraSysColors.material().onPrimary,
@@ -64,32 +66,30 @@ class MultipleAccountPicker {
                   Stack(
                     children: [
                       SizedBox(
-                        height:
-                            heightOfBottomSheet ??
-                            _defaultBottomSheetHeight(context),
-                        child: Column(
-                          children: [
-                            logoApp,
-                            Expanded(
-                              child: MultipleAccountView(
-                                onSetAccountAsActive: onSetAccountAsActive,
-                                accounts: accounts,
-                                scrollController: controller,
-                                onGoToAccountSettings: onGoToAccountSettings,
-                                accountIdStyle: accountIdStyle,
-                                accountNameStyle: accountNameStyle,
-                                titleAccountSettings: titleAccountSettings,
-                                titleAccountSettingsStyle:
-                                    titleAccountSettingsStyle,
-                                highlightColor: highlightColor,
-                                splashColor: splashColor,
-                                hoverColor: hoverColor,
-                                focusColor: focusColor,
+                          height: heightOfBottomSheet ??
+                              _defaultBottomSheetHeight(context),
+                          child: Column(
+                            children: [
+                              logoApp,
+                              Expanded(
+                                child: MultipleAccountView(
+                                  onSetAccountAsActive: onSetAccountAsActive,
+                                  accounts: accounts,
+                                  scrollController: controller,
+                                  onGoToAccountSettings: onGoToAccountSettings,
+                                  accountIdStyle: accountIdStyle,
+                                  accountNameStyle: accountNameStyle,
+                                  titleAccountSettings: titleAccountSettings,
+                                  titleAccountSettingsStyle:
+                                      titleAccountSettingsStyle,
+                                  highlightColor: highlightColor,
+                                  splashColor: splashColor,
+                                  hoverColor: hoverColor,
+                                  focusColor: focusColor,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
+                            ],
+                          )),
                       Positioned(
                         bottom: 0,
                         left: 0,
@@ -97,8 +97,7 @@ class MultipleAccountPicker {
                         child: Container(
                           height: 88,
                           width: MediaQuery.of(context).size.width,
-                          color:
-                              backgroundColor ??
+                          color: backgroundColor ??
                               LinagoraSysColors.material().onPrimary,
                           child: InkWell(
                             highlightColor: highlightColor,
@@ -125,8 +124,7 @@ class MultipleAccountPicker {
                                   Icon(
                                     Icons.person_add_alt_outlined,
                                     size: 18,
-                                    color:
-                                        LinagoraSysColors.material().onPrimary,
+                                    color: LinagoraSysColors.material().onPrimary,
                                   ),
                                   const SizedBox(width: 8),
                                   Text(

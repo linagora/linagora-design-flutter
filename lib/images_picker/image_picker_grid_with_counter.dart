@@ -8,6 +8,7 @@ import 'package:photo_manager/photo_manager.dart';
 typedef CounterImageBuilder = Widget Function(int counterImage);
 
 class ImagePickerGridWithCounter extends StatefulWidget {
+
   final AssetPathEntity assetPath;
 
   final CounterImageBuilder counterBuilder;
@@ -49,14 +50,11 @@ class ImagePickerGridWithCounter extends StatefulWidget {
   });
 
   @override
-  State<ImagePickerGridWithCounter> createState() =>
-      _ImagePickerGridWithCounterState();
+  State<ImagePickerGridWithCounter> createState() => _ImagePickerGridWithCounterState();
 }
 
-class _ImagePickerGridWithCounterState
-    extends State<ImagePickerGridWithCounter> {
-  late final controller =
-      widget.controller ?? ImagePickerGridController(AssetCounter());
+class _ImagePickerGridWithCounterState extends State<ImagePickerGridWithCounter> {
+  late final controller = widget.controller ?? ImagePickerGridController(AssetCounter());
 
   final imageCounterNotifier = ValueNotifier(0);
 
@@ -68,6 +66,7 @@ class _ImagePickerGridWithCounterState
     });
   }
 
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -78,13 +77,13 @@ class _ImagePickerGridWithCounterState
             if (value == 0) {
               return Column(
                 children: [
-                  const SizedBox(height: 16.0),
+                  const SizedBox(height: 16.0,),
                   Container(
                     height: 4.0,
                     width: 32,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
-                      color: LinagoraSysColors.material().outline,
+                          color: LinagoraSysColors.material().outline
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -92,11 +91,14 @@ class _ImagePickerGridWithCounterState
               );
             }
             return widget.counterBuilder(value);
-          },
+          }
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 4.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 7.0,
+              vertical: 4.0,
+            ),
             child: ImagesPickerGrid(
               assetPath: widget.assetPath,
               controller: controller,

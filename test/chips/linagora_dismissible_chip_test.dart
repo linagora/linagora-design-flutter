@@ -28,7 +28,10 @@ void main() {
     );
     testWidgets('grows with the text scale', _growsWithTextScale);
     testWidgets('names the close button for screen readers', _semantics);
-    testWidgets('keeps a 48dp close target around a 32 high pill', _tapTarget);
+    testWidgets(
+      'keeps a 48dp close target around a 32 high pill',
+      _tapTarget,
+    );
     testWidgets(
       'keeps the close icon on the pill under a tight width',
       _tightWidth,
@@ -416,9 +419,8 @@ void _expectIconOnPill(WidgetTester tester) {
     tester.element(find.byType(LinagoraDismissibleChip)),
   );
   final resolved = tokens.padding.resolve(direction);
-  final endPad = direction == TextDirection.rtl
-      ? resolved.left
-      : resolved.right;
+  final endPad =
+      direction == TextDirection.rtl ? resolved.left : resolved.right;
   final pill = _pillRect(tester);
   final close = tester.getRect(find.byKey(LinagoraDismissibleChip.dismissKey));
   final label = tester.getRect(find.textContaining('Viewing'));

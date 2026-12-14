@@ -55,8 +55,7 @@ class LinagoraFileTransferRow extends StatelessWidget {
     final wide = layout == LinagoraFileTransferLayout.wide;
     final topLine = LayoutBuilder(
       builder: (_, constraints) {
-        final fixed =
-            tokens.statusLabelWidth +
+        final fixed = tokens.statusLabelWidth +
             tokens.labelTrailingGap +
             tokens.closeButtonSize +
             (wide ? tokens.itemGap + tokens.barEndGap + _minBarWidth : 0);
@@ -112,33 +111,34 @@ class LinagoraFileTransferRow extends StatelessWidget {
     );
   }
 
-  Widget _buildChip(LinagoraFileTransferStyle tokens, double width) => SizedBox(
-    width: width,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: tokens.chipBackgroundColor,
-        borderRadius: BorderRadius.circular(tokens.chipRadius),
-        border: Border.all(color: tokens.chipBorderColor),
-      ),
-      child: Padding(
-        padding: tokens.chipPadding,
-        child: Row(
-          children: [
-            leading,
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                fileName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: tokens.fileNameTextStyle,
-              ),
+  Widget _buildChip(LinagoraFileTransferStyle tokens, double width) =>
+      SizedBox(
+        width: width,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: tokens.chipBackgroundColor,
+            borderRadius: BorderRadius.circular(tokens.chipRadius),
+            border: Border.all(color: tokens.chipBorderColor),
+          ),
+          child: Padding(
+            padding: tokens.chipPadding,
+            child: Row(
+              children: [
+                leading,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    fileName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: tokens.fileNameTextStyle,
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget _buildBar(LinagoraFileTransferStyle tokens) {
     final radius = BorderRadius.circular(tokens.barRadius);
@@ -166,23 +166,23 @@ class LinagoraFileTransferRow extends StatelessWidget {
   }
 
   Widget _buildCancel(LinagoraFileTransferStyle tokens) => SizedBox.square(
-    dimension: tokens.closeButtonSize,
-    child: onCancel == null
-        ? null
-        : IconButton(
-            key: cancelButtonKey,
-            tooltip: cancelTooltip,
-            onPressed: onCancel,
-            padding: EdgeInsets.zero,
-            icon: SvgPicture(
-              const AssetBytesLoader(LinagoraDesignImages.svgBytesClose),
-              width: tokens.rowCloseIconSize,
-              height: tokens.rowCloseIconSize,
-              colorFilter: ColorFilter.mode(
-                tokens.closeIconColor,
-                BlendMode.srcIn,
+        dimension: tokens.closeButtonSize,
+        child: onCancel == null
+            ? null
+            : IconButton(
+                key: cancelButtonKey,
+                tooltip: cancelTooltip,
+                onPressed: onCancel,
+                padding: EdgeInsets.zero,
+                icon: SvgPicture(
+                  const AssetBytesLoader(LinagoraDesignImages.svgBytesClose),
+                  width: tokens.rowCloseIconSize,
+                  height: tokens.rowCloseIconSize,
+                  colorFilter: ColorFilter.mode(
+                    tokens.closeIconColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
-            ),
-          ),
-  );
+      );
 }

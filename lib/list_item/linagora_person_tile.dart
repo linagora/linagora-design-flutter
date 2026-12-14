@@ -80,7 +80,9 @@ class LinagoraPersonTile extends StatelessWidget {
           Expanded(child: _identity(tokens)),
           if (action != null)
             Padding(
-              padding: EdgeInsetsDirectional.only(end: tokens.actionEndPadding),
+              padding: EdgeInsetsDirectional.only(
+                end: tokens.actionEndPadding,
+              ),
               child: _actionButton(tokens, action),
             ),
         ],
@@ -95,13 +97,12 @@ class LinagoraPersonTile extends StatelessWidget {
     final padding = action != null
         ? tokens.padding.copyWith(end: tokens.trailingGap)
         : trailing != null
-        ? tokens.padding.copyWith(
-            end:
-                tokens.padding.end +
-                tokens.actionButtonSize +
-                tokens.actionEndPadding,
-          )
-        : tokens.padding;
+            ? tokens.padding.copyWith(
+                end: tokens.padding.end +
+                    tokens.actionButtonSize +
+                    tokens.actionEndPadding,
+              )
+            : tokens.padding;
     final body = ConstrainedBox(
       constraints: BoxConstraints(minHeight: tokens.minHeight),
       child: Padding(
@@ -175,7 +176,10 @@ class LinagoraPersonTile extends StatelessWidget {
     LinagoraPersonTileStyle tokens,
     LinagoraPersonTileAction action,
   ) {
-    final buttonSize = Size(tokens.actionButtonSize, tokens.actionButtonSize);
+    final buttonSize = Size(
+      tokens.actionButtonSize,
+      tokens.actionButtonSize,
+    );
     return IconButton(
       key: action.key,
       tooltip: action.tooltip,
@@ -196,7 +200,8 @@ class LinagoraPersonTile extends StatelessWidget {
       color: tokens.actionIconColor,
       icon: Builder(
         builder: (context) {
-          final color = IconTheme.of(context).color ?? tokens.actionIconColor;
+          final color =
+              IconTheme.of(context).color ?? tokens.actionIconColor;
           return SvgPicture.asset(
             LinagoraDesignImages.deleteIcon,
             package: LinagoraDesignImages.packageName,

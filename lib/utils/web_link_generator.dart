@@ -57,7 +57,10 @@ class WebLinkGenerator {
         ? trimmed.substring(0, trimmed.length - 1)
         : trimmed;
 
-    return normalized.split('.').where((p) => p.isNotEmpty).toList();
+    return normalized
+        .split('.')
+        .where((p) => p.isNotEmpty)
+        .toList();
   }
 
   /// Validates and normalizes FQDN.
@@ -93,10 +96,7 @@ class WebLinkGenerator {
         ? trimmed.substring(0, trimmed.length - 1)
         : trimmed;
 
-    final parts = normalized
-        .split('.')
-        .where((p) => p.trim().isNotEmpty)
-        .toList();
+    final parts = normalized.split('.').where((p) => p.trim().isNotEmpty).toList();
     return parts.length >= 2;
   }
 
@@ -190,9 +190,8 @@ class WebLinkGenerator {
     final newHost = hostParts.join('.');
 
     final safePath = _ensureFirstSlash(pathname);
-    final safeHash = (hash == null || hash.isEmpty)
-        ? null
-        : _ensureFirstSlash(hash);
+    final safeHash =
+        (hash == null || hash.isEmpty) ? null : _ensureFirstSlash(hash);
 
     final uri = Uri(
       scheme: 'https',

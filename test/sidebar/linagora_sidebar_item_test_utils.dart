@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
-Future<void> pumpSidebarItem(WidgetTester tester, LinagoraSidebarItem item) {
+Future<void> pumpSidebarItem(
+  WidgetTester tester,
+  LinagoraSidebarItem item,
+) {
   return tester.pumpWidget(
     MaterialApp(
       home: Scaffold(body: SizedBox(width: 204, child: item)),
@@ -41,8 +44,8 @@ Color? sidebarBackground(WidgetTester tester) =>
 Finder get sidebarRowFinder => find.byType(LinagoraSidebarItem);
 
 Finder get sidebarMaterialFinder => find.descendant(
-  of: find.byType(LinagoraSidebarItem),
-  matching: find.byType(Material),
-);
+      of: find.byType(LinagoraSidebarItem),
+      matching: find.byType(Material),
+    );
 
 void sidebarNoop() {}

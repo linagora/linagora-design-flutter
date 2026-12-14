@@ -7,82 +7,31 @@ import 'linagora_sidebar_test_utils.dart';
 void main() {
   testWidgets('fills the sidebar using caption typography', _sizeAndTypography);
   testWidgets('publishes its caption as a section header', _headerSemantics);
-  testWidgets(
-    'resolves secondary header content for dark theme',
-    _darkTypography,
-  );
-  testWidgets(
-    'uses the Figma Text/icon token for light actions',
-    _lightActionColor,
-  );
+  testWidgets('resolves secondary header content for dark theme', _darkTypography);
+  testWidgets('uses the Figma Text/icon token for light actions', _lightActionColor);
   testWidgets('lets an injected style beat the ambient theme', _injectedStyle);
   testWidgets('derives header tokens for a legacy custom style', _legacyStyle);
   testWidgets('honours header and action color overrides', _colorOverrides);
-  testWidgets(
-    'renders the disclosure direction from expansion state',
-    _disclosureDirection,
-  );
+  testWidgets('renders the disclosure direction from expansion state', _disclosureDirection);
   testWidgets('sizes the disclosure arrow at 16px by default', _disclosureSize);
-  testWidgets(
-    'keeps the disclosure beside the caption either way',
-    _disclosureSpacing,
-  );
-  testWidgets(
-    'forwards disclosure taps with accessible semantics',
-    _disclosureTap,
-  );
-  testWidgets(
-    'publishes a decorative disclosure to semantics',
-    _decorativeDisclosureSemantics,
-  );
+  testWidgets('keeps the disclosure beside the caption either way', _disclosureSpacing);
+  testWidgets('forwards disclosure taps with accessible semantics', _disclosureTap);
+  testWidgets('publishes a decorative disclosure to semantics', _decorativeDisclosureSemantics);
   testWidgets('places padded actions flush at the trailing edge', _actions);
-  testWidgets(
-    'preserves action semantics in the padded target',
-    _actionSemantics,
-  );
-  testWidgets(
-    'creates one hover tooltip for an interactive action',
-    _actionTooltip,
-  );
-  testWidgets(
-    'keeps disclosure and action targets on the sidebar control size',
-    _tapTargets,
-  );
-  testWidgets(
-    'owns circular ink under a local transparent Material',
-    _actionMaterialInk,
-  );
-  testWidgets(
-    'keeps the symbol gap between plain icon actions',
-    _plainIconActionGap,
-  );
+  testWidgets('preserves action semantics in the padded target', _actionSemantics);
+  testWidgets('creates one hover tooltip for an interactive action', _actionTooltip);
+  testWidgets('keeps disclosure and action targets on the sidebar control size', _tapTargets);
+  testWidgets('owns circular ink under a local transparent Material', _actionMaterialInk);
+  testWidgets('keeps the symbol gap between plain icon actions', _plainIconActionGap);
   testWidgets('keeps the symbol gap between widget symbols', _widgetSymbolGap);
-  testWidgets(
-    'keeps the symbol gap beside a decorative action',
-    _decorativeActionGap,
-  );
-  testWidgets(
-    'applies the drawer section tokens to its actions',
-    _drawerActions,
-  );
-  testWidgets(
-    'routes a tap on either side of each gap to its own action',
-    _tapSplit,
-  );
-  testWidgets(
-    'keeps the action gap in right-to-left layouts',
-    _rightToLeftActionGap,
-  );
+  testWidgets('keeps the symbol gap beside a decorative action', _decorativeActionGap);
+  testWidgets('applies the drawer section tokens to its actions', _drawerActions);
+  testWidgets('routes a tap on either side of each gap to its own action', _tapSplit);
+  testWidgets('keeps the action gap in right-to-left layouts', _rightToLeftActionGap);
   test('rejects an action symbol larger than its box', _symbolLargerThanBox);
   testWidgets('keeps actions visible for scaled long titles', _scaledLongTitle);
-  testWidgets(
-    'omits optional affordances when they are not supplied',
-    _noAffordances,
-  );
-  testWidgets(
-    'mirrors the title and actions in right-to-left layouts',
-    _rightToLeft,
-  );
+  testWidgets('omits optional affordances when they are not supplied', _noAffordances);
+  testWidgets('mirrors the title and actions in right-to-left layouts', _rightToLeft);
 }
 
 Future<void> _sizeAndTypography(WidgetTester tester) async {
@@ -117,14 +66,16 @@ Future<void> _darkTypography(WidgetTester tester) async {
     const LinagoraSidebarSectionHeader(
       label: 'Folders',
       actions: [
-        LinagoraSidebarSectionHeaderAction(icon: Icons.add, onTap: null),
+        LinagoraSidebarSectionHeaderAction(
+          icon: Icons.add,
+          onTap: null,
+        ),
       ],
     ),
     surface: const SidebarSurface(brightness: Brightness.dark),
   );
 
-  final expectedColor =
-      LinagoraSidebarStyle.dark().resolvedSectionHeaderForeground;
+  final expectedColor = LinagoraSidebarStyle.dark().resolvedSectionHeaderForeground;
 
   expect(tester.widget<Text>(find.text('Folders')).style?.color, expectedColor);
   expect(tester.widget<Icon>(find.byIcon(Icons.add)).color, expectedColor);
@@ -137,7 +88,10 @@ Future<void> _lightActionColor(WidgetTester tester) async {
     const LinagoraSidebarSectionHeader(
       label: 'Folders',
       actions: [
-        LinagoraSidebarSectionHeaderAction(icon: Icons.search, onTap: null),
+        LinagoraSidebarSectionHeaderAction(
+          icon: Icons.search,
+          onTap: null,
+        ),
       ],
     ),
   );
@@ -267,7 +221,9 @@ Future<void> _disclosureSize(WidgetTester tester) async {
       onExpandToggle: _noop,
     ),
   );
-  final tappable = tester.widget<Icon>(find.byIcon(Icons.keyboard_arrow_right));
+  final tappable = tester.widget<Icon>(
+    find.byIcon(Icons.keyboard_arrow_right),
+  );
   final control = tester.widget<LinagoraSidebarControl>(
     find.byType(LinagoraSidebarControl),
   );
@@ -454,10 +410,7 @@ Future<void> _actionTooltip(WidgetTester tester) async {
   );
 
   expect(find.byType(Tooltip), findsOneWidget);
-  expect(
-    tester.widget<Tooltip>(find.byType(Tooltip)).message,
-    'Search folders',
-  );
+  expect(tester.widget<Tooltip>(find.byType(Tooltip)).message, 'Search folders');
 }
 
 /// Disclosure and section actions share the compact sidebar control target.
@@ -500,6 +453,8 @@ Future<void> _tapTargets(WidgetTester tester) async {
     expect(control.customBorder, isA<CircleBorder>());
   }
 }
+
+
 
 Future<void> _actionMaterialInk(WidgetTester tester) async {
   await pumpSidebar(
@@ -676,10 +631,9 @@ Future<double> _symbolGap(
     ),
     surface: SidebarSurface(textDirection: textDirection),
   );
-  final pitch =
-      (tester.getCenter(find.byIcon(trailing)).dx -
-              tester.getCenter(find.byIcon(leading)).dx)
-          .abs();
+  final pitch = (tester.getCenter(find.byIcon(trailing)).dx -
+          tester.getCenter(find.byIcon(leading)).dx)
+      .abs();
   return pitch -
       (style ?? LinagoraSidebarStyle.light()).sectionHeaderActionIconSize;
 }
@@ -697,6 +651,7 @@ Future<void> _plainIconActionGap(WidgetTester tester) async {
     closeTo(LinagoraSidebarStyle.light().sectionHeaderActionSpacing, 0.01),
   );
 }
+
 
 Future<void> _decorativeActionGap(WidgetTester tester) async {
   final gap = await _symbolGap(
