@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
@@ -99,6 +97,7 @@ class LinagoraReactionChip extends StatelessWidget {
     this.onTap,
     this.onTapDown,
   }) : _kind = _ChipKind.remaining,
+       selected = false,
        _emoji = null,
        _image = null,
        _count = count,
@@ -112,6 +111,7 @@ class LinagoraReactionChip extends StatelessWidget {
     this.onTap,
     this.onTapDown,
   }) : _kind = _ChipKind.more,
+       selected = false,
        _emoji = null,
        _image = null,
        _count = null,
@@ -164,18 +164,24 @@ class LinagoraReactionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sysColors = LinagoraSysColors.material();
-    final labelColor = LinagoraRefColors.material().neutral[50];
+    final colors = Theme.of(context).colorScheme;
+    final labelColor = colors.onSurfaceVariant;
+    final fillColor = selected
+        ? Color.alphaBlend(
+            colors.primary.withValues(alpha: 0.16),
+            colors.surfaceContainerLowest,
+          )
+        : colors.surface;
     final borderRadius = BorderRadius.circular(_radius);
     final content = _content;
     final label = _label;
 
     return Material(
-      color: selected ? sysColors.primaryContainer : sysColors.surface,
+      color: fillColor,
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius,
         side: BorderSide(
-          color: selected ? sysColors.primary : sysColors.onPrimary,
+          color: selected ? colors.primary : colors.surfaceContainerLowest,
         ),
       ),
       child: InkWell(
