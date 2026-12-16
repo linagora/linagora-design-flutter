@@ -8,6 +8,7 @@ void main() {
   const signIn = 'Войти';
   const companyServer = 'Корпоративный сервер';
   const privacyPolicy = 'Политику конфиденциальности';
+  const consent = 'Продолжая, вы принимаете';
 
   Future<List<String>> pumpWelcomeScreen(
     WidgetTester tester, {
@@ -32,7 +33,7 @@ void main() {
           createTwakeIdTitle: createTwakeId,
           signInTitle: signIn,
           useCompanyServerTitle: companyServer,
-          descriptionPrivacyPolicy: 'Продолжая, вы принимаете',
+          descriptionPrivacyPolicy: consent,
           privacyPolicy: privacyPolicy,
           onCreateTwakeIdOnTap: () => taps.add(createTwakeId),
           onSignInOnTap: () => taps.add(signIn),
@@ -78,6 +79,88 @@ void main() {
       }
 
       expect(taps, [createTwakeId, signIn, companyServer, privacyPolicy]);
+    });
+  }
+
+  group('the privacy policy link is a real target (A20)', () {
+    for (final scale in [1.0, 1.5, 2.0]) {
+      testWidgets('its own semantic node is a link or a button, 48 dp high at '
+          '${scale * 100}%, apart from the sentence', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcomeScreen(
+          tester,
+          size: const Size(393, 852),
+          textScale: scale,
+        );
+        await tester.ensureVisible(find.text(privacyPolicy));
+        await tester.pump();
+
+        final node = tester.getSemantics(find.text(privacyPolicy));
+        expect(node.label, privacyPolicy);
+        expect(node.rect.height, greaterThanOrEqualTo(48));
+        expect(
+          node.getSemanticsData().flagsCollection.isLink ||
+              node.getSemanticsData().flagsCollection.isButton,
+          isTrue,
+          reason: 'the privacy link must be announced as a link or a button',
+        );
+        semantics.dispose();
+      });
+    }
+
+    testWidgets('tapping 22 dp under the text, inside the target, opens the '
+        'policy once', (tester) async {
+      final taps = await pumpWelcomeScreen(
+        tester,
+        size: const Size(393, 852),
+        textScale: 1.0,
+      );
+      await tester.ensureVisible(find.text(privacyPolicy));
+      await tester.pump();
+
+      final link = tester.getRect(find.text(privacyPolicy));
+      await tester.tapAt(link.center + const Offset(0, 22));
+      await tester.pump();
+
+      expect(taps, [privacyPolicy]);
+    });
+
+    testWidgets('tapping the sentence before the link does nothing', (
+      tester,
+    ) async {
+      final taps = await pumpWelcomeScreen(
+        tester,
+        size: const Size(393, 852),
+        textScale: 1.0,
+      );
+      await tester.ensureVisible(find.text(consent));
+      await tester.pump();
+
+      await tester.tap(find.text(consent));
+      await tester.pump();
+
+      expect(taps, isEmpty);
+    });
+  });
+
+  for (final scale in [1.0, 1.5, 2.0]) {
+    testWidgets('the company server target is 48 dp high at ${scale * 100}%', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpWelcomeScreen(
+        tester,
+        size: const Size(393, 852),
+        textScale: scale,
+      );
+      await tester.ensureVisible(find.text(companyServer));
+      await tester.pump();
+
+      expect(
+        tester.getSemantics(find.text(companyServer)).rect.height,
+        greaterThanOrEqualTo(48),
+      );
+      semantics.dispose();
     });
   }
 }
