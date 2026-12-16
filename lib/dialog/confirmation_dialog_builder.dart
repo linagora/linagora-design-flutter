@@ -172,12 +172,19 @@ class _BodyContent extends StatelessWidget {
         alignment: Alignment.topRight,
         children: [
           Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: 32,
-              end: 32,
-              top: 24,
-              bottom: 32,
-            ),
+            padding: isArrangeActionButtonsVertical
+                ? const EdgeInsetsDirectional.only(
+                    start: 24,
+                    end: 24,
+                    top: 24,
+                    bottom: 16,
+                  )
+                : const EdgeInsetsDirectional.only(
+                    start: 32,
+                    end: 32,
+                    top: 24,
+                    bottom: 32,
+                  ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -222,11 +229,18 @@ class _BodyContent extends StatelessWidget {
   Widget _buildTitle(TextTheme textTheme) {
     return title.trim().isNotEmpty
         ? Center(
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: textTheme.headlineSmall?.copyWith(
-                color: const Color(0xFF424244),
+            child: Padding(
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: isArrangeActionButtonsVertical && _showCloseButton()
+                    ? 32
+                    : 0,
+              ),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: textTheme.headlineSmall?.copyWith(
+                  color: const Color(0xFF424244),
+                ),
               ),
             ),
           )
@@ -236,16 +250,18 @@ class _BodyContent extends StatelessWidget {
   Widget _buildContent(TextTheme textTheme) {
     if (textContent.trim().isNotEmpty) {
       return Padding(
-        padding: const EdgeInsetsDirectional.only(top: 32),
+        padding: const EdgeInsetsDirectional.only(top: 8),
         child: Text(
           textContent,
+          textAlign: _messageAlign(),
           style: textTheme.bodyMedium,
         ),
       );
     } else if (listTextSpan != null) {
       return Padding(
-        padding: const EdgeInsetsDirectional.only(top: 32),
+        padding: const EdgeInsetsDirectional.only(top: 8),
         child: RichText(
+          textAlign: _messageAlign(),
           text: TextSpan(
             style: textTheme.bodyMedium,
             children: listTextSpan,
@@ -255,6 +271,9 @@ class _BodyContent extends StatelessWidget {
     }
     return const SizedBox.shrink();
   }
+
+  TextAlign _messageAlign() =>
+      isArrangeActionButtonsVertical ? TextAlign.center : TextAlign.start;
 
   Widget _buildAdditionalContent() {
     return additionalWidgetContent != null
@@ -270,23 +289,10 @@ class _BodyContent extends StatelessWidget {
         cancelText.isEmpty ||
         confirmText.isEmpty) {
       return Padding(
-        padding: const EdgeInsetsDirectional.only(top: 44),
+        padding: const EdgeInsetsDirectional.only(top: 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (cancelText.isNotEmpty)
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: _ConfirmDialogButton(
-                  label: cancelText,
-                  backgroundColor: cancelBackgroundButtonColor,
-                  textColor: cancelLabelButtonColor,
-                  onTapAction: onCancelButtonAction,
-                ),
-              ),
-            if (confirmText.isNotEmpty && cancelText.isNotEmpty)
-              const SizedBox(height: 8),
             if (confirmText.isNotEmpty)
               SizedBox(
                 width: double.infinity,
@@ -299,13 +305,26 @@ class _BodyContent extends StatelessWidget {
                   onTapAction: onConfirmButtonAction,
                 ),
               ),
+            if (confirmText.isNotEmpty && cancelText.isNotEmpty)
+              const SizedBox(height: 4),
+            if (cancelText.isNotEmpty)
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: _ConfirmDialogButton(
+                  label: cancelText,
+                  backgroundColor: cancelBackgroundButtonColor,
+                  textColor: cancelLabelButtonColor,
+                  onTapAction: onCancelButtonAction,
+                ),
+              ),
           ],
         ),
       );
     } else {
       return Padding(
         padding: const EdgeInsetsDirectional.only(
-          top: 44,
+          top: 20,
           start: 12,
           end: 12,
         ),

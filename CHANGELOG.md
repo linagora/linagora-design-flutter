@@ -13,6 +13,7 @@
 * `LinagoraAttachmentChip` follows `ThemeData.visualDensity`: compact keeps the Figma metrics, standard (phones) uses 20 dp icons, a 36 high pill, a 14 label and a 260 wide chip. Hover, tap and long-press regions stay inside the pill: the filename and the two actions tile its row, with no 48 dp overhang.
 * `LinagoraSettingItem.selectable(control: checkbox)` draws the Figma "Checkboxes" mark: filled primary when checked, instead of a grey outlined icon in both states.
 * `LinagoraSettingItem.minHeight` is 88 (was 92), the Figma `Style=Title+Desc` height. Rows with a one-line subtitle get 4 dp shorter.
+* `ConfirmationDialogBuilder`: with `isArrangeActionButtonsVertical`, the confirm button is now above the cancel button with a 4 px gap, the content has 24 px of padding at the start and end and 16 px at the bottom, the message is centred, and a title next to the close button keeps clear of it. In every arrangement, the gap is 8 px from the title to the message and 20 px to the buttons, instead of 32 px and 44 px.
 
 ### Fixed
 
