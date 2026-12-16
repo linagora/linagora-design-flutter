@@ -37,6 +37,7 @@ Widget linagoraPresenceBadgeGalleryUseCase(BuildContext context) {
   const presences = [
     LinagoraPresence.online,
     LinagoraPresence.away,
+    LinagoraPresence.doNotDisturb,
     LinagoraPresence.offline,
     null,
   ];
@@ -72,8 +73,8 @@ Widget linagoraPresenceBadgeGalleryUseCase(BuildContext context) {
 
 LinagoraPresenceBadgeStyle _style(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark
-        ? LinagoraPresenceBadgeStyle.dark()
-        : LinagoraPresenceBadgeStyle.material();
+    ? LinagoraPresenceBadgeStyle.dark()
+    : LinagoraPresenceBadgeStyle.material();
 
 Widget _badge(
   LinagoraPresence? presence,

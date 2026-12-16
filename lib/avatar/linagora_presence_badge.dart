@@ -3,9 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/avatar/linagora_presence_badge_style.dart';
 
-enum LinagoraPresence { online, away, offline }
+enum LinagoraPresence { online, away, doNotDisturb, offline }
 
-/// A presence dot over the bottom right corner of an avatar: online or away.
+/// A presence dot over the bottom right corner of an avatar: online, away, or a
+/// moon for do not disturb.
 ///
 /// Offline and unknown (null) draw no dot. The dot is decoration, hidden from
 /// semantics: the host says the presence in text.
@@ -31,6 +32,7 @@ class LinagoraPresenceBadge extends StatelessWidget {
     final color = switch (presence) {
       LinagoraPresence.online => tokens.onlineColor,
       LinagoraPresence.away => tokens.awayColor,
+      LinagoraPresence.doNotDisturb => tokens.doNotDisturbColor,
       LinagoraPresence.offline || null => null,
     };
     final dotSize = tokens.dotSizeFor(size);
@@ -46,7 +48,9 @@ class LinagoraPresenceBadge extends StatelessWidget {
             right: inset,
             bottom: inset,
             child: ExcludeSemantics(
-              child: _Dot(color: color, size: dotSize, tokens: tokens),
+              child: presence == LinagoraPresence.doNotDisturb
+                  ? _Moon(color: color, size: dotSize, tokens: tokens)
+                  : _Dot(color: color, size: dotSize, tokens: tokens),
             ),
           ),
       ],
@@ -76,6 +80,28 @@ class _Dot extends StatelessWidget {
           border: Border.all(color: tokens.ringColor, width: tokens.ringWidth),
         ),
       ),
+    );
+  }
+}
+
+class _Moon extends StatelessWidget {
+  const _Moon({required this.color, required this.size, required this.tokens});
+
+  final Color color;
+  final double size;
+  final LinagoraPresenceBadgeStyle tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('linagora-presence-moon'),
+      width: size + 2 * tokens.ringWidth,
+      height: size + 2 * tokens.ringWidth,
+      decoration: BoxDecoration(
+        color: tokens.ringColor,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(Icons.bedtime, size: size, color: color),
     );
   }
 }

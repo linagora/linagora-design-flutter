@@ -40,6 +40,7 @@ void main() {
   group('LinagoraPresenceBadge', () {
     testWidgets('draws a green dot when online', _online);
     testWidgets('draws an amber dot when away', _away);
+    testWidgets('draws a red moon when do not disturb', _moon);
     testWidgets('draws no dot when offline or unknown', _noDot);
     testWidgets('uses a 10 dot up to a 40 avatar, 12 above', _dotSizes);
     testWidgets('sits on the circle at the bottom right', _position);
@@ -66,6 +67,24 @@ Future<void> _away(WidgetTester tester) async {
   await tester.pumpWidget(_host(LinagoraPresence.away));
 
   expect(_decoration(tester).color, LinagoraSysColors.material().warning);
+}
+
+Future<void> _moon(WidgetTester tester) async {
+  await tester.pumpWidget(_host(LinagoraPresence.doNotDisturb));
+
+  final moon = tester.widget<Icon>(
+    find.descendant(
+      of: find.byKey(const ValueKey('linagora-presence-moon')),
+      matching: find.byType(Icon),
+    ),
+  );
+  expect(moon.color, LinagoraSysColors.material().error);
+  expect(moon.size, 10);
+  expect(find.byKey(_dotKey), findsNothing);
+  expect(
+    tester.getSize(find.byKey(const ValueKey('linagora-presence-moon'))),
+    const Size(14, 14),
+  );
 }
 
 Future<void> _noDot(WidgetTester tester) async {
