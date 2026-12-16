@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
@@ -13,18 +14,33 @@ void main() {
   Size chipSize(WidgetTester tester) =>
       tester.getSize(find.byType(LinagoraReactionChip));
 
-  testWidgets('reaction without count is a 28px circle centered on its emoji', (
-    tester,
-  ) async {
-    await tester.pumpWidget(build(const LinagoraReactionChip(emoji: '👍')));
+  // The painted pill, inside the 48px layout box of the chip.
+  Size pillSize(WidgetTester tester) => tester.getSize(
+    find.descendant(
+      of: find.byType(LinagoraReactionChip),
+      matching: find.byType(Material),
+    ),
+  );
 
-    expect(chipSize(tester), const Size(28, 28));
-    expect(
-      tester.getCenter(find.text('👍')),
-      tester.getCenter(find.byType(LinagoraReactionChip)),
-    );
-    expect(find.text('👍'), findsOneWidget);
-  });
+  void expectTapSized(WidgetTester tester) {
+    expect(chipSize(tester).width, greaterThanOrEqualTo(48));
+    expect(chipSize(tester).height, greaterThanOrEqualTo(48));
+  }
+
+  testWidgets(
+    'reaction without count is a 28px circle pill centered on its emoji',
+    (tester) async {
+      await tester.pumpWidget(build(const LinagoraReactionChip(emoji: '👍')));
+
+      expect(pillSize(tester), const Size(28, 28));
+      expectTapSized(tester);
+      expect(
+        tester.getCenter(find.text('👍')),
+        tester.getCenter(find.byType(LinagoraReactionChip)),
+      );
+      expect(find.text('👍'), findsOneWidget);
+    },
+  );
 
   for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
     testWidgets('emoji wider than its box stays centered on ${platform.name}', (
@@ -54,7 +70,8 @@ void main() {
     );
 
     expect(find.text('12'), findsOneWidget);
-    expect(chipSize(tester).height, 28);
+    expect(pillSize(tester).height, 28);
+    expectTapSized(tester);
     expect(
       tester.getTopLeft(find.text('12')).dx,
       greaterThan(tester.getTopRight(find.text('👍')).dx),
@@ -100,7 +117,8 @@ void main() {
       );
 
       final text = tester.getSize(find.text('+$count'));
-      final chip = chipSize(tester);
+      final chip = pillSize(tester);
+      expectTapSized(tester);
 
       expect(text.height, 20);
       expect(chip.height, 28);
@@ -130,7 +148,8 @@ void main() {
       build(LinagoraReactionChip.more(onTapDown: (d) => details = d)),
     );
 
-    expect(chipSize(tester), const Size(28, 28));
+    expect(pillSize(tester), const Size(28, 28));
+    expectTapSized(tester);
 
     await tester.tap(find.byType(LinagoraReactionChip));
 
@@ -140,6 +159,8 @@ void main() {
   testWidgets('semanticLabel replaces the content for screen readers', (
     tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(
       build(
@@ -191,7 +212,8 @@ void main() {
       (shapeOf(tester) as RoundedRectangleBorder).side.color,
       colors.primary,
     );
-    expect(chipSize(tester).height, LinagoraReactionChip.height);
+    expect(pillSize(tester).height, 28);
+    expectTapSized(tester);
   });
 
   testWidgets('a reaction is not selected by default', (tester) async {
@@ -208,6 +230,8 @@ void main() {
   testWidgets('a selected reaction is selected for screen readers', (
     tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(
       build(
@@ -226,4 +250,118 @@ void main() {
     );
     handle.dispose();
   });
+
+  for (final selected in [true, false]) {
+    testWidgets(
+      'a reaction ${selected ? '' : 'not '}given by the user exposes one '
+      'button with selected state $selected',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(
+          build(
+            LinagoraReactionChip(
+              emoji: '👍',
+              count: 2,
+              semanticLabel: 'Thumbs up, 2 reactions',
+              selected: selected,
+              onTap: () {},
+            ),
+          ),
+        );
+
+        expect(find.bySemanticsLabel('Thumbs up, 2 reactions'), findsOneWidget);
+        expect(
+          tester.getSemantics(find.bySemanticsLabel('Thumbs up, 2 reactions')),
+          containsSemantics(
+            isButton: true,
+            hasSelectedState: true,
+            isSelected: selected,
+          ),
+        );
+        handle.dispose();
+      },
+    );
+  }
+
+  testWidgets('the tap target is at least 48x48 around the 28px pill', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final handle = tester.ensureSemantics();
+    var taps = 0;
+    await tester.pumpWidget(
+      build(
+        LinagoraReactionChip(
+          emoji: '👍',
+          semanticLabel: 'Thumbs up',
+          onTap: () => taps++,
+        ),
+      ),
+    );
+
+    final pill = tester.getSize(
+      find.descendant(
+        of: find.byType(LinagoraReactionChip),
+        matching: find.byType(Material),
+      ),
+    );
+    expect(pill, const Size(28, 28));
+
+    final target = _globalRect(
+      tester.getSemantics(find.bySemanticsLabel('Thumbs up')),
+    );
+    expect(target.width, greaterThanOrEqualTo(48));
+    expect(target.height, greaterThanOrEqualTo(48));
+
+    // 10px above the pill is still inside a 48px target.
+    final center = tester.getCenter(find.byType(Material).last);
+    await tester.tapAt(center - const Offset(0, 14 + 9));
+    expect(taps, 1);
+    handle.dispose();
+  });
+
+  testWidgets('the remaining and more chips have a 48x48 tap target', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      build(
+        Row(
+          children: [
+            LinagoraReactionChip.remaining(
+              count: 4,
+              semanticLabel: 'Four more',
+              onTap: () {},
+            ),
+            LinagoraReactionChip.more(semanticLabel: 'Show all', onTap: () {}),
+          ],
+        ),
+      ),
+    );
+
+    for (final label in ['Four more', 'Show all']) {
+      final target = _globalRect(
+        tester.getSemantics(find.bySemanticsLabel(label)),
+      );
+      expect(target.width, greaterThanOrEqualTo(48), reason: label);
+      expect(target.height, greaterThanOrEqualTo(48), reason: label);
+    }
+    handle.dispose();
+  });
+}
+
+Rect _globalRect(SemanticsNode node) {
+  var rect = node.rect;
+  SemanticsNode? current = node;
+  while (current != null) {
+    final transform = current.transform;
+    if (transform != null) rect = MatrixUtils.transformRect(transform, rect);
+    current = current.parent;
+  }
+  return rect;
 }
