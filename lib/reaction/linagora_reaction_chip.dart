@@ -7,8 +7,13 @@ import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
 /// A pill of the reactions row displayed under a message bubble.
 class LinagoraReactionChip extends StatelessWidget {
-  /// Gap between two chips of the same row.
-  static const double spacing = LinagoraSpacing.base * 0.5;
+  /// Gap between two chips of the same row. It is 0 because each chip is a
+  /// transparent box of at least [minTapTarget] around its pill: a 28 dp pill
+  /// is 20 dp from its neighbour, a wider one keeps 4 dp.
+  static const double spacing = 0;
+
+  /// Smallest width and height of the chip, around its centered pill.
+  static const double minTapTarget = 48;
   static const double height = LinagoraSpacing.base * 3.5;
 
   static const double _contentSize = LinagoraSpacing.base * 2.5;
@@ -170,52 +175,75 @@ class LinagoraReactionChip extends StatelessWidget {
     final content = _content;
     final label = _label;
 
-    return Material(
-      color: selected ? sysColors.primaryContainer : sysColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: borderRadius,
-        side: BorderSide(
-          color: selected ? sysColors.primary : sysColors.onPrimary,
-        ),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: onLongPress,
-        onTapDown: onTapDown,
-        borderRadius: borderRadius,
-        child: Semantics(
-          button: onTap != null,
-          selected: _kind == _ChipKind.reaction ? selected : null,
-          label: semanticLabel,
-          excludeSemantics: semanticLabel != null,
-          child: Container(
-            height: height,
-            constraints: const BoxConstraints(minWidth: height),
-            padding: _padding,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (content != null)
-                  IconTheme.merge(
-                    data: IconThemeData(color: labelColor),
-                    child: SizedBox.square(
-                      dimension: _contentSize,
-                      child: content,
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      onLongPress: onLongPress,
+      onTapDown: onTapDown,
+      child: Semantics(
+        button: onTap != null,
+        selected: _kind == _ChipKind.reaction ? selected : null,
+        label: semanticLabel,
+        excludeSemantics: semanticLabel != null,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: minTapTarget,
+            minHeight: minTapTarget,
+          ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: LinagoraSpacing.base * 0.25,
+              ),
+              child: Material(
+                color: selected
+                    ? sysColors.primaryContainer
+                    : sysColors.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: borderRadius,
+                  side: BorderSide(
+                    color: selected ? sysColors.primary : sysColors.onPrimary,
+                  ),
+                ),
+                child: InkWell(
+                  onTap: onTap,
+                  onLongPress: onLongPress,
+                  onTapDown: onTapDown,
+                  excludeFromSemantics: true,
+                  borderRadius: borderRadius,
+                  child: Container(
+                    height: height,
+                    constraints: const BoxConstraints(minWidth: height),
+                    padding: _padding,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (content != null)
+                          IconTheme.merge(
+                            data: IconThemeData(color: labelColor),
+                            child: SizedBox.square(
+                              dimension: _contentSize,
+                              child: content,
+                            ),
+                          ),
+                        if (content != null && label != null)
+                          const SizedBox(width: _gap),
+                        if (label != null)
+                          Text(
+                            label,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: LinagoraTextTheme.material().bodyMedium
+                                ?.copyWith(color: labelColor),
+                          ),
+                      ],
                     ),
                   ),
-                if (content != null && label != null)
-                  const SizedBox(width: _gap),
-                if (label != null)
-                  Text(
-                    label,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: LinagoraTextTheme.material().bodyMedium?.copyWith(
-                      color: labelColor,
-                    ),
-                  ),
-              ],
+                ),
+              ),
             ),
           ),
         ),

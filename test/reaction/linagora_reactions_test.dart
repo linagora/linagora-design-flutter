@@ -94,6 +94,8 @@ void main() {
       of: find.byIcon(Icons.more_horiz_rounded),
       matching: find.byType(LinagoraReactionChip),
     );
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
     final handle = tester.ensureSemantics();
     tester.semantics.tap(find.semantics.byAction(SemanticsAction.tap).last);
     handle.dispose();
@@ -104,6 +106,8 @@ void main() {
   testWidgets('the chip showing all is labelled for screen readers', (
     tester,
   ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(
       MaterialApp(
@@ -131,10 +135,12 @@ void main() {
     expect(find.byIcon(Icons.more_horiz_rounded), findsNothing);
   });
 
-  testWidgets('7 reactions fit a single 28px row', (tester) async {
+  testWidgets('7 reactions fit a single 48px row of 28px pills', (
+    tester,
+  ) async {
     await pump(tester, count: 7, onShowAll: (_) {});
 
-    expect(tester.getSize(find.byType(LinagoraReactions)).height, 28);
+    expect(tester.getSize(find.byType(LinagoraReactions)).height, 48);
     expect(tester.takeException(), isNull);
   });
 
@@ -149,8 +155,13 @@ void main() {
     expect(find.text('💜'), findsNothing);
     expect(find.text('+4'), findsNothing);
     expect(find.byType(LinagoraReactionChip), findsNWidgets(2));
+    final first = find.byType(LinagoraReactionChip).first;
+    expect(tester.getSize(first).width, greaterThanOrEqualTo(48));
+    expect(tester.getSize(first).height, greaterThanOrEqualTo(48));
     expect(
-      tester.getSize(find.byType(LinagoraReactionChip).first),
+      tester.getSize(
+        find.descendant(of: first, matching: find.byType(Material)),
+      ),
       const Size(28, 28),
     );
 
@@ -162,7 +173,7 @@ void main() {
   testWidgets('a narrow width replaces the more button with +N', (
     tester,
   ) async {
-    await pump(tester, count: 2, onShowAll: (_) {}, width: 80);
+    await pump(tester, count: 2, onShowAll: (_) {}, width: 100);
 
     expect(tester.takeException(), isNull);
     expect(find.text('❤️'), findsOneWidget);
@@ -192,10 +203,11 @@ void main() {
     );
 
     for (var x = 2.0; x < 100; x += 4) {
-      await tester.tapAt(Offset(x, 14));
+      await tester.tapAt(Offset(x, 24));
     }
 
-    expect(taps, 7);
+    // Only the 48px box of the first chip is tappable.
+    expect(taps, 12);
   });
 
   testWidgets('takes the width of all its reactions when it is free to', (
@@ -222,5 +234,68 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('+4'), findsOneWidget);
+  });
+
+  testWidgets('adjacent chips have tap targets that do not overlap', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: LinagoraReactions(
+              reactions: [
+                for (final emoji in emojis.take(3))
+                  LinagoraReactionChip(
+                    emoji: emoji,
+                    semanticLabel: 'react $emoji',
+                    onTap: () {},
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    Rect target(String emoji) {
+      final node = tester.getSemantics(find.bySemanticsLabel('react $emoji'));
+      var rect = node.rect;
+      SemanticsNode? current = node;
+      while (current != null) {
+        final transform = current.transform;
+        if (transform != null) {
+          rect = MatrixUtils.transformRect(transform, rect);
+        }
+        current = current.parent;
+      }
+      return rect;
+    }
+
+    final rects = [for (final e in emojis.take(3)) target(e)];
+    final pills = [
+      for (final e in emojis.take(3))
+        tester.getRect(
+          find.descendant(
+            of: find.ancestor(
+              of: find.text(e),
+              matching: find.byType(LinagoraReactionChip),
+            ),
+            matching: find.byType(Material),
+          ),
+        ),
+    ];
+    for (var i = 0; i < pills.length - 1; i++) {
+      expect(pills[i + 1].left - pills[i].right, 20);
+    }
+    for (var i = 0; i < rects.length - 1; i++) {
+      expect(rects[i].width, greaterThanOrEqualTo(48));
+      expect(rects[i].right, lessThanOrEqualTo(rects[i + 1].left));
+    }
+    handle.dispose();
   });
 }
