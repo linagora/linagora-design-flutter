@@ -316,6 +316,109 @@ void _trailingWithActionTests() {
     'keeps the trailing widget a separate node',
     _trailingNextToActionIsSeparate,
   );
+  testWidgets(
+    'puts the trailing widget before the action in RTL',
+    _trailingBeforeActionInRtl,
+  );
+  testWidgets(
+    'does not open the row from the trailing widget',
+    _trailingNextToActionDoesNotOpenRow,
+  );
+  testWidgets(
+    'toggles a trailing switch as its own control',
+    _trailingSwitchIsOwnControl,
+  );
+}
+
+LinagoraPersonTile _tileWithTrailingAndAction({
+  required Widget trailing,
+  VoidCallback? onTap,
+  VoidCallback? onRemove,
+}) {
+  return LinagoraPersonTile(
+    name: 'Nora Hale',
+    onTap: onTap,
+    trailing: trailing,
+    action: LinagoraPersonTileAction(
+      key: LinagoraPersonTile.actionKey,
+      tooltip: 'Remove',
+      onPressed: onRemove ?? () {},
+    ),
+  );
+}
+
+Future<void> _trailingBeforeActionInRtl(WidgetTester tester) async {
+  await tester.pumpWidget(
+    _host(
+      _tileWithTrailingAndAction(trailing: const Text('deleted')),
+      direction: TextDirection.rtl,
+    ),
+  );
+
+  final name = tester.getRect(find.text('Nora Hale'));
+  final trailing = tester.getRect(find.text('deleted'));
+  final action = tester.getRect(find.byKey(LinagoraPersonTile.actionKey));
+  final row = tester.getRect(find.byType(LinagoraPersonTile));
+  expect(action.center.dx - row.left, 24);
+  expect(trailing.left - action.right, 16);
+  expect(trailing.right, lessThan(name.left));
+}
+
+Future<void> _trailingNextToActionDoesNotOpenRow(WidgetTester tester) async {
+  var taps = 0;
+  var removed = 0;
+  await tester.pumpWidget(
+    _host(
+      _tileWithTrailingAndAction(
+        trailing: const Text('deleted'),
+        onTap: () => taps++,
+        onRemove: () => removed++,
+      ),
+    ),
+  );
+
+  final trailing = tester.getRect(find.text('deleted'));
+  await tester.tapAt(trailing.center);
+  await tester.tapAt(trailing.centerRight + const Offset(8, 0));
+  expect(taps, 0);
+  expect(removed, 0);
+
+  await tester.tap(find.text('Nora Hale'));
+  expect(taps, 1);
+}
+
+Future<void> _trailingSwitchIsOwnControl(WidgetTester tester) async {
+  final semantics = tester.ensureSemantics();
+  var sendAs = false;
+  var taps = 0;
+  await tester.pumpWidget(
+    _host(
+      StatefulBuilder(
+        builder: (context, setState) => _tileWithTrailingAndAction(
+          onTap: () => taps++,
+          trailing: Switch(
+            value: sendAs,
+            onChanged: (value) => setState(() => sendAs = value),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  final rowNode = tester.getSemantics(find.text('Nora Hale'));
+  final switchNode = tester.getSemantics(find.byType(Switch));
+  expect(switchNode.id, isNot(rowNode.id));
+  expect(rowNode.label, 'Nora Hale');
+
+  await tester.tap(find.byType(Switch));
+  await tester.pump();
+  expect(sendAs, isTrue);
+  expect(taps, 0);
+  expect(
+    tester.getSemantics(find.byType(Switch)),
+    isSemantics(hasToggledState: true, isToggled: true),
+  );
+  semantics.dispose();
 }
 
 Future<void> _trailingBeforeAction(WidgetTester tester) async {
