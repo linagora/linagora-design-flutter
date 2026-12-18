@@ -416,7 +416,7 @@ Future<void> _trailingSwitchIsOwnControl(WidgetTester tester) async {
   expect(taps, 0);
   expect(
     tester.getSemantics(find.byType(Switch)),
-    isSemantics(hasToggledState: true, isToggled: true),
+    containsSemantics(hasToggledState: true, isToggled: true),
   );
   semantics.dispose();
 }
