@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
-import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 
 Future<void> _pumpScreen(WidgetTester tester, ThemeData theme) =>
     tester.pumpWidget(

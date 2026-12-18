@@ -22,6 +22,9 @@ void main() {
         .first,
   );
 
+  Size chipSize(WidgetTester tester) =>
+      tester.getSize(find.byType(LinagoraReactionChip));
+
   Color? borderColor(Material m) =>
       (m.shape as RoundedRectangleBorder).side.color;
 
@@ -38,6 +41,7 @@ void main() {
       );
 
       final material = chipMaterial(tester);
+      expect(chipSize(tester).height, LinagoraReactionChip.height);
       expect(borderColor(material), tokens.primary.main);
       expect(
         material.color,
@@ -60,9 +64,6 @@ void main() {
       expect(borderColor(material), isNot(tokens.primary.main));
     });
   }
-
-  Size chipSize(WidgetTester tester) =>
-      tester.getSize(find.byType(LinagoraReactionChip));
 
   testWidgets('reaction without count is a 28px circle centered on its emoji', (
     tester,
@@ -209,51 +210,6 @@ void main() {
     );
     expect(find.bySemanticsLabel(RegExp('3\$')), findsNothing);
     handle.dispose();
-  });
-
-  ShapeBorder? shapeOf(WidgetTester tester) => tester
-      .widget<Material>(
-        find.descendant(
-          of: find.byType(LinagoraReactionChip),
-          matching: find.byType(Material),
-        ),
-      )
-      .shape;
-
-  Color? colorOf(WidgetTester tester) => tester
-      .widget<Material>(
-        find.descendant(
-          of: find.byType(LinagoraReactionChip),
-          matching: find.byType(Material),
-        ),
-      )
-      .color;
-
-  testWidgets('a selected reaction has the primary tint and border', (
-    tester,
-  ) async {
-    final colors = LinagoraSysColors.material();
-    await tester.pumpWidget(
-      build(const LinagoraReactionChip(emoji: '👍', count: 2, selected: true)),
-    );
-
-    expect(colorOf(tester), colors.primaryContainer);
-    expect(
-      (shapeOf(tester) as RoundedRectangleBorder).side.color,
-      colors.primary,
-    );
-    expect(chipSize(tester).height, LinagoraReactionChip.height);
-  });
-
-  testWidgets('a reaction is not selected by default', (tester) async {
-    final colors = LinagoraSysColors.material();
-    await tester.pumpWidget(build(const LinagoraReactionChip(emoji: '👍')));
-
-    expect(colorOf(tester), colors.surface);
-    expect(
-      (shapeOf(tester) as RoundedRectangleBorder).side.color,
-      colors.onPrimary,
-    );
   });
 
   testWidgets('a selected reaction is selected for screen readers', (
