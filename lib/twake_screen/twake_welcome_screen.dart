@@ -92,10 +92,13 @@ class TwakeWelcomeScreen extends StatelessWidget {
                                 textAlign: TextAlign.center,
                                 style:
                                     descriptionTextStyle ??
-                                    const TextStyle(
+                                    TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w500,
-                                      color: Colors.black,
+                                      color:
+                                          TwakeWelcomeScreenStyle.descriptionColor(
+                                            context,
+                                          ),
                                     ),
                               ),
                             ],
@@ -135,14 +138,18 @@ class TwakeWelcomeScreen extends StatelessWidget {
                                   onTap: onSignInOnTap,
                                   title: signInTitle!,
                                   backgroundColor:
-                                      LinagoraSysColors.material().surface,
+                                      TwakeWelcomeScreenStyle.signInBackgroundColor(
+                                        context,
+                                      ),
                                   textStyle:
                                       createTwakeIdTextStyle ??
                                       TextStyle(
                                         fontSize: 17,
                                         fontWeight: FontWeight.w500,
-                                        color: LinagoraSysColors.material()
-                                            .primary,
+                                        color:
+                                            TwakeWelcomeScreenStyle.signInTextColor(
+                                              context,
+                                            ),
                                       ),
                                 ),
                               const SizedBox(height: 12),
@@ -186,8 +193,10 @@ class TwakeWelcomeScreen extends StatelessWidget {
                                           TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w500,
-                                            color: LinagoraSysColors.material()
-                                                .outlineVariantDark,
+                                            color:
+                                                TwakeWelcomeScreenStyle.privacyPolicyDescriptionColor(
+                                                  context,
+                                                ),
                                           ),
                                     ),
                                     InkWell(

@@ -26,7 +26,7 @@ class LinagoraAccountMenuActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraAccountSwitcherStyle.material();
+    final tokens = style ?? LinagoraAccountSwitcherStyle.of(context);
     final showManage = onManageAccount != null;
     return Column(
       mainAxisSize: MainAxisSize.min,

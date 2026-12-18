@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
+import '../twake_ui/twake_theme.dart';
+
 void main() {
   Widget build({
     String title = 'Stay in Paris',
@@ -15,8 +17,10 @@ void main() {
     bool selected = false,
     bool showDivider = true,
     VoidCallback? onTap,
+    ThemeData? theme,
   }) {
     return MaterialApp(
+      theme: theme,
       home: Scaffold(
         body: LinagoraAvatarListItem(
           avatar: const ColoredBox(color: Colors.blue),
@@ -131,11 +135,20 @@ void main() {
     expect(taps, 1);
   });
 
+  for (final MapEntry(key: mode, value: (theme, tokens))
+      in twakeThemes.entries) {
+    testWidgets('divider follows the $mode theme', (tester) async {
+      await tester.pumpWidget(build(theme: theme));
+
+      expect(dividerColor(tester), tokens.divider);
+    });
+  }
+
   testWidgets('divider is hidden when selected or disabled by showDivider', (
     tester,
   ) async {
     await tester.pumpWidget(build());
-    expect(dividerColor(tester), LinagoraDividerStyle.material().color);
+    expect(dividerColor(tester), isNot(Colors.transparent));
 
     await tester.pumpWidget(build(selected: true));
     expect(dividerColor(tester), Colors.transparent);

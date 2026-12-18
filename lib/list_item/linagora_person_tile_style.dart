@@ -79,6 +79,12 @@ class LinagoraPersonTileStyle {
 
   factory LinagoraPersonTileStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraPersonTileStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraPersonTileStyle.dark()
+          : LinagoraPersonTileStyle.material();
+
   static LinagoraPersonTileStyle _build(
     ({
       Color textColor,

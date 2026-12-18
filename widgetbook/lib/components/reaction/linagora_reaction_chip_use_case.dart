@@ -18,6 +18,7 @@ Widget linagoraReactionChipUseCase(BuildContext context) {
     label: 'Show count',
     initialValue: true,
   );
+  final selected = context.knobs.boolean(label: 'Selected');
   final count = context.knobs.int.slider(
     label: 'Count',
     initialValue: 12,
@@ -31,7 +32,7 @@ Widget linagoraReactionChipUseCase(BuildContext context) {
   );
 
   return ColoredBox(
-    color: const Color(0xFFF5F7FA),
+    color: Theme.of(context).colorScheme.surface,
     child: Padding(
       padding: const EdgeInsets.all(LinagoraSpacing.base * 3),
       child: Align(

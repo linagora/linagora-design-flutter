@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/multiple_account/models/twake_presentation_account.dart';
 import 'package:linagora_design_flutter/multiple_account/multiple_account_view.dart';
 
@@ -49,7 +48,8 @@ class MultipleAccountPicker {
             ),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: backgroundColor ?? LinagoraSysColors.material().onPrimary,
+          color: backgroundColor ??
+              Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: const BorderRadius.all(Radius.circular(16.0)),
         ),
         child: DraggableScrollableSheet(
@@ -98,7 +98,7 @@ class MultipleAccountPicker {
                           height: 88,
                           width: MediaQuery.of(context).size.width,
                           color: backgroundColor ??
-                              LinagoraSysColors.material().onPrimary,
+              Theme.of(context).colorScheme.surfaceContainerLowest,
                           child: InkWell(
                             highlightColor: highlightColor,
                             splashColor: splashColor,
@@ -113,7 +113,7 @@ class MultipleAccountPicker {
                               height: 48,
                               width: MediaQuery.of(context).size.width,
                               decoration: BoxDecoration(
-                                color: LinagoraSysColors.material().primary,
+                                color: Theme.of(context).colorScheme.primary,
                                 borderRadius: const BorderRadius.all(
                                   Radius.circular(100),
                                 ),
@@ -124,7 +124,7 @@ class MultipleAccountPicker {
                                   Icon(
                                     Icons.person_add_alt_outlined,
                                     size: 18,
-                                    color: LinagoraSysColors.material().onPrimary,
+                                    color: Theme.of(context).colorScheme.onPrimary,
                                   ),
                                   const SizedBox(width: 8),
                                   Text(

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button_size.dart';
 import 'package:linagora_design_flutter/buttons/linagora_icon_button.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/list_item/session_device_avatar.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_divider_style.dart';
@@ -140,14 +139,11 @@ class SessionDeviceListItem extends StatelessWidget {
                 left: LinagoraSpacing.base * 5,
               ),
               child: Divider(
-                height: LinagoraDividerStyle
-                    .material()
+                height: LinagoraDividerStyle.of(context)
                     .thickness,
-                thickness: LinagoraDividerStyle
-                    .material()
+                thickness: LinagoraDividerStyle.of(context)
                     .thickness,
-                color: LinagoraDividerStyle
-                    .material()
+                color: LinagoraDividerStyle.of(context)
                     .color,
               ),
             ),
@@ -175,7 +171,8 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = LinagoraSysColors.material();
+    final colors = Theme.of(context).colorScheme;
+    final tw = TwakeUiColors.of(context);
     final textTheme = LinagoraTextTheme.material();
     final textThemeExtension = LinagoraTextThemeExtension.material();
     final titleStyle = (isMobile
@@ -196,14 +193,14 @@ class _Content extends StatelessWidget {
         Text(
           lastActiveText,
           style: textTheme.bodyMedium
-              ?.copyWith(color: LinagoraRefColors.material().tertiary[30]),
+              ?.copyWith(color: colors.onSurfaceVariant),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         if (!verified)
           Text(
             unverifiedLabel,
-            style: textTheme.bodyMedium?.copyWith(color: colors.onWarning),
+            style: textTheme.bodyMedium?.copyWith(color: tw.warning.main),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -225,10 +222,10 @@ class _DeleteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = LinagoraSysColors.material();
+    final colors = Theme.of(context).colorScheme;
     return LinagoraIconButton(
       icon: Icons.delete_outline,
-      color: colors.onTertiaryContainer,
+      color: colors.onSurface,
       tooltip: tooltip,
       onPressed: onDelete,
       iconWidget: iconWidget,
