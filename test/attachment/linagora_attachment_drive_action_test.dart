@@ -66,11 +66,28 @@ void main() {
 
       await tester.tap(target);
       expect(actions, switch (state) {
-        LinagoraAttachmentDriveState.idle => ['save'],
+        LinagoraAttachmentDriveState.idle ||
+        LinagoraAttachmentDriveState.checking => ['save'],
         LinagoraAttachmentDriveState.saved => ['open'],
         _ => <String>[],
       });
       semantics.dispose();
     });
   }
+
+  testWidgets('checking state calls onSave when tapped', (tester) async {
+    var saves = 0;
+    await pumpAttachment(tester, LinagoraAttachmentDriveAction(
+      state: LinagoraAttachmentDriveState.checking,
+      saveLabel: 'Save to Drive',
+      checkingLabel: 'Checking Drive',
+      savingLabel: 'Saving to Drive',
+      savedLabel: 'Saved to Drive',
+      onSave: () => saves++,
+    ));
+
+    await tester.tap(find.byTooltip('Checking Drive'));
+
+    expect(saves, 1);
+  });
 }
