@@ -190,25 +190,43 @@ class TwakeWelcomeScreen extends StatelessWidget {
                                                 .outlineVariantDark,
                                           ),
                                     ),
-                                    InkWell(
-                                      focusColor: focusColor,
-                                      hoverColor: hoverColor,
-                                      highlightColor: highlightColor,
-                                      overlayColor: overlayColor,
-                                      splashColor: splashColor,
-                                      onTap: onPrivacyPolicyOnTap,
-                                      child: Text(
-                                        privacyPolicy!,
-                                        textAlign: TextAlign.center,
-                                        style:
-                                            privacyPolicyTextStyle ??
-                                            TextStyle(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w500,
-                                              color:
-                                                  LinagoraSysColors.material()
-                                                      .primary,
+                                    Semantics(
+                                      link: true,
+                                      child: InkWell(
+                                        focusColor: focusColor,
+                                        hoverColor: hoverColor,
+                                        highlightColor: highlightColor,
+                                        overlayColor: overlayColor,
+                                        splashColor: splashColor,
+                                        onTap: onPrivacyPolicyOnTap,
+                                        child: ConstrainedBox(
+                                          constraints: const BoxConstraints(
+                                            minWidth: 48,
+                                            minHeight: 48,
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
                                             ),
+                                            child: Center(
+                                              widthFactor: 1,
+                                              child: Text(
+                                                privacyPolicy!,
+                                                textAlign: TextAlign.center,
+                                                style:
+                                                    privacyPolicyTextStyle ??
+                                                    TextStyle(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color:
+                                                          LinagoraSysColors.material()
+                                                              .primary,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ],
