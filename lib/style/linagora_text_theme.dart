@@ -6,8 +6,10 @@ import 'package:linagora_design_flutter/style/linagora_text_style.dart';
 class LinagoraTextTheme {
   LinagoraTextTheme._();
 
-  static const String _package = 'linagora_design_flutter';
-  static const String _fontFamily = 'TwakeInter';
+  /// The family is already resolved to its package path instead of passing
+  /// `package:`, which would also prefix the app's inherited
+  /// [TextStyle.fontFamilyFallback] and leave non-Latin glyphs without a font.
+  static const String _fontFamily = 'packages/linagora_design_flutter/TwakeInter';
 
   static final TextTheme _material = _build(LinagoraTextStyle.material());
 
@@ -29,7 +31,7 @@ class LinagoraTextTheme {
         bodyLarge: tokens.bodyLarge,
         bodyMedium: tokens.bodyMedium,
         bodySmall: tokens.bodySmall,
-      ).apply(fontFamily: _fontFamily, package: _package);
+      ).apply(fontFamily: _fontFamily);
 }
 
 /// Material [TextTheme] is capped at 15 slot, the rest is
@@ -64,10 +66,8 @@ class LinagoraTextThemeExtension
   factory LinagoraTextThemeExtension.material() => _material;
 
   static LinagoraTextThemeExtension _build(LinagoraTextStyle tokens) {
-    TextStyle withFont(TextStyle style) => style.apply(
-          fontFamily: LinagoraTextTheme._fontFamily,
-          package: LinagoraTextTheme._package,
-        );
+    TextStyle withFont(TextStyle style) =>
+        style.apply(fontFamily: LinagoraTextTheme._fontFamily);
     return LinagoraTextThemeExtension(
       titleSemibold: withFont(tokens.titleSemibold),
       titleSmall2: withFont(tokens.titleSmall2),
