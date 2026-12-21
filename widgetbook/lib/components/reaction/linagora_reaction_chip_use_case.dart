@@ -18,7 +18,6 @@ Widget linagoraReactionChipUseCase(BuildContext context) {
     label: 'Show count',
     initialValue: true,
   );
-  final selected = context.knobs.boolean(label: 'Selected');
   final count = context.knobs.int.slider(
     label: 'Count',
     initialValue: 12,
