@@ -54,9 +54,10 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = this.style ?? LinagoraAttachmentChipStyle.of(context);
     final m = metrics ?? AttachmentChipMetrics.of(context);
-    final (label, onTap, icon) = switch (state) {
+    final (label, value, onTap, icon) = switch (state) {
       LinagoraAttachmentDriveState.idle => (
         saveLabel,
+        null,
         onSave,
         driveIcon ??
             attachmentAsset(
@@ -66,6 +67,8 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
             ),
       ),
       LinagoraAttachmentDriveState.checking => (
+        // Named by what a tap does; the status is the value.
+        saveLabel,
         checkingLabel,
         onSave,
         _spinningIcon(style, m),
@@ -73,10 +76,12 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
       LinagoraAttachmentDriveState.saving => (
         savingLabel,
         null,
+        null,
         _spinningIcon(style, m),
       ),
       LinagoraAttachmentDriveState.saved => (
         onOpen == null ? savedLabel : openLabel ?? savedLabel,
+        null,
         onOpen,
         checkIcon ??
             attachmentAsset(
@@ -103,6 +108,7 @@ class LinagoraAttachmentDriveAction extends StatelessWidget {
     final inset = this.inset;
     return AttachmentActionTarget(
       label: label,
+      value: value,
       onTap: onTap,
       minSize: inset == null
           ? const Size.square(AttachmentActionTarget.size)

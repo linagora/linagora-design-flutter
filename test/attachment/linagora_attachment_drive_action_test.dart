@@ -14,7 +14,7 @@ void main() {
     ),
     (
       LinagoraAttachmentDriveState.checking,
-      'Checking Drive',
+      'Save to Drive',
       'assets/images/attachment_saving_progress.svg',
     ),
     (
@@ -75,7 +75,14 @@ void main() {
     });
   }
 
-  testWidgets('checking state calls onSave when tapped', (tester) async {
+  _checkingSemanticsTest();
+}
+
+void _checkingSemanticsTest() {
+  testWidgets('checking is named by its save action with checking as value', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
     var saves = 0;
     await pumpAttachment(tester, LinagoraAttachmentDriveAction(
       state: LinagoraAttachmentDriveState.checking,
@@ -86,8 +93,21 @@ void main() {
       onSave: () => saves++,
     ));
 
-    await tester.tap(find.byTooltip('Checking Drive'));
-
+    expect(
+      tester.getSemantics(find.byType(LinagoraAttachmentDriveAction)),
+      matchesSemantics(
+        label: 'Save to Drive',
+        value: 'Checking Drive',
+        isButton: true,
+        isFocusable: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    await tester.tap(find.byTooltip('Save to Drive'));
     expect(saves, 1);
+    semantics.dispose();
   });
 }
