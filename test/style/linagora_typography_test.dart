@@ -102,7 +102,6 @@ void main() {
     test('every entry keeps the product font', () {
       final scale = LinagoraTypography.material();
 
-      // The package prefix is folded into the family by TextTheme.apply.
       for (final variant in LinagoraTypographyVariant.values) {
         expect(
           scale.resolve(variant).fontFamily,
@@ -271,6 +270,71 @@ void main() {
       );
 
       expect(tester.widget<Text>(find.text('Heads up')).style!.fontSize, 30);
+    });
+  });
+
+  group('inherited font fallback', () {
+    const appFallback = ['NotoSansArabic', 'NotoSansSC'];
+    const ambient = TextStyle(fontFamilyFallback: appFallback);
+
+    test('a text theme token keeps the app fallback unprefixed', () {
+      final textTheme = LinagoraTextTheme.material();
+      for (final style in [
+        textTheme.labelMedium,
+        textTheme.labelSmall,
+        textTheme.bodyMedium,
+        textTheme.bodySmall,
+      ]) {
+        final merged = ambient.merge(style);
+        expect(merged.fontFamilyFallback, appFallback);
+        expect(merged.fontFamily, 'packages/linagora_design_flutter/TwakeInter');
+      }
+    });
+
+    test('a text theme extension token keeps the app fallback unprefixed', () {
+      final merged =
+          ambient.merge(LinagoraTextThemeExtension.material().bodyMedium3);
+      expect(merged.fontFamilyFallback, appFallback);
+      expect(merged.fontFamily, 'packages/linagora_design_flutter/TwakeInter');
+    });
+
+    testWidgets('a sidebar section header renders with the app fallback',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(fontFamilyFallback: appFallback),
+          home: const Scaffold(
+            body: LinagoraSidebarSectionHeader(label: 'フォルダ'),
+          ),
+        ),
+      );
+
+      final paragraph = tester.widget<RichText>(
+        find.descendant(
+          of: find.byType(LinagoraSidebarSectionHeader),
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(paragraph.text.style!.fontFamilyFallback, appFallback);
+    });
+
+    testWidgets('a sidebar primary action renders with the app fallback',
+        (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(fontFamilyFallback: appFallback),
+          home: Scaffold(
+            body: LinagoraSidebarPrimaryAction(
+              label: '作成',
+              onPressed: () {},
+            ),
+          ),
+        ),
+      );
+
+      final paragraph = tester.widget<RichText>(find.byType(RichText).first);
+      expect(paragraph.text.toPlainText(), '作成');
+      expect(paragraph.text.style!.fontFamilyFallback, appFallback);
     });
   });
 }
