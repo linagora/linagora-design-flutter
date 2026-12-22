@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:linagora_design_flutter/file_transfer/linagora_file_transfer_layout.dart';
 import 'package:linagora_design_flutter/file_transfer/linagora_file_transfer_style.dart';
 import 'package:linagora_design_flutter/images/linagora_design_images.dart';
+import 'package:linagora_design_flutter/style/linagora_font_fallback.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// Content of the "Attaching file" dialog: title, description, a list of
@@ -79,7 +80,7 @@ class LinagoraFileTransferDialog extends StatelessWidget {
             ),
           ),
         ),
-        _buildFooter(tokens),
+        _buildFooter(context, tokens),
       ],
     );
   }
@@ -115,7 +116,10 @@ class LinagoraFileTransferDialog extends StatelessWidget {
         ),
       );
 
-  Widget _buildFooter(LinagoraFileTransferStyle tokens) => Align(
+  Widget _buildFooter(
+    BuildContext context,
+    LinagoraFileTransferStyle tokens,
+  ) => Align(
         alignment: layout == LinagoraFileTransferLayout.wide
             ? AlignmentDirectional.centerEnd
             : AlignmentDirectional.centerStart,
@@ -138,7 +142,8 @@ class LinagoraFileTransferDialog extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   visualDensity: VisualDensity.standard,
                   shape: const StadiumBorder(),
-                  textStyle: tokens.cancelTextStyle,
+                  textStyle: tokens.cancelTextStyle
+                      .withThemeFontFallback(Theme.of(context)),
                   foregroundColor: tokens.cancelTextStyle.color,
                 ),
                 child: Text(cancelLabel),

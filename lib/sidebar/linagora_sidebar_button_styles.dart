@@ -56,7 +56,7 @@ abstract final class LinagoraSidebarButtonStyles {
           borderRadius: BorderRadius.circular(_borderRadius),
         ),
       ),
-      textStyle: WidgetStatePropertyAll(_primaryActionTextStyle(theme)),
+      textStyle: WidgetStatePropertyAll(_primaryActionTextStyle()),
     );
   }
 
@@ -73,12 +73,8 @@ abstract final class LinagoraSidebarButtonStyles {
   static const double _pressedOverlayOpacity = 0.12;
   static const double _lineHeight = 18.4;
 
-  /// A button replaces the ambient text style, so the app's font fallback is
-  /// carried over here to keep non-Latin labels renderable.
-  static TextStyle? _primaryActionTextStyle(ThemeData theme) {
-    final base = LinagoraTextTheme.material().bodyMedium?.copyWith(
-      fontFamilyFallback: theme.textTheme.bodyMedium?.fontFamilyFallback,
-    );
+  static TextStyle? _primaryActionTextStyle() {
+    final base = LinagoraTextTheme.material().bodyMedium;
     final fontSize = base?.fontSize;
     if (fontSize == null) return base;
     return base?.copyWith(height: _lineHeight / fontSize);

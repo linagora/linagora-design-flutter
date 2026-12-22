@@ -9,6 +9,7 @@ import 'package:linagora_design_flutter/buttons/linagora_button_size.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button_variant.dart';
 import 'package:linagora_design_flutter/buttons/linagora_icon_button.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
+import 'package:linagora_design_flutter/style/linagora_font_fallback.dart';
 import 'package:linagora_design_flutter/style/linagora_typography.dart';
 
 /// A rounded, accent-tinted notice: a leading icon, an optional title, a
@@ -543,7 +544,10 @@ class LinagoraAlert extends StatelessWidget {
             (hasIcon ? iconSize + LinagoraSpacing.base : 0);
         final labelWidth = math.max(0.0, availableWidth - rigidContentWidth);
         final labelPainter = TextPainter(
-          text: TextSpan(text: action.label, style: textStyle),
+          text: TextSpan(
+            text: action.label,
+            style: textStyle.withThemeFontFallback(Theme.of(context)),
+          ),
           textDirection: Directionality.of(context),
           textScaler: MediaQuery.textScalerOf(context),
           locale: Localizations.maybeLocaleOf(context),

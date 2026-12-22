@@ -25,6 +25,7 @@
 ### Fixed
 
 * `TwakeWelcomeScreen`: on a small screen or with a large text scale, the buttons no longer cover the logo and the description. The content now scrolls with the buttons below it; phones where everything fits look the same.
+* `LinagoraTextTheme`, `LinagoraButton`, `LinagoraDialog`, `LinagoraSectionHeader` and the file transfer widgets keep the app's `fontFamilyFallback`, so Arabic, Japanese and other non-Latin labels no longer show boxes on web.
 
 ## 0.4.4
 
