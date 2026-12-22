@@ -298,4 +298,41 @@ void main() {
     }
     handle.dispose();
   });
+
+  for (final direction in TextDirection.values) {
+    testWidgets('pills are 20 apart after a 28 wide one and 4 apart after one '
+        'wider than 44, ${direction.name}', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Directionality(
+              textDirection: direction,
+              child: const LinagoraReactions(
+                reactions: [
+                  LinagoraReactionChip(emoji: '❤️'),
+                  LinagoraReactionChip(emoji: '💜', count: 128),
+                  LinagoraReactionChip(emoji: '💚'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final pills = find.descendant(
+        of: find.byType(LinagoraReactionChip),
+        matching: find.byType(Material),
+      );
+      final [first, wide, last] = [
+        for (var i = 0; i < 3; i++) tester.getRect(pills.at(i)),
+      ];
+      double gap(Rect before, Rect after) => direction == TextDirection.ltr
+          ? after.left - before.right
+          : before.left - after.right;
+
+      expect(first.width, 28);
+      expect(wide.width, greaterThan(44));
+      expect((gap(first, wide), gap(wide, last)), (20, 4));
+    });
+  }
 }

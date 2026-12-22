@@ -101,6 +101,44 @@ void main() {
     expect(find.text('+4'), findsOneWidget);
   });
 
+  for (final direction in TextDirection.values) {
+    for (final own in [false, true]) {
+      for (final count in [null, 2]) {
+        testWidgets('the first pill starts 8 from the bubble start, count '
+            '$count, own $own, ${direction.name}', (tester) async {
+          await pump(
+            tester,
+            Directionality(
+              textDirection: direction,
+              child: MessageBubble(
+                isOwnMessage: own,
+                isAlignedToEnd: own,
+                reactions: LinagoraReactions(
+                  reactions: [LinagoraReactionChip(emoji: '👍', count: count)],
+                ),
+                child: const SizedBox(width: 200, height: 40),
+              ),
+            ),
+          );
+
+          final bubble = tester.getRect(find.byType(DecoratedBox).first);
+          final pill = tester.getRect(
+            find.descendant(
+              of: find.byType(LinagoraReactionChip),
+              matching: find.byType(Material),
+            ),
+          );
+          expect(
+            direction == TextDirection.ltr
+                ? pill.left - bubble.left
+                : bubble.right - pill.right,
+            8,
+          );
+        });
+      }
+    }
+  }
+
   group('a two-line message ending with a link, above a reaction chip', () {
     var chipTaps = 0;
     var linkTaps = 0;

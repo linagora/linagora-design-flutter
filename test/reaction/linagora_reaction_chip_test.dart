@@ -27,7 +27,7 @@ void main() {
 
   void expectPillAtTop(WidgetTester tester) {
     final chip = tester.getRect(find.byType(LinagoraReactionChip));
-    expect(pillRect(tester).topCenter, chip.topCenter);
+    expect(pillRect(tester).topLeft, chip.topLeft);
   }
 
   void expectTapSized(WidgetTester tester) {
@@ -59,8 +59,9 @@ void main() {
 
       final emoji = tester.getRect(find.text('🇫🇷'));
       final pill = pillRect(tester);
-      expectPillAtTop(tester);
       debugDefaultTargetPlatformOverride = null;
+
+      expectPillAtTop(tester);
 
       expect(emoji.center.dy, pill.center.dy);
       // Apple Color Emoji is not centered in its advance: see the chip.
@@ -118,7 +119,7 @@ void main() {
   });
 
   final positions = <String, Offset Function(Rect)>{
-    'on the pill': (chip) => chip.center,
+    'on the pill': (chip) => chip.topLeft + const Offset(14, 14),
     'below the pill': (chip) => chip.bottomCenter - const Offset(0, 2),
   };
 
@@ -165,6 +166,37 @@ void main() {
       await tester.longPressAt(position(chip));
 
       expect((longPresses, taps), (1, 0));
+    });
+  }
+
+  for (final direction in TextDirection.values) {
+    testWidgets('the empty part of the box, after and below the pill, reaches '
+        'the chip once, ${direction.name}', (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        build(
+          Directionality(
+            textDirection: direction,
+            child: LinagoraReactionChip(emoji: '👍', onTap: () => taps++),
+          ),
+        ),
+      );
+
+      final chip = tester.getRect(find.byType(LinagoraReactionChip));
+      final pill = pillRect(tester);
+      final endX = direction == TextDirection.ltr
+          ? chip.right - 2
+          : chip.left + 2;
+      for (final point in [
+        Offset(endX, pill.center.dy),
+        Offset(pill.center.dx, chip.bottom - 2),
+        Offset(endX, chip.bottom - 2),
+      ]) {
+        expect(pill.contains(point), isFalse);
+        taps = 0;
+        await tester.tapAt(point);
+        expect(taps, 1, reason: '$point');
+      }
     });
   }
 
