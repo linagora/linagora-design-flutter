@@ -1,14 +1,21 @@
 ## Unreleased
 
+### Fixed
+
+* `TwakeWelcomeScreen`: the privacy policy link is its own link for screen readers, apart from the "By continuing" sentence, and its tap target is at least 48 dp high. At 100 % text scale the link block is about 28 dp taller, so the link text sits 14 dp higher and the buttons 28 dp higher.
+
+## 0.4.5
+
 ### Added
 
 * Save-to-Drive attachment chips with idle, checking, saving, and saved states, a separate download action, an overflow chip, and a save-all button with optional progress and stop controls.
 * `LinagoraCheckboxItem`: an option of a multiple-choice list, the checkbox counterpart of `LinagoraRadioItem` (Figma "Radio Card / Item", 57 high with a divider), with an optional subtitle and leading widget.
-* `LinagoraReactionChip` and `LinagoraReactionChip.image` take `selected`: a reaction the current user gave gets a `primaryContainer` background and a `primary` border, and is selected for screen readers.
+* `LinagoraReactionChip` and `LinagoraReactionChip.image` take `selected`: a reaction the current user gave gets a `primary` tint over the surface and a `primary` border, and is selected for screen readers.
 * `LinagoraPresence.doNotDisturb`: `LinagoraPresenceBadge` draws a moon in the error colour, with the size and the ring of the dot. `LinagoraPresenceBadgeStyle` gains `doNotDisturbColor` (the error colour in `material()` and `dark()`).
 
 ### Changed
 
+* `LinagoraPersonTile` takes `trailing` and `action` together, instead of an assert refusing both: the trailing widget sits before the remove button, outside the row's tap target and screen-reader node, so it can be a control such as a switch.
 * `LinagoraAttachmentChip` matches the Figma chip pixel for pixel: with actions the filename slot is a fixed 79, so every chip is 159 wide with the actions pinned to the end. The Drive and download icons are Figma's current assets (the cloud keeps its inner-only stroke), at full 16 dp frames.
 * `LinagoraAttachmentChip` follows `ThemeData.visualDensity`: compact keeps the Figma metrics, standard (phones) uses 20 dp icons, a 36 high pill, a 14 label and a 260 wide chip. Hover, tap and long-press regions stay inside the pill: the filename and the two actions tile its row, with no 48 dp overhang.
 * `LinagoraSettingItem.selectable(control: checkbox)` draws the Figma "Checkboxes" mark: filled primary when checked, instead of a grey outlined icon in both states.
@@ -18,7 +25,6 @@
 ### Fixed
 
 * `TwakeWelcomeScreen`: on a small screen or with a large text scale, the buttons no longer cover the logo and the description. The content now scrolls with the buttons below it; phones where everything fits look the same.
-* `TwakeWelcomeScreen`: the privacy policy link is its own link for screen readers, apart from the "By continuing" sentence, and its tap target is at least 48 dp high. At 100 % text scale the link block is about 28 dp taller, so the link text sits 14 dp higher and the buttons 28 dp higher.
 
 ## 0.4.4
 

@@ -40,7 +40,7 @@ class LinagoraDismissibleChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraDismissibleChipStyle.material();
+    final tokens = style ?? LinagoraDismissibleChipStyle.of(context);
     final leading = this.leading;
     final textDirection = Directionality.of(context);
     final pillHeight = MediaQuery.textScalerOf(context).scale(tokens.height);

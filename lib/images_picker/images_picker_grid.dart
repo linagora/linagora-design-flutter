@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/images_picker/asset_counter.dart';
 import 'package:linagora_design_flutter/images_picker/image_item_widget.dart';
 import 'package:linagora_design_flutter/images_picker/images_picker.dart';
@@ -202,7 +201,7 @@ class _ImagesPickerGridState extends State<ImagesPickerGrid> {
               child: widget.selectMoreImageWidget ?? Icon(
                 Icons.add_photo_alternate,
                 size: 40,
-                color: LinagoraSysColors.material().primary)
+                color: Theme.of(context).colorScheme.primary)
             );
           }
 

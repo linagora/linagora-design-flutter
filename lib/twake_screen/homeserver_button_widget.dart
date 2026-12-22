@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/twake_screen/homeserver_button_style.dart';
 
 class HomeserverButtonWidget extends StatelessWidget {
@@ -41,7 +40,7 @@ class HomeserverButtonWidget extends StatelessWidget {
             HomeserverButtonStyle.sizePaddingHorizontal,
         clipBehavior: Clip.antiAlias,
         decoration: ShapeDecoration(
-          color: backgroundColor ?? LinagoraSysColors.material().primary,
+          color: backgroundColor ?? Theme.of(context).colorScheme.primary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
               HomeserverButtonStyle.sizeBorderRadius,

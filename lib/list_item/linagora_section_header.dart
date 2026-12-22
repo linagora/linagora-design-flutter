@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
@@ -32,7 +31,7 @@ class LinagoraSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = LinagoraTextTheme.material();
-    final color = LinagoraRefColors.material().tertiary[20];
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
     final actionLabel = this.actionLabel;
 
     return Padding(

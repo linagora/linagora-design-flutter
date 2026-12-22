@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
@@ -120,7 +119,7 @@ class _ReactionTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sysColors = LinagoraSysColors.material();
+    final colors = Theme.of(context).colorScheme;
     final image = tab.image;
 
     return Material(
@@ -147,7 +146,7 @@ class _ReactionTab extends StatelessWidget {
                         tab.label,
                         maxLines: 1,
                         style: LinagoraTextTheme.material().titleMedium
-                            ?.copyWith(color: sysColors.onSurfaceVariant),
+                            ?.copyWith(color: colors.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -160,7 +159,7 @@ class _ReactionTab extends StatelessWidget {
                     ),
                     decoration: isSelected
                         ? BoxDecoration(
-                            color: sysColors.primary,
+                            color: colors.primary,
                             borderRadius: const BorderRadius.vertical(
                               top: Radius.circular(100),
                             ),

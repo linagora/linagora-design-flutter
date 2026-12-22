@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_state_layer.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/multiple_account/models/twake_presentation_account.dart';
 import 'package:linagora_design_flutter/multiple_account/multiple_account_picker.dart';
 
@@ -94,13 +92,13 @@ class MultipleAccountView extends StatelessWidget {
                                     margin: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: LinagoraSysColors.material().primary,
+                                      color: Theme.of(context).colorScheme.primary,
                                     ),
                                     child: Icon(
                                       Icons.check,
                                       size: 18,
                                       color:
-                                          LinagoraSysColors.material().onPrimary,
+                                          Theme.of(context).colorScheme.onPrimary,
                                     ),
                                   ),
                               ],
@@ -122,7 +120,7 @@ class MultipleAccountView extends StatelessWidget {
                                       Icon(
                                         Icons.settings_outlined,
                                         size: 18,
-                                        color: LinagoraSysColors.material().primary,
+                                        color: Theme.of(context).colorScheme.primary,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
@@ -139,9 +137,7 @@ class MultipleAccountView extends StatelessWidget {
                               padding: EdgeInsets.only(
                                   top: accounts[index].isActive ? 0 : 16),
                               child: Divider(
-                                color: LinagoraStateLayer(
-                                  LinagoraSysColors.material().surfaceTint,
-                                ).opacityLayer3,
+                                color: Theme.of(context).colorScheme.outlineVariant,
                                 thickness: 1,
                               ),
                             )

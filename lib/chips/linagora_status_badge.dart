@@ -13,7 +13,7 @@ class LinagoraStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraStatusBadgeStyle.material();
+    final tokens = style ?? LinagoraStatusBadgeStyle.of(context);
     return Align(
       alignment: AlignmentDirectional.centerStart,
       widthFactor: 1,

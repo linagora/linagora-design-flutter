@@ -23,8 +23,12 @@ class LinagoraPersonTileAction {
   });
 }
 
-/// A person or account row: optional avatar, name, optional detail, and
-/// either a trailing remove [action] or a custom [trailing] widget.
+/// A person or account row: optional avatar, name, optional detail, an
+/// optional custom [trailing] widget and an optional remove [action] at the end.
+///
+/// [trailing] alone belongs to the row: it is read and tapped with it. Next to
+/// an [action] it sits outside the row's tap target and screen-reader node, so
+/// it can be a control such as a switch.
 ///
 /// Read-only without [onTap]. [selected] paints the active row. Null means
 /// the row is not a selection control. Wrap rows in [LinagoraTileGroup] for
@@ -62,14 +66,11 @@ class LinagoraPersonTile extends StatelessWidget {
     this.onTap,
     this.selected,
     this.style,
-  }) : assert(
-         action == null || trailing == null,
-         'Use either action or trailing',
-       );
+  });
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraPersonTileStyle.material();
+    final tokens = style ?? LinagoraPersonTileStyle.of(context);
     final action = this.action;
 
     return Material(
@@ -78,13 +79,18 @@ class LinagoraPersonTile extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: _identity(tokens)),
-          if (action != null)
+          if (action != null) ...[
+            if (trailing case final trailing?) ...[
+              trailing,
+              SizedBox(width: tokens.trailingGap),
+            ],
             Padding(
               padding: EdgeInsetsDirectional.only(
                 end: tokens.actionEndPadding,
               ),
               child: _actionButton(tokens, action),
             ),
+          ],
         ],
       ),
     );
@@ -92,8 +98,8 @@ class LinagoraPersonTile extends StatelessWidget {
 
   Widget _identity(LinagoraPersonTileStyle tokens) {
     final avatar = this.avatar;
-    final trailing = this.trailing;
-    // Trailing sits under the remove column: keep the 40dp action slot empty.
+    final trailing = action == null ? this.trailing : null;
+    // Trailing alone sits under the remove column: keep the 40dp action slot empty.
     final padding = action != null
         ? tokens.padding.copyWith(end: tokens.trailingGap)
         : trailing != null

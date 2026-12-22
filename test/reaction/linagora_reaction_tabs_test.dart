@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
+import '../twake_ui/twake_theme.dart';
+
 void main() {
+  final lightTheme = twakeThemes['light']!.$1;
+  final darkTheme = twakeThemes['dark']!.$1;
   const tabs = [
     LinagoraReactionTab(label: 'All 5'),
     LinagoraReactionTab(label: '👍 3'),
@@ -17,9 +21,11 @@ void main() {
     int selectedIndex = 0,
     ValueChanged<int>? onSelected,
     double width = 400,
+    ThemeData? theme,
   }) {
     return tester.pumpWidget(
       MaterialApp(
+        theme: theme,
         home: Scaffold(
           body: Align(
             alignment: Alignment.topLeft,
@@ -37,11 +43,10 @@ void main() {
     );
   }
 
-  Finder indicator() => find.byWidgetPredicate(
+  Finder indicator([Color? color]) => find.byWidgetPredicate(
     (widget) =>
         widget is Container &&
-        (widget.decoration as BoxDecoration?)?.color ==
-            LinagoraSysColors.material().primary,
+        (widget.decoration as BoxDecoration?)?.color == color,
   );
 
   testWidgets('is 48px high with the first label 24px from the edge', (
@@ -57,17 +62,36 @@ void main() {
   testWidgets('only the selected tab shows the indicator, under its label', (
     tester,
   ) async {
-    await pump(tester, selectedIndex: 1);
+    await pump(tester, selectedIndex: 1, theme: lightTheme);
 
-    expect(indicator(), findsOneWidget);
+    final primary = TwakeUiColors.light.primary.main;
+    expect(indicator(primary), findsOneWidget);
     final label = tester.getRect(find.text('👍 3'));
     final bar = tester.getRect(
-      find.descendant(of: indicator(), matching: find.byType(DecoratedBox)),
+      find.descendant(
+        of: indicator(primary),
+        matching: find.byType(DecoratedBox),
+      ),
     );
     expect(bar.left, label.left + 2);
     expect(bar.right, label.right - 2);
     expect(bar.bottom, 48);
     expect(bar.height, 3);
+  });
+
+  testWidgets('the indicator and unselected labels follow the dark theme', (
+    tester,
+  ) async {
+    await pump(tester, selectedIndex: 1, theme: darkTheme);
+
+    expect(indicator(TwakeUiColors.dark.primary.main), findsOneWidget);
+    expect(
+      indicator(TwakeUiColors.light.primary.main),
+      findsNothing,
+      reason: 'dark primary differs from light primary',
+    );
+    final label = tester.widget<Text>(find.text('All 5'));
+    expect(label.style?.color, TwakeUiColors.dark.text.secondary);
   });
 
   testWidgets('tapping a tab reports its index', (tester) async {
@@ -142,9 +166,9 @@ void main() {
   });
 
   testWidgets('an out of range selectedIndex selects no tab', (tester) async {
-    await pump(tester, selectedIndex: 5);
+    await pump(tester, selectedIndex: 5, theme: lightTheme);
 
     expect(tester.takeException(), isNull);
-    expect(indicator(), findsNothing);
+    expect(indicator(TwakeUiColors.light.primary.main), findsNothing);
   });
 }

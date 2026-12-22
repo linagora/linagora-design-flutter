@@ -28,14 +28,13 @@ class TwakeInkWell extends StatefulWidget {
 class TwakeInkWellState extends State<TwakeInkWell> {
   @override
   Widget build(BuildContext context) {
+    final hoverStyle = LinagoraHoverStyle.of(context);
     return Material(
-      borderRadius: LinagoraHoverStyle.material().borderRadius,
-      color: widget.isSelected
-          ? LinagoraHoverStyle.material().selectedColor
-          : Colors.transparent,
+      borderRadius: hoverStyle.borderRadius,
+      color: widget.isSelected ? hoverStyle.selectedColor : Colors.transparent,
       child: InkWell(
-        borderRadius: LinagoraHoverStyle.material().hoverBorderRadius,
-        splashColor: LinagoraHoverStyle.material().hoverColor,
+        borderRadius: hoverStyle.hoverBorderRadius,
+        splashColor: hoverStyle.hoverColor,
         onTap: widget.onTap,
         onSecondaryTapDown: widget.onSecondaryTapDown,
         onHover: widget.onHover,

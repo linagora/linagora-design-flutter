@@ -127,7 +127,7 @@ class _LinagoraAccountSwitcherState<T>
   FocusNode? _focusAtPointerDown;
 
   LinagoraAccountSwitcherStyle get _tokens =>
-      widget.style ?? LinagoraAccountSwitcherStyle.material();
+      widget.style ?? LinagoraAccountSwitcherStyle.of(context);
 
   @override
   void didChangeDependencies() {

@@ -22,7 +22,7 @@ class LinagoraAccountMenuShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = style ?? LinagoraAccountSwitcherStyle.material();
+    final tokens = style ?? LinagoraAccountSwitcherStyle.of(context);
     return Material(
       key: menuMaterialKey,
       type: MaterialType.transparency,

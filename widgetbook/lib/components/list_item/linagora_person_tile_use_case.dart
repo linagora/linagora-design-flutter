@@ -3,7 +3,7 @@ import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
-enum _PersonTileTrailing { none, remove, check, status }
+enum _PersonTileTrailing { none, remove, check, status, statusAndRemove }
 
 class _PersonTileKnobs {
   final String name;
@@ -84,7 +84,7 @@ Widget? _trailingFor(
         Icons.check,
         color: isDark ? const Color(0xFF9BBEFA) : const Color(0xFF0A84FF),
       ),
-    _PersonTileTrailing.status => Text(
+    _PersonTileTrailing.status || _PersonTileTrailing.statusAndRemove => Text(
         'deleted',
         style: style.subtitleTextStyle,
       ),
@@ -113,7 +113,8 @@ Widget linagoraPersonTileUseCase(BuildContext context) {
               textStyle: _initialsStyle(style.avatarSize),
             )
           : null,
-      action: knobs.trailing == _PersonTileTrailing.remove
+      action: knobs.trailing == _PersonTileTrailing.remove ||
+              knobs.trailing == _PersonTileTrailing.statusAndRemove
           ? const LinagoraPersonTileAction(
               tooltip: 'Remove',
               onPressed: _noop,

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/chat/bubble_shape.dart';
 import 'package:linagora_design_flutter/chat/bubble_with_reactions.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 
 /// The kind of content a [MessageBubble] holds, used to pick its inner padding.
@@ -119,11 +117,13 @@ class MessageBubble extends StatelessWidget {
         BubbleContentType.other => kBubbleContentPadding,
       };
 
-  Color get _resolvedColor =>
-      color ??
-      (isOwnMessage
-          ? LinagoraRefColors.material().primary[95]!
-          : LinagoraSysColors.material().onPrimary);
+  Color _resolvedColor(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return color ??
+        (isOwnMessage
+            ? colors.secondaryContainer
+            : colors.surfaceContainerLowest);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +136,7 @@ class MessageBubble extends StatelessWidget {
       padding: _resolvedPadding,
       decoration: _isDecorated
           ? ShapeDecoration(
-              color: _resolvedColor,
+              color: _resolvedColor(context),
               shadows: shadows,
               shape: BubbleShape(
                 borderRadius: borderRadius,
