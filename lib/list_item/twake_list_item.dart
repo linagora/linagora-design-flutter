@@ -22,7 +22,7 @@ class TwakeListItem extends StatelessWidget {
       padding: padding,
       height: height,
       decoration: BoxDecoration(
-        border: LinagoraDividerStyle.material().borderDecoration,
+        border: LinagoraDividerStyle.of(context).borderDecoration,
       ),
       child: child,
     );

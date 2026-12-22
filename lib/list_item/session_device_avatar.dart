@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
+import 'package:linagora_design_flutter/twake_ui/twake_ui_colors.dart';
 
 /// A circular status avatar for a device/session: a solid success/warning
 /// circle holding a platform glyph, with a warning badge overlaid when
@@ -35,7 +35,8 @@ class SessionDeviceAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = LinagoraSysColors.material();
+    final colors = Theme.of(context).colorScheme;
+    final tw = TwakeUiColors.of(context);
     // Figma: 44px avatar → ~18.86px badge circle → ~13.3px warning glyph.
     final badgeSize = size * 18.86 / 44;
     final badgeIconSize = size * 13.3 / 44;
@@ -50,7 +51,7 @@ class SessionDeviceAvatar extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: verified ? colors.success : colors.warning,
+              color: verified ? tw.success.main : tw.warning.main,
             ),
             child: Center(
               child: iconWidget != null
@@ -58,7 +59,7 @@ class SessionDeviceAvatar extends StatelessWidget {
                   : Icon(
                       icon,
                       size: glyphSize,
-                      color: colors.onSuccess,
+                      color: tw.success.contrastText,
                     ),
             ),
           ),
@@ -72,12 +73,12 @@ class SessionDeviceAvatar extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: colors.onPrimary,
+                  color: colors.surfaceContainerLowest,
                 ),
                 child: Icon(
                   Icons.warning_rounded,
                   size: badgeIconSize,
-                  color: colors.onWarning,
+                  color: tw.warning.main,
                 ),
               ),
             ),
