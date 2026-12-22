@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
@@ -108,6 +109,94 @@ void main() {
 
     expect(taps, 1);
     expect(longPresses, 1);
+  });
+
+  final positions = <String, Offset Function(Rect)>{
+    'on the pill': (chip) => chip.center,
+    'in the margin': (chip) => chip.topCenter + const Offset(0, 2),
+  };
+
+  for (final MapEntry(key: where, value: position) in positions.entries) {
+    testWidgets('a 200ms press $where calls onTapDown and onTap once', (
+      tester,
+    ) async {
+      var downs = 0;
+      var taps = 0;
+      await tester.pumpWidget(
+        build(
+          LinagoraReactionChip.remaining(
+            count: 4,
+            onTapDown: (_) => downs++,
+            onTap: () => taps++,
+          ),
+        ),
+      );
+
+      final chip = tester.getRect(find.byType(LinagoraReactionChip));
+      final gesture = await tester.startGesture(position(chip));
+      await tester.pump(const Duration(milliseconds: 200));
+      await gesture.up();
+
+      expect((downs, taps), (1, 1));
+    });
+
+    testWidgets('a long press $where calls onLongPress once, not onTap', (
+      tester,
+    ) async {
+      var taps = 0;
+      var longPresses = 0;
+      await tester.pumpWidget(
+        build(
+          LinagoraReactionChip(
+            emoji: '👍',
+            onTap: () => taps++,
+            onLongPress: () => longPresses++,
+          ),
+        ),
+      );
+
+      final chip = tester.getRect(find.byType(LinagoraReactionChip));
+      await tester.longPressAt(position(chip));
+
+      expect((longPresses, taps), (1, 0));
+    });
+  }
+
+  testWidgets('a labelled chip is one button that the keyboard focuses', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      build(
+        LinagoraReactionChip(
+          emoji: '👍',
+          count: 3,
+          semanticLabel: 'Thumbs up',
+          selected: true,
+          onTap: () {},
+        ),
+      ),
+    );
+    Matcher button({required bool focused}) => containsSemantics(
+      label: 'Thumbs up',
+      isButton: true,
+      hasSelectedState: true,
+      isSelected: true,
+      isFocusable: true,
+      isFocused: focused,
+      hasTapAction: true,
+      hasFocusAction: true,
+    );
+    final node = find.bySemanticsLabel('Thumbs up');
+
+    expect(find.semantics.byAction(SemanticsAction.tap), findsOne);
+    expect(tester.getSemantics(node), button(focused: false));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+
+    expect(tester.getSemantics(node), button(focused: true));
+    handle.dispose();
   });
 
   for (final count in [4, 12, 128]) {

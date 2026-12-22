@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
@@ -98,5 +99,84 @@ void main() {
       lessThanOrEqualTo(200),
     );
     expect(find.text('+4'), findsOneWidget);
+  });
+
+  group('a two-line message ending with a link, above a reaction chip', () {
+    var chipTaps = 0;
+    var linkTaps = 0;
+    final text = find.textContaining('a link', findRichText: true);
+    final pill = find.descendant(
+      of: find.byType(LinagoraReactionChip),
+      matching: find.byType(Material),
+    );
+
+    Future<void> pumpMessage(WidgetTester tester) {
+      chipTaps = linkTaps = 0;
+      final link = TapGestureRecognizer()..onTap = () => linkTaps++;
+      addTearDown(link.dispose);
+      return pump(
+        tester,
+        MessageBubble(
+          reactions: LinagoraReactions(
+            reactions: [
+              LinagoraReactionChip(
+                emoji: '👍',
+                count: 2,
+                onTap: () => chipTaps++,
+              ),
+            ],
+          ),
+          child: Text.rich(
+            TextSpan(
+              text: 'First line of the message\n',
+              children: [
+                TextSpan(text: 'a link on the last line', recognizer: link),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('draws the pill from 4 above the bubble bottom to 24 below', (
+      tester,
+    ) async {
+      await pumpMessage(tester);
+
+      final bubble = tester.getRect(find.byType(DecoratedBox).first);
+      final drawn = tester.getRect(pill);
+      expect(
+        (drawn.top - bubble.bottom, drawn.bottom - bubble.bottom),
+        (-4, 24),
+      );
+    });
+
+    testWidgets('gives the link its tap just above the chip', (tester) async {
+      await pumpMessage(tester);
+
+      final x = tester.getCenter(pill).dx;
+      final bottom = tester.getRect(text).bottom;
+      for (final up in [10, 5, 1]) {
+        await tester.tapAt(Offset(x, bottom - up));
+      }
+
+      expect((linkTaps, chipTaps), (3, 0));
+    });
+
+    testWidgets('keeps a 48 high chip target below the text', (tester) async {
+      await pumpMessage(tester);
+
+      final x = tester.getCenter(pill).dx;
+      final message = tester.getRect(find.byType(MessageBubble));
+      final hits = <double>[];
+      for (var y = message.top + 0.5; y < message.bottom; y++) {
+        final before = chipTaps;
+        await tester.tapAt(Offset(x, y));
+        if (chipTaps > before) hits.add(y);
+      }
+
+      expect(hits.length, greaterThanOrEqualTo(48));
+      expect(hits.first, greaterThan(tester.getRect(text).bottom));
+    });
   });
 }

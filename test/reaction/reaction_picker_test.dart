@@ -65,7 +65,7 @@ void main() {
       expect(button, findsOne);
       expect(
         button.evaluate().single,
-        isSemantics(isButton: true, hasTapAction: true),
+        containsSemantics(isButton: true, hasTapAction: true),
       );
       expect(find.semantics.byLabel(RegExp(customText)), findsNothing);
 
