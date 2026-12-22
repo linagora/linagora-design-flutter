@@ -30,6 +30,7 @@ class ReactionsDialogWidget extends StatefulWidget {
     this.onPickEmojiReactionAction,
     this.enableMoreEmojiWidget,
     this.emojiSize,
+    this.moreEmojiSemanticLabel,
   });
 
   // The message widget to be displayed in the dialog
@@ -90,6 +91,8 @@ class ReactionsDialogWidget extends StatefulWidget {
 
   final double? emojiSize;
 
+  final String? moreEmojiSemanticLabel;
+
   @override
   State<ReactionsDialogWidget> createState() => _ReactionsDialogWidgetState();
 }
@@ -147,6 +150,8 @@ class _ReactionsDialogWidgetState extends State<ReactionsDialogWidget> {
                                 onPickEmojiReactionAction:
                                     widget.onPickEmojiReactionAction,
                                 emojiSize: widget.emojiSize,
+                                moreEmojiSemanticLabel:
+                                    widget.moreEmojiSemanticLabel,
                               ),
                         ),
                       ),

@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:linagora_design_flutter/reaction/app_emojis.dart';
 
-typedef OnClickEmojiReactionAction = void Function(
-  String emoji,
-);
+typedef OnClickEmojiReactionAction = void Function(String emoji);
 
 typedef OnPickEmojiReactionAction = void Function();
 
@@ -25,6 +23,10 @@ class ReactionsPicker extends StatelessWidget {
   final Widget? moreEmojiWidget;
   final bool? enableMoreEmojiWidget;
 
+  /// Read by screen readers for the button that opens all the emojis, instead
+  /// of the content of [moreEmojiWidget].
+  final String? moreEmojiSemanticLabel;
+
   const ReactionsPicker({
     super.key,
     this.onClickEmojiReactionAction,
@@ -41,6 +43,7 @@ class ReactionsPicker extends StatelessWidget {
     this.moreEmojiWidget,
     this.enableMoreEmojiWidget = true,
     this.emojiSize = 28,
+    this.moreEmojiSemanticLabel,
   });
 
   @override
@@ -58,12 +61,14 @@ class ReactionsPicker extends StatelessWidget {
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    color: backgroundColor ??
+                    color:
+                        backgroundColor ??
                         LinagoraSysColors.material().onPrimary,
                     borderRadius: BorderRadius.all(
                       Radius.circular(borderRadius),
                     ),
-                    boxShadow: boxShadow ??
+                    boxShadow:
+                        boxShadow ??
                         const [
                           BoxShadow(
                             color: Color(0x26000000),
@@ -80,22 +85,24 @@ class ReactionsPicker extends StatelessWidget {
                         ],
                   ),
                   child: Row(
-                    children: (emojis ?? AppEmojis.emojisDefault).map((emoji) {
-                      return InkWell(
-                        onTap: () async {
-                          Navigator.of(context).pop();
-                          onClickEmojiReactionAction?.call(emoji);
-                        },
-                        highlightColor: Colors.transparent,
-                        hoverColor: Colors.transparent,
-                        splashColor: Colors.transparent,
-                        focusColor: Colors.transparent,
-                        child: Container(
-                          height: emojiSize ?? 40,
-                          width: emojiSize ?? 40,
-                          alignment: Alignment.center,
-                          decoration:
-                              myEmojiReacted != null && myEmojiReacted == emoji
+                    children:
+                        (emojis ?? AppEmojis.emojisDefault).map((emoji) {
+                          return InkWell(
+                            onTap: () async {
+                              Navigator.of(context).pop();
+                              onClickEmojiReactionAction?.call(emoji);
+                            },
+                            highlightColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            child: Container(
+                              height: emojiSize ?? 40,
+                              width: emojiSize ?? 40,
+                              alignment: Alignment.center,
+                              decoration:
+                                  myEmojiReacted != null &&
+                                      myEmojiReacted == emoji
                                   ? BoxDecoration(
                                       color: LinagoraSysColors.material()
                                           .onSurface
@@ -103,47 +110,34 @@ class ReactionsPicker extends StatelessWidget {
                                       shape: BoxShape.circle,
                                     )
                                   : null,
-                          margin: const EdgeInsets.symmetric(
-                            vertical: 4,
-                            horizontal: 3,
-                          ),
-                          child: Text(
-                            emoji,
-                            style:
-                                emojiTextStyle ?? const TextStyle(fontSize: 28),
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      );
-                    }).toList()
-                      ..addAll(
-                        [
+                              // 2 and not 3: six emojis and the 48 dp button have
+                              // to fit the 320 dp a 360 dp phone leaves in a dialog.
+                              margin: const EdgeInsets.symmetric(
+                                vertical: 4,
+                                horizontal: 2,
+                              ),
+                              child: Text(
+                                emoji,
+                                style:
+                                    emojiTextStyle ??
+                                    const TextStyle(fontSize: 28),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          );
+                        }).toList()..addAll([
                           if (enableMoreEmojiWidget ?? false)
                             InkWell(
                               highlightColor: Colors.transparent,
                               hoverColor: Colors.transparent,
                               splashColor: Colors.transparent,
                               focusColor: Colors.transparent,
-                              child: moreEmojiWidget ??
-                                  Container(
-                                    margin: const EdgeInsets.only(
-                                      top: 4,
-                                      right: 4,
-                                      bottom: 4,
-                                    ),
-                                    child: Icon(
-                                      Icons.expand_circle_down,
-                                      size: 32,
-                                      color: LinagoraRefColors.material()
-                                          .neutral[80],
-                                    ),
-                                  ),
+                              child: _moreEmojiButton(),
                               onTap: () {
                                 onPickEmojiReactionAction?.call();
                               },
                             ),
-                        ],
-                      ),
+                        ]),
                   ),
                 ),
               ],
@@ -151,6 +145,30 @@ class ReactionsPicker extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+
+  Widget _moreEmojiButton() {
+    final button =
+        moreEmojiWidget ??
+        Container(
+          width: 48,
+          height: 48,
+          alignment: Alignment.centerRight,
+          padding: const EdgeInsets.only(right: 4),
+          child: Icon(
+            Icons.expand_circle_down,
+            size: 32,
+            color: LinagoraRefColors.material().neutral[80],
+          ),
+        );
+    if (moreEmojiSemanticLabel == null) return button;
+
+    return Semantics(
+      button: true,
+      label: moreEmojiSemanticLabel,
+      excludeSemantics: true,
+      child: button,
     );
   }
 }
