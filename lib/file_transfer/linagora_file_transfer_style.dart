@@ -9,8 +9,10 @@ import 'package:linagora_design_flutter/file_transfer/linagora_file_transfer_lay
 /// the whole set; use [copyWith] to change a few tokens.
 @immutable
 class LinagoraFileTransferStyle {
-  static const String _package = 'linagora_design_flutter';
-  static const String _fontFamily = 'TwakeInter';
+  /// Resolved path instead of `package:`, which would also prefix the app's
+  /// inherited [TextStyle.fontFamilyFallback].
+  static const String _fontFamily =
+      'packages/linagora_design_flutter/TwakeInter';
   static const Color _primary = Color(0xFF0A84FF);
   static const Color _titleColor = Color(0xE6424244);
   static const Color _secondaryText = Color(0xFF737373);
@@ -112,10 +114,7 @@ class LinagoraFileTransferStyle {
     required this.closeIconColor,
   });
 
-  static const TextStyle _baseText = TextStyle(
-    fontFamily: _fontFamily,
-    package: _package,
-  );
+  static const TextStyle _baseText = TextStyle(fontFamily: _fontFamily);
 
   static TextStyle _text(
     double size,

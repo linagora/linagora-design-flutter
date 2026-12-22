@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
+import 'package:linagora_design_flutter/style/linagora_font_fallback.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
 /// Caption above a section of a list, with an optional trailing action.
@@ -57,7 +58,8 @@ class LinagoraSectionHeader extends StatelessWidget {
               onPressed: onActionTap,
               style: TextButton.styleFrom(
                 foregroundColor: color,
-                textStyle: textTheme.labelMedium,
+                textStyle: textTheme.labelMedium
+                    ?.withThemeFontFallback(Theme.of(context)),
                 padding: _actionPadding,
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,

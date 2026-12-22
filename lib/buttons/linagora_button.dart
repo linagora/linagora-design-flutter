@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button_size.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button_variant.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
+import 'package:linagora_design_flutter/style/linagora_font_fallback.dart';
 
 class LinagoraButton extends StatelessWidget {
   /// Default icon size, supplied through the generated [ButtonStyle].
@@ -212,7 +213,10 @@ class LinagoraButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final defaultStyle = _buildStyle(context);
     // Caller values take precedence over the defaults.
-    final buttonStyle = style?.merge(defaultStyle) ?? defaultStyle;
+    final buttonStyle = _withFontFallback(
+      Theme.of(context),
+      style?.merge(defaultStyle) ?? defaultStyle,
+    );
     final child = _buildChild();
 
     final button = switch (variant) {
@@ -349,6 +353,16 @@ class LinagoraButton extends StatelessWidget {
         Size(0, minimumHeight ?? height ?? _sizeHeight),
       ),
       padding: WidgetStatePropertyAll(padding ?? _sizePadding),
+    );
+  }
+
+  ButtonStyle _withFontFallback(ThemeData theme, ButtonStyle style) {
+    final textStyle = style.textStyle;
+    if (textStyle == null) return style;
+    return style.copyWith(
+      textStyle: WidgetStateProperty.resolveWith(
+        (states) => textStyle.resolve(states)?.withThemeFontFallback(theme),
+      ),
     );
   }
 

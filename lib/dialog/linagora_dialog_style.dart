@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 /// `style` to override the whole set; use [copyWith] to change a few tokens.
 @immutable
 class LinagoraDialogStyle {
-  static const String _package = 'linagora_design_flutter';
-  static const String _fontFamily = 'TwakeInter';
+  /// Resolved path instead of `package:`, which would also prefix the app's
+  /// inherited [TextStyle.fontFamilyFallback].
+  static const String _fontFamily =
+      'packages/linagora_design_flutter/TwakeInter';
   static const Color _primary = Color(0xFF0A84FF);
   static const Color _textColor = Color(0xE6424244);
 
@@ -89,7 +91,6 @@ class LinagoraDialogStyle {
   ) =>
       TextStyle(
         fontFamily: _fontFamily,
-        package: _package,
         fontSize: size,
         height: lineHeight / size,
         fontWeight: weight,
