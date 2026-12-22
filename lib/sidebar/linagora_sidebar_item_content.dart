@@ -422,7 +422,10 @@ class _SidebarItemPositionedExpandControl extends StatelessWidget {
     final double labelWidth = math.max(0, contentWidth - leadingWidth);
     final double maxTitleWidth = math.max(0, labelWidth - gap - controlWidth);
     final painter = TextPainter(
-      text: TextSpan(text: item.label, style: style.labelTextStyle),
+      text: TextSpan(
+        text: item.label,
+        style: style.labelTextStyle.withThemeFontFallback(Theme.of(context)),
+      ),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,

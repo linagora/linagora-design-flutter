@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button.dart';
 import 'package:linagora_design_flutter/sidebar/linagora_sidebar_style.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
+import 'package:linagora_design_flutter/style/linagora_font_fallback.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
 /// Ready-made [ButtonStyle]s for sidebar navigation actions.
@@ -56,7 +57,9 @@ abstract final class LinagoraSidebarButtonStyles {
           borderRadius: BorderRadius.circular(_borderRadius),
         ),
       ),
-      textStyle: WidgetStatePropertyAll(_primaryActionTextStyle()),
+      textStyle: WidgetStatePropertyAll(
+        _primaryActionTextStyle()?.withThemeFontFallback(theme),
+      ),
     );
   }
 
