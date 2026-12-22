@@ -90,18 +90,28 @@ class LinagoraSegmentedTabsStyle {
   static final LinagoraSegmentedTabsStyle _dark = _build((
     trackColor: const Color(0x14FFFFFF),
     // Selected thumb: Background/paper.
-    selectedColor: const Color(0xFF3E424A),
+    // A dark overlay keeps the selected segment below the track on any surface.
+    selectedColor: const Color(0x29000000),
     // Selected label: Primary/main. Unselected: Text/secondary @ 64%.
     selectedTextColor: const Color(0xFF91BFFF),
     unselectedTextColor: const Color(0xA3FFFFFF),
     hoveredTextColor: const Color(0xE6FFFFFF),
     disabledTextColor: const Color(0x61FFFFFF),
     focusColor: const Color(0xFF91BFFF),
-  ));
+  )).copyWith(
+    // White on the light blue badge reads at under 2:1, so the count goes dark.
+    badgeTextStyle: _text(const Color(0xFF1C1B1F)).copyWith(fontSize: 11, height: 1),
+  );
 
   factory LinagoraSegmentedTabsStyle.material() => _material;
 
   factory LinagoraSegmentedTabsStyle.dark() => _dark;
+
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraSegmentedTabsStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraSegmentedTabsStyle.dark()
+          : LinagoraSegmentedTabsStyle.material();
 
   static LinagoraSegmentedTabsStyle _build(
     ({

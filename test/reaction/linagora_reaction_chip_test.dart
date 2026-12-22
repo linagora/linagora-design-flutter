@@ -5,12 +5,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 
+import '../twake_ui/twake_theme.dart';
+
 void main() {
-  Widget build(Widget chip) {
+  Widget build(Widget chip, {ThemeData? theme}) {
     return MaterialApp(
+      theme: theme,
       home: Scaffold(body: Row(children: [chip])),
     );
   }
+
+  Material chipMaterial(WidgetTester tester) => tester.widget<Material>(
+    find
+        .descendant(
+          of: find.byType(LinagoraReactionChip),
+          matching: find.byType(Material),
+        )
+        .first,
+  );
 
   Size chipSize(WidgetTester tester) =>
       tester.getSize(find.byType(LinagoraReactionChip));
@@ -33,6 +45,47 @@ void main() {
   void expectTapSized(WidgetTester tester) {
     expect(chipSize(tester).width, greaterThanOrEqualTo(48));
     expect(chipSize(tester).height, greaterThanOrEqualTo(48));
+  }
+
+  Color? borderColor(Material m) =>
+      (m.shape as RoundedRectangleBorder).side.color;
+
+  for (final MapEntry(key: mode, value: (theme, tokens))
+      in twakeThemes.entries) {
+    testWidgets('own reaction has a primary tint and border ($mode)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        build(
+          const LinagoraReactionChip(emoji: '👍', count: 2, selected: true),
+          theme: theme,
+        ),
+      );
+
+      final material = chipMaterial(tester);
+      expect(pillSize(tester).height, LinagoraReactionChip.height);
+      expectTapSized(tester);
+      expect(borderColor(material), tokens.primary.main);
+      expect(
+        material.color,
+        Color.alphaBlend(
+          tokens.primary.main.withValues(alpha: 0.16),
+          tokens.background.paper,
+        ),
+      );
+    });
+
+    testWidgets('a reaction that is not mine has no primary tint ($mode)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        build(const LinagoraReactionChip(emoji: '👍', count: 2), theme: theme),
+      );
+
+      final material = chipMaterial(tester);
+      expect(material.color, tokens.background.paper);
+      expect(borderColor(material), isNot(tokens.primary.main));
+    });
   }
 
   testWidgets(
@@ -306,52 +359,6 @@ void main() {
     );
     expect(find.bySemanticsLabel(RegExp('3\$')), findsNothing);
     handle.dispose();
-  });
-
-  ShapeBorder? shapeOf(WidgetTester tester) => tester
-      .widget<Material>(
-        find.descendant(
-          of: find.byType(LinagoraReactionChip),
-          matching: find.byType(Material),
-        ),
-      )
-      .shape;
-
-  Color? colorOf(WidgetTester tester) => tester
-      .widget<Material>(
-        find.descendant(
-          of: find.byType(LinagoraReactionChip),
-          matching: find.byType(Material),
-        ),
-      )
-      .color;
-
-  testWidgets('a selected reaction has the primary tint and border', (
-    tester,
-  ) async {
-    final colors = LinagoraSysColors.material();
-    await tester.pumpWidget(
-      build(const LinagoraReactionChip(emoji: '👍', count: 2, selected: true)),
-    );
-
-    expect(colorOf(tester), colors.primaryContainer);
-    expect(
-      (shapeOf(tester) as RoundedRectangleBorder).side.color,
-      colors.primary,
-    );
-    expect(pillSize(tester).height, 28);
-    expectTapSized(tester);
-  });
-
-  testWidgets('a reaction is not selected by default', (tester) async {
-    final colors = LinagoraSysColors.material();
-    await tester.pumpWidget(build(const LinagoraReactionChip(emoji: '👍')));
-
-    expect(colorOf(tester), colors.surface);
-    expect(
-      (shapeOf(tester) as RoundedRectangleBorder).side.color,
-      colors.onPrimary,
-    );
   });
 
   testWidgets('a selected reaction is selected for screen readers', (

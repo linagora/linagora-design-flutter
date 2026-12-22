@@ -98,6 +98,12 @@ class LinagoraEmptyCardStyle {
 
   factory LinagoraEmptyCardStyle.dark() => _dark;
 
+  /// The dark tokens under a dark theme, the material ones otherwise.
+  static LinagoraEmptyCardStyle of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+          ? LinagoraEmptyCardStyle.dark()
+          : LinagoraEmptyCardStyle.material();
+
   static LinagoraEmptyCardStyle _build(
     ({
       Color backgroundColor,

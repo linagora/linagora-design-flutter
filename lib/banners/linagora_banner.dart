@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button.dart';
 import 'package:linagora_design_flutter/buttons/linagora_button_size.dart';
 import 'package:linagora_design_flutter/buttons/linagora_icon_button.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_divider_style.dart';
 
@@ -58,14 +57,14 @@ class LinagoraBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = LinagoraSysColors.material();
+    final colors = Theme.of(context).colorScheme;
 
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: height ?? 0),
       child: Container(
         decoration: BoxDecoration(
           color: colors.secondaryContainer,
-          border: LinagoraDividerStyle.material().borderDecoration,
+          border: LinagoraDividerStyle.of(context).borderDecoration,
         ),
         padding: const EdgeInsets.symmetric(
           horizontal: LinagoraSpacing.base * 1.5,
@@ -73,9 +72,7 @@ class LinagoraBanner extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Expanded(
-              child: _buildMessage(context, colors),
-            ),
+            Expanded(child: _buildMessage(context, colors)),
             if (_hasDismiss) _buildTrailing(colors),
           ],
         ),
@@ -83,7 +80,7 @@ class LinagoraBanner extends StatelessWidget {
     );
   }
 
-  Widget _buildMessage(BuildContext context, LinagoraSysColors colors) {
+  Widget _buildMessage(BuildContext context, ColorScheme colors) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -93,9 +90,9 @@ class LinagoraBanner extends StatelessWidget {
         Flexible(
           child: Text(
             message,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: colors.tertiary,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelLarge?.copyWith(color: colors.onSurfaceVariant),
           ),
         ),
         const SizedBox(width: LinagoraSpacing.base),
@@ -118,14 +115,12 @@ class LinagoraBanner extends StatelessWidget {
     );
   }
 
-  Widget _buildTrailing(LinagoraSysColors colors) {
+  Widget _buildTrailing(ColorScheme colors) {
     return Padding(
-      padding: const EdgeInsets.only(
-        left: LinagoraSpacing.base,
-      ),
+      padding: const EdgeInsets.only(left: LinagoraSpacing.base),
       child: LinagoraIconButton(
         icon: Icons.close,
-        color: colors.tertiary,
+        color: colors.onSurfaceVariant,
         tooltip: 'Dismiss',
         onPressed: onDismiss,
         iconWidget: dismissIconWidget,

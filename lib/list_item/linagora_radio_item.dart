@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_divider_style.dart';
 import 'package:linagora_design_flutter/style/linagora_hover_style.dart';
@@ -33,8 +32,8 @@ class LinagoraRadioItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hoverStyle = LinagoraHoverStyle.material();
-    final dividerStyle = LinagoraDividerStyle.material();
+    final hoverStyle = LinagoraHoverStyle.of(context);
+    final dividerStyle = LinagoraDividerStyle.of(context);
     final isInteractive = enabled && onTap != null;
 
     return MergeSemantics(
@@ -66,7 +65,9 @@ class LinagoraRadioItem extends StatelessWidget {
                             title,
                             style: LinagoraTextTheme.material().titleMedium
                                 ?.copyWith(
-                                  color: LinagoraSysColors.material().onSurface,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurface,
                                 ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -89,7 +90,7 @@ class LinagoraRadioItem extends StatelessWidget {
                         ? Icon(
                             Icons.check,
                             size: _iconSize,
-                            color: LinagoraSysColors.material().primary,
+                            color: Theme.of(context).colorScheme.primary,
                           )
                         : null,
                   ),

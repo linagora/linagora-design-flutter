@@ -63,7 +63,7 @@ class ReactionsPicker extends StatelessWidget {
                   decoration: BoxDecoration(
                     color:
                         backgroundColor ??
-                        LinagoraSysColors.material().onPrimary,
+                        Theme.of(context).colorScheme.surfaceContainerLowest,
                     borderRadius: BorderRadius.all(
                       Radius.circular(borderRadius),
                     ),
@@ -104,9 +104,9 @@ class ReactionsPicker extends StatelessWidget {
                                   myEmojiReacted != null &&
                                       myEmojiReacted == emoji
                                   ? BoxDecoration(
-                                      color: LinagoraSysColors.material()
-                                          .onSurface
-                                          .withOpacity(0.1),
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurface.withOpacity(0.1),
                                       shape: BoxShape.circle,
                                     )
                                   : null,
@@ -132,7 +132,7 @@ class ReactionsPicker extends StatelessWidget {
                               hoverColor: Colors.transparent,
                               splashColor: Colors.transparent,
                               focusColor: Colors.transparent,
-                              child: _moreEmojiButton(),
+                              child: _moreEmojiButton(context),
                               onTap: () {
                                 onPickEmojiReactionAction?.call();
                               },
@@ -148,7 +148,7 @@ class ReactionsPicker extends StatelessWidget {
     );
   }
 
-  Widget _moreEmojiButton() {
+  Widget _moreEmojiButton(BuildContext context) {
     final button =
         moreEmojiWidget ??
         Container(
@@ -159,7 +159,7 @@ class ReactionsPicker extends StatelessWidget {
           child: Icon(
             Icons.expand_circle_down,
             size: 32,
-            color: LinagoraRefColors.material().neutral[80],
+            color: TwakeUiColors.of(context).text.disabled,
           ),
         );
     if (moreEmojiSemanticLabel == null) return button;

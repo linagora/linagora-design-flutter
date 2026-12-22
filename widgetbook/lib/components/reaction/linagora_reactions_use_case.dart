@@ -24,7 +24,7 @@ Widget linagoraReactionsUseCase(BuildContext context) {
   const emojis = ['❤️', '💜', '💚', '💛', '🧡', '🖤', '🤍'];
 
   return ColoredBox(
-    color: const Color(0xFFF5F7FA),
+    color: Theme.of(context).colorScheme.surface,
     child: Padding(
       padding: const EdgeInsets.all(LinagoraSpacing.base * 3),
       child: LinagoraReactions(

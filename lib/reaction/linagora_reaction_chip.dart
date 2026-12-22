@@ -3,8 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
@@ -172,8 +170,14 @@ class LinagoraReactionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sysColors = LinagoraSysColors.material();
-    final labelColor = LinagoraRefColors.material().neutral[50];
+    final colors = Theme.of(context).colorScheme;
+    final labelColor = colors.onSurfaceVariant;
+    final fillColor = selected
+        ? Color.alphaBlend(
+            colors.primary.withValues(alpha: 0.16),
+            colors.surfaceContainerLowest,
+          )
+        : colors.surface;
     final borderRadius = BorderRadius.circular(_radius);
     final content = _content;
     final label = _label;
@@ -191,11 +195,13 @@ class LinagoraReactionChip extends StatelessWidget {
             end: LinagoraSpacing.base * 0.5,
           ),
           child: Material(
-            color: selected ? sysColors.primaryContainer : sysColors.surface,
+            color: fillColor,
             shape: RoundedRectangleBorder(
               borderRadius: borderRadius,
               side: BorderSide(
-                color: selected ? sysColors.primary : sysColors.onPrimary,
+                color: selected
+                    ? colors.primary
+                    : colors.surfaceContainerLowest,
               ),
             ),
             child: InkWell(
@@ -243,8 +249,9 @@ class LinagoraReactionChip extends StatelessWidget {
   }
 }
 
-/// Lays its child out at the top start of a box of at least [minSize], and sends it
-/// the pointers of the whole box, as Material buttons do for their padding.
+/// Lays its child out at the top start of a box of at least [minSize], and
+/// sends it the pointers of the whole box, as Material buttons do for their
+/// padding.
 class _TapTarget extends SingleChildRenderObjectWidget {
   const _TapTarget({
     required this.minSize,
