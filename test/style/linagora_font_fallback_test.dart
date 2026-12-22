@@ -16,13 +16,20 @@ Future<void> _pump(
   ),
 );
 
-/// The style the label is painted with, after every ambient merge.
-TextStyle _painted(WidgetTester tester, String label) => tester
-    .widget<RichText>(
-      find.descendant(of: find.text(label), matching: find.byType(RichText)),
-    )
-    .text
-    .style!;
+/// The style the label is painted with, after every ambient and nested merge.
+TextStyle _painted(WidgetTester tester, String label) {
+  InlineSpan span = tester
+      .widget<RichText>(
+        find.descendant(of: find.text(label), matching: find.byType(RichText)),
+      )
+      .text;
+  var style = span.style!;
+  while (span is TextSpan && span.text == null) {
+    span = span.children!.single;
+    style = style.merge(span.style);
+  }
+  return style;
+}
 
 void _noop() {}
 
@@ -67,6 +74,23 @@ final _components = <String, ({Widget child, List<String> labels})>{
     ),
     labels: ['タイトル', 'メッセージ', '確認', '戻る'],
   ),
+  'sidebar primary action style on a Material button': (
+    child: Builder(
+      builder: (context) => FilledButton(
+        style: LinagoraSidebarButtonStyles.primaryAction(context),
+        onPressed: _noop,
+        child: const Text('作成'),
+      ),
+    ),
+    labels: ['作成'],
+  ),
+  'file transfer row': (
+    child: const LinagoraFileTransferRow(
+      fileName: '報告書',
+      statusLabel: '待機中',
+    ),
+    labels: ['報告書', '待機中'],
+  ),
   'file transfer dialog': (
     child: LinagoraFileTransferDialog(
       layout: LinagoraFileTransferLayout.wide,
@@ -78,7 +102,7 @@ final _components = <String, ({Widget child, List<String> labels})>{
       onClose: () {},
       onCancelAll: () {},
     ),
-    labels: ['添付中', 'キャンセル'],
+    labels: ['添付中', '説明', 'キャンセル'],
   ),
 };
 
