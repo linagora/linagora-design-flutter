@@ -16,12 +16,19 @@ void main() {
       tester.getSize(find.byType(LinagoraReactionChip));
 
   // The painted pill, inside the 48px layout box of the chip.
-  Size pillSize(WidgetTester tester) => tester.getSize(
+  Rect pillRect(WidgetTester tester) => tester.getRect(
     find.descendant(
       of: find.byType(LinagoraReactionChip),
       matching: find.byType(Material),
     ),
   );
+
+  Size pillSize(WidgetTester tester) => pillRect(tester).size;
+
+  void expectPillAtTop(WidgetTester tester) {
+    final chip = tester.getRect(find.byType(LinagoraReactionChip));
+    expect(pillRect(tester).topCenter, chip.topCenter);
+  }
 
   void expectTapSized(WidgetTester tester) {
     expect(chipSize(tester).width, greaterThanOrEqualTo(48));
@@ -35,10 +42,8 @@ void main() {
 
       expect(pillSize(tester), const Size(28, 28));
       expectTapSized(tester);
-      expect(
-        tester.getCenter(find.text('👍')),
-        tester.getCenter(find.byType(LinagoraReactionChip)),
-      );
+      expectPillAtTop(tester);
+      expect(tester.getCenter(find.text('👍')), pillRect(tester).center);
       expect(find.text('👍'), findsOneWidget);
     },
   );
@@ -53,14 +58,15 @@ void main() {
       await tester.pumpWidget(build(const LinagoraReactionChip(emoji: '🇫🇷')));
 
       final emoji = tester.getRect(find.text('🇫🇷'));
-      final chip = tester.getRect(find.byType(LinagoraReactionChip));
+      final pill = pillRect(tester);
+      expectPillAtTop(tester);
       debugDefaultTargetPlatformOverride = null;
 
-      expect(emoji.center.dy, chip.center.dy);
+      expect(emoji.center.dy, pill.center.dy);
       // Apple Color Emoji is not centered in its advance: see the chip.
       if (platform == TargetPlatform.android) {
         expect(emoji.width, greaterThan(20));
-        expect(emoji.center.dx, chip.center.dx);
+        expect(emoji.center.dx, pill.center.dx);
       }
     });
   }
@@ -113,7 +119,7 @@ void main() {
 
   final positions = <String, Offset Function(Rect)>{
     'on the pill': (chip) => chip.center,
-    'in the margin': (chip) => chip.topCenter + const Offset(0, 2),
+    'below the pill': (chip) => chip.bottomCenter - const Offset(0, 2),
   };
 
   for (final MapEntry(key: where, value: position) in positions.entries) {
@@ -374,43 +380,43 @@ void main() {
     );
   }
 
-  testWidgets('the tap target is at least 48x48 around the 28px pill', (
-    tester,
-  ) async {
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetDevicePixelRatio);
-    final handle = tester.ensureSemantics();
-    var taps = 0;
-    await tester.pumpWidget(
-      build(
-        LinagoraReactionChip(
-          emoji: '👍',
-          semanticLabel: 'Thumbs up',
-          onTap: () => taps++,
+  testWidgets(
+    'the tap target is at least 48x48 from the top of the 28px pill',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      await tester.pumpWidget(
+        build(
+          LinagoraReactionChip(
+            emoji: '👍',
+            semanticLabel: 'Thumbs up',
+            onTap: () => taps++,
+          ),
         ),
-      ),
-    );
+      );
 
-    final pill = tester.getSize(
-      find.descendant(
-        of: find.byType(LinagoraReactionChip),
-        matching: find.byType(Material),
-      ),
-    );
-    expect(pill, const Size(28, 28));
+      final pill = tester.getSize(
+        find.descendant(
+          of: find.byType(LinagoraReactionChip),
+          matching: find.byType(Material),
+        ),
+      );
+      expect(pill, const Size(28, 28));
 
-    final target = _globalRect(
-      tester.getSemantics(find.bySemanticsLabel('Thumbs up')),
-    );
-    expect(target.width, greaterThanOrEqualTo(48));
-    expect(target.height, greaterThanOrEqualTo(48));
+      final target = _globalRect(
+        tester.getSemantics(find.bySemanticsLabel('Thumbs up')),
+      );
+      expect(target.width, greaterThanOrEqualTo(48));
+      expect(target.height, greaterThanOrEqualTo(48));
 
-    // 10px above the pill is still inside a 48px target.
-    final center = tester.getCenter(find.byType(Material).last);
-    await tester.tapAt(center - const Offset(0, 14 + 9));
-    expect(taps, 1);
-    handle.dispose();
-  });
+      final top = tester.getRect(find.byType(Material).last).topCenter;
+      await tester.tapAt(top + const Offset(0, 46));
+      expect(taps, 1);
+      handle.dispose();
+    },
+  );
 
   testWidgets('the remaining and more chips have a 48x48 tap target', (
     tester,
