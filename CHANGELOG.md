@@ -1,3 +1,9 @@
+## Unreleased
+
+### Fixed
+
+* `TwakeWelcomeScreen`: the privacy policy link is its own link for screen readers, apart from the "By continuing" sentence, and its tap target is at least 48 dp high. At 100 % text scale the link block is about 28 dp taller, so the link text sits 14 dp higher and the buttons 28 dp higher.
+
 ## 0.4.5
 
 ### Added
