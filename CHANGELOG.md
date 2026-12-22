@@ -6,7 +6,8 @@
 
 ### Changed
 
-* `LinagoraReactionChip` (all variants) and `LinagoraReactions` have 48 dp tap targets: the painted pill stays 28 dp, centered in a 48 dp high chip that is at least 48 dp wide, and screen readers get the same area. The reactions row is 20 dp higher, and two 28 dp pills are 20 dp apart (was 4); wider pills keep 4 dp. `LinagoraReactionChip.spacing` is 0 (was 4).
+* `LinagoraReactionChip` (all variants) and `LinagoraReactions` have 48 dp tap targets: the painted pill stays 28 dp, at the top of a 48 dp high chip that is at least 48 dp wide, and screen readers get the same area. The reactions row is 20 dp higher, and two 28 dp pills are 20 dp apart (was 4); wider pills keep 4 dp. `LinagoraReactionChip.spacing` is 0 (was 4).
+* `MessageBubble` reserves 44 dp under the bubble for the reactions (`kMessageReactionsOverlayHeight`, was 24). The pills stay at the same height on the bubble and do not cover more of the message.
 * The default button of `ReactionsPicker` that opens all the emojis is a 48 x 48 dp target (was 36 x 40), with its icon at the same place. Emojis are 4 dp apart (was 6), so the bar keeps its width and still fits a 360 dp wide phone.
 
 ## 0.4.5

@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
 import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
@@ -12,7 +15,8 @@ class LinagoraReactionChip extends StatelessWidget {
   /// is 20 dp from its neighbour, a wider one keeps 4 dp.
   static const double spacing = 0;
 
-  /// Smallest width and height of the chip, around its centered pill.
+  /// Smallest width and height of the chip. The pill is at its top, centered
+  /// horizontally.
   static const double minTapTarget = 48;
   static const double height = LinagoraSpacing.base * 3.5;
 
@@ -175,72 +179,59 @@ class LinagoraReactionChip extends StatelessWidget {
     final content = _content;
     final label = _label;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      onLongPress: onLongPress,
-      onTapDown: onTapDown,
-      child: Semantics(
-        button: onTap != null,
-        selected: _kind == _ChipKind.reaction ? selected : null,
-        label: semanticLabel,
-        excludeSemantics: semanticLabel != null,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minWidth: minTapTarget,
-            minHeight: minTapTarget,
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      selected: _kind == _ChipKind.reaction ? selected : null,
+      label: semanticLabel,
+      child: _TapTarget(
+        minSize: minTapTarget,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: LinagoraSpacing.base * 0.25,
           ),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: LinagoraSpacing.base * 0.25,
+          child: Material(
+            color: selected ? sysColors.primaryContainer : sysColors.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: borderRadius,
+              side: BorderSide(
+                color: selected ? sysColors.primary : sysColors.onPrimary,
               ),
-              child: Material(
-                color: selected
-                    ? sysColors.primaryContainer
-                    : sysColors.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: borderRadius,
-                  side: BorderSide(
-                    color: selected ? sysColors.primary : sysColors.onPrimary,
-                  ),
-                ),
-                child: InkWell(
-                  onTap: onTap,
-                  onLongPress: onLongPress,
-                  onTapDown: onTapDown,
-                  excludeFromSemantics: true,
-                  borderRadius: borderRadius,
-                  child: Container(
-                    height: height,
-                    constraints: const BoxConstraints(minWidth: height),
-                    padding: _padding,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (content != null)
-                          IconTheme.merge(
-                            data: IconThemeData(color: labelColor),
-                            child: SizedBox.square(
-                              dimension: _contentSize,
-                              child: content,
-                            ),
+            ),
+            child: InkWell(
+              onTap: onTap,
+              onLongPress: onLongPress,
+              onTapDown: onTapDown,
+              borderRadius: borderRadius,
+              child: ExcludeSemantics(
+                excluding: semanticLabel != null,
+                child: Container(
+                  height: height,
+                  constraints: const BoxConstraints(minWidth: height),
+                  padding: _padding,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (content != null)
+                        IconTheme.merge(
+                          data: IconThemeData(color: labelColor),
+                          child: SizedBox.square(
+                            dimension: _contentSize,
+                            child: content,
                           ),
-                        if (content != null && label != null)
-                          const SizedBox(width: _gap),
-                        if (label != null)
-                          Text(
-                            label,
-                            maxLines: 1,
-                            softWrap: false,
-                            style: LinagoraTextTheme.material().bodyMedium
-                                ?.copyWith(color: labelColor),
-                          ),
-                      ],
-                    ),
+                        ),
+                      if (content != null && label != null)
+                        const SizedBox(width: _gap),
+                      if (label != null)
+                        Text(
+                          label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: LinagoraTextTheme.material().bodyMedium
+                              ?.copyWith(color: labelColor),
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -248,6 +239,83 @@ class LinagoraReactionChip extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Lays its child out at the top of a box of at least [minSize], and sends it
+/// the pointers of the whole box, as Material buttons do for their padding.
+class _TapTarget extends SingleChildRenderObjectWidget {
+  const _TapTarget({required this.minSize, required super.child});
+
+  final double minSize;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderTapTarget(minSize);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant _RenderTapTarget renderObject,
+  ) => renderObject.minSize = minSize;
+}
+
+class _RenderTapTarget extends RenderShiftedBox {
+  _RenderTapTarget(this._minSize) : super(null);
+
+  double _minSize;
+  set minSize(double value) {
+    if (value == _minSize) return;
+    _minSize = value;
+    markNeedsLayout();
+  }
+
+  Size _sizeAround(Size child, BoxConstraints constraints) =>
+      constraints.constrain(
+        Size(math.max(child.width, _minSize), math.max(child.height, _minSize)),
+      );
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      math.max(super.computeMinIntrinsicWidth(height), _minSize);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      math.max(super.computeMaxIntrinsicWidth(height), _minSize);
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      math.max(super.computeMinIntrinsicHeight(width), _minSize);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      math.max(super.computeMaxIntrinsicHeight(width), _minSize);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      _sizeAround(child!.getDryLayout(constraints.loosen()), constraints);
+
+  @override
+  void performLayout() {
+    final child = this.child!;
+    child.layout(constraints.loosen(), parentUsesSize: true);
+    size = _sizeAround(child.size, constraints);
+    (child.parentData! as BoxParentData).offset = Offset(
+      (size.width - child.size.width) / 2,
+      0,
+    );
+  }
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    if (super.hitTest(result, position: position)) return true;
+    if (!size.contains(position)) return false;
+    final center = child!.size.center(Offset.zero);
+    return result.addWithRawTransform(
+      transform: MatrixUtils.forceToPoint(center),
+      position: center,
+      hitTest: (result, _) => child!.hitTest(result, position: center),
     );
   }
 }
