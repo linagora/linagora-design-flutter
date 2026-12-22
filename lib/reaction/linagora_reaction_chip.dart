@@ -15,8 +15,7 @@ class LinagoraReactionChip extends StatelessWidget {
   /// is 20 dp from its neighbour, a wider one keeps 4 dp.
   static const double spacing = 0;
 
-  /// Smallest width and height of the chip. The pill is at its top, centered
-  /// horizontally.
+  /// Smallest width and height of the chip. The pill is at its top start.
   static const double minTapTarget = 48;
   static const double height = LinagoraSpacing.base * 3.5;
 
@@ -186,9 +185,10 @@ class LinagoraReactionChip extends StatelessWidget {
       label: semanticLabel,
       child: _TapTarget(
         minSize: minTapTarget,
+        textDirection: Directionality.of(context),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: LinagoraSpacing.base * 0.25,
+          padding: const EdgeInsetsDirectional.only(
+            end: LinagoraSpacing.base * 0.5,
           ),
           child: Material(
             color: selected ? sysColors.primaryContainer : sysColors.surface,
@@ -243,26 +243,40 @@ class LinagoraReactionChip extends StatelessWidget {
   }
 }
 
-/// Lays its child out at the top of a box of at least [minSize], and sends it
+/// Lays its child out at the top start of a box of at least [minSize], and sends it
 /// the pointers of the whole box, as Material buttons do for their padding.
 class _TapTarget extends SingleChildRenderObjectWidget {
-  const _TapTarget({required this.minSize, required super.child});
+  const _TapTarget({
+    required this.minSize,
+    required this.textDirection,
+    required super.child,
+  });
 
   final double minSize;
+  final TextDirection textDirection;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderTapTarget(minSize);
+      _RenderTapTarget(minSize, textDirection);
 
   @override
   void updateRenderObject(
     BuildContext context,
     covariant _RenderTapTarget renderObject,
-  ) => renderObject.minSize = minSize;
+  ) => renderObject
+    ..minSize = minSize
+    ..textDirection = textDirection;
 }
 
 class _RenderTapTarget extends RenderShiftedBox {
-  _RenderTapTarget(this._minSize) : super(null);
+  _RenderTapTarget(this._minSize, this._textDirection) : super(null);
+
+  TextDirection _textDirection;
+  set textDirection(TextDirection value) {
+    if (value == _textDirection) return;
+    _textDirection = value;
+    markNeedsLayout();
+  }
 
   double _minSize;
   set minSize(double value) {
@@ -302,7 +316,7 @@ class _RenderTapTarget extends RenderShiftedBox {
     child.layout(constraints.loosen(), parentUsesSize: true);
     size = _sizeAround(child.size, constraints);
     (child.parentData! as BoxParentData).offset = Offset(
-      (size.width - child.size.width) / 2,
+      _textDirection == TextDirection.rtl ? size.width - child.size.width : 0,
       0,
     );
   }
