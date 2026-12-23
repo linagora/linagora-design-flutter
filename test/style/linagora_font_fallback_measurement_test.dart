@@ -16,15 +16,52 @@ Future<void> _pump(
   WidgetTester tester,
   Widget child, {
   List<String>? fallback = const [_fallback],
+  TextTheme? textTheme,
 }) => tester.pumpWidget(
   MaterialApp(
-    theme: ThemeData(fontFamilyFallback: fallback),
+    theme: ThemeData(fontFamilyFallback: fallback, textTheme: textTheme),
     home: Scaffold(body: Center(child: child)),
   ),
 );
 
 String? _tooltip(WidgetTester tester) =>
     tester.widget<LinagoraButton>(find.byType(LinagoraButton)).tooltip;
+
+Future<void> _expectChevronBesideLabel(
+  WidgetTester tester, {
+  TextDirection direction = TextDirection.ltr,
+  List<String>? fallback = const [_fallback],
+  TextTheme? textTheme,
+}) async {
+  await _pump(
+    tester,
+    Directionality(
+      textDirection: direction,
+      child: SizedBox(
+        width: 320,
+        child: LinagoraSidebarSubItem(
+          child: LinagoraSidebarItem(
+            label: _label,
+            expanded: true,
+            onExpandToggle: () {},
+            expandToggleLabel: 'Collapse',
+          ),
+        ),
+      ),
+    ),
+    fallback: fallback,
+    textTheme: textTheme,
+  );
+
+  final label = tester.getRect(find.text(_label));
+  final chevron = tester.getRect(find.byIcon(Icons.keyboard_arrow_down));
+  expect(
+    direction == TextDirection.ltr
+        ? chevron.left - label.right
+        : label.left - chevron.right,
+    closeTo(LinagoraSidebarStyle.light().itemSpacing, 1),
+  );
+}
 
 /// Widgets that measure their label must measure the font it is painted with.
 void main() {
@@ -61,31 +98,23 @@ void main() {
   for (final direction in TextDirection.values) {
     testWidgets('an indented sidebar item keeps its chevron beside the label '
         'in ${direction.name}', (tester) async {
-      await _pump(
-        tester,
-        Directionality(
-          textDirection: direction,
-          child: SizedBox(
-            width: 320,
-            child: LinagoraSidebarSubItem(
-              child: LinagoraSidebarItem(
-                label: _label,
-                expanded: true,
-                onExpandToggle: () {},
-                expandToggleLabel: 'Collapse',
-              ),
-            ),
-          ),
-        ),
-      );
+      await _expectChevronBesideLabel(tester, direction: direction);
+    });
+  }
 
-      final label = tester.getRect(find.text(_label));
-      final chevron = tester.getRect(find.byIcon(Icons.keyboard_arrow_down));
-      expect(
-        direction == TextDirection.ltr
-            ? chevron.left - label.right
-            : label.left - chevron.right,
-        closeTo(LinagoraSidebarStyle.light().itemSpacing, 1),
+  const fallbackStyle = TextStyle(fontFamilyFallback: [_fallback]);
+  const partialTextThemes = {
+    'bodyMedium': TextTheme(bodyMedium: fallbackStyle),
+    'labelLarge': TextTheme(labelLarge: fallbackStyle),
+  };
+  for (final MapEntry(key: token, value: textTheme)
+      in partialTextThemes.entries) {
+    testWidgets('the chevron stays beside the label when only $token has '
+        'the fallback', (tester) async {
+      await _expectChevronBesideLabel(
+        tester,
+        fallback: null,
+        textTheme: textTheme,
       );
     });
   }

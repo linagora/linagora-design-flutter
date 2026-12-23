@@ -424,7 +424,8 @@ class _SidebarItemPositionedExpandControl extends StatelessWidget {
     final painter = TextPainter(
       text: TextSpan(
         text: item.label,
-        style: style.labelTextStyle.withThemeFontFallback(Theme.of(context)),
+        // The style the painted Text resolves, so both use the same font.
+        style: DefaultTextStyle.of(context).style.merge(style.labelTextStyle),
       ),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
