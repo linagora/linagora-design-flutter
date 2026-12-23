@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:linagora_design_flutter/reaction/linagora_reaction_chip.dart';
 import 'package:linagora_design_flutter/chat/bubble_shape.dart';
 import 'package:linagora_design_flutter/chat/bubble_with_reactions.dart';
 import 'package:linagora_design_flutter/spacings/linagora_spacing.dart';
@@ -35,7 +36,8 @@ const List<BoxShadow> kBubbleShadow = [
 ];
 
 /// Vertical space reserved below a bubble for the reactions overlay.
-const double kMessageReactionsOverlayHeight = LinagoraSpacing.base * 3;
+const double kMessageReactionsOverlayHeight =
+    LinagoraReactionChip.minTapTarget - LinagoraSpacing.base * 0.5;
 
 /// A rounded, filled chat message bubble with an optional tail, holding [child].
 ///

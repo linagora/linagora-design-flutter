@@ -1,5 +1,15 @@
 ## Unreleased
 
+### Added
+
+* `ReactionsPicker` and `ReactionsDialogWidget` take `moreEmojiSemanticLabel`: the name screen readers give the button that opens all the emojis.
+
+### Changed
+
+* `LinagoraReactionChip` (all variants) and `LinagoraReactions` have 48 dp tap targets: the painted pill stays 28 dp, at the top start of a 48 dp high chip that is at least 48 dp wide, and screen readers get the same area. The reactions row is 20 dp higher, and two 28 dp pills are 20 dp apart (was 4); wider pills keep 4 dp. `LinagoraReactionChip.spacing` is 0 (was 4).
+* `MessageBubble` reserves 44 dp under the bubble for the reactions (`kMessageReactionsOverlayHeight`, was 24). The first pill stays at the same place on the bubble and does not cover more of the message.
+* The default button of `ReactionsPicker` that opens all the emojis is a 48 x 48 dp target (was 36 x 40), with its icon at the same place. Emojis are 4 dp apart (was 6), so the bar keeps its width and still fits a 360 dp wide phone.
+
 ### Fixed
 
 * `TwakeWelcomeScreen`: the privacy policy link is its own link for screen readers, apart from the "By continuing" sentence, and its tap target is at least 48 dp high. At 100 % text scale the link block is about 28 dp taller, so the link text sits 14 dp higher and the buttons 28 dp higher.
