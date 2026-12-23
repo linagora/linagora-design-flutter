@@ -12,7 +12,6 @@ import 'package:linagora_design_flutter/sidebar/linagora_sidebar_indent.dart';
 import 'package:linagora_design_flutter/sidebar/linagora_sidebar_item_action_scope.dart';
 import 'package:linagora_design_flutter/sidebar/linagora_sidebar_scroll_coordinator.dart';
 import 'package:linagora_design_flutter/sidebar/linagora_sidebar_style.dart';
-import 'package:linagora_design_flutter/style/linagora_font_fallback.dart';
 import 'package:linagora_design_flutter/style/linagora_text_theme.dart';
 
 export 'linagora_sidebar_action_details.dart';
