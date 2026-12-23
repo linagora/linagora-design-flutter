@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Changed
+
+* `ReactionsPicker`: the user's reaction (`myEmojiReacted`) sits on the tint of a selected `LinagoraReactionChip` instead of `onSurface` at 10 %, matches whatever its variation selector (`👍` and `👍️` are one reaction), and each emoji is a button for screen readers, the user's one `selected`.
+
 ### Fixed
 
 * `TwakeWelcomeScreen`: the privacy policy link is its own link for screen readers, apart from the "By continuing" sentence, and its tap target is at least 48 dp high. At 100 % text scale the link block is about 28 dp taller, so the link text sits 14 dp higher and the buttons 28 dp higher.
